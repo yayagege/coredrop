@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#192230">
-<title>四面八方 v5.2 · CORE DROP</title>
+<title>四面八方 v5.3 · CORE DROP</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--ink:#152849;--paper:#fff9e7;--u:min(.0865vw,.128vh,1.25px);--u:min(.0865vw,.128svh,1.25px)}
@@ -908,13 +908,6 @@ body:has(#arena.resonating:not([hidden])) #land{opacity:.57}
  #arena.practising .mobile{visibility:hidden}
  #arena.practising .mobile:has(.practice-key){visibility:visible}
 }
-@media(max-aspect-ratio:7/10){
- #arena.practising .mobile{visibility:visible}
- #arena #guideBar{top:102.5%;bottom:auto}
- #arena.practising,#arena.practising.studying{grid-template-rows:max(44px,60em) max(30px,44em) 610em max(94px,138em) max(50px,min(7.8svh,92em))}
-}
-
-
 #arena .zone-m:disabled{cursor:default}
 #arena:not(.resonating) .board:before{box-shadow:none;opacity:0;transition:none}
 #arena.practising #tip,#arena.practising #evoGoal,#arena.practising .growth.zenOnly{display:none}
@@ -947,15 +940,6 @@ body:has(#arena.resonating:not([hidden])) #land{opacity:.57}
  #arena .mobilehead,#arena #back,#arena .mobile{user-select:none;-webkit-touch-callout:none}
  #arena .mobile button:focus:not(:focus-visible){outline:none}
  #arena .mobile .holdbtn:disabled{opacity:.65}
-}
-@media(max-aspect-ratio:7/10){
- #arena.practising,#arena.practising.studying{--g:clamp(3px,calc((var(--usable) - 920em) / 12),17em);grid-template-rows:max(42px,60em) max(24px,40em) 610em max(96px,148em) max(46px,min(7.8svh,92em))}
- #arena.practising #guideBar{top:101.5%}
-}
-@media(max-aspect-ratio:7/10) and (max-height:625px){
- #arena.practising,#arena.practising.studying{grid-template-rows:42px 0 610em 96px 45px;--g:4px}
- #arena.practising .next{visibility:hidden}
- #arena #guideBar{padding:2em 12em 8em}
 }
 /* The two thumbs steer from opposite sides. Hold and Zone occupy different heights. */
 @media(max-aspect-ratio:11/10),(max-width:740px) and (orientation:portrait){
@@ -1001,28 +985,8 @@ body:has(#arena.resonating:not([hidden])) #land{opacity:.57}
  #arena.studying .mobile button.smallbtn.turn[data-do]{align-self:start}
  #arena.studying .mobile button.smallbtn.holdbtn{align-self:end}
  #arena .mobile button.smallbtn:not([disabled]).cancelled{transform:none;opacity:.68}
- #arena.practising .mobile button.smallbtn:not(.practice-key){display:none}
- #arena.practising .mobile button.smallbtn.practice-key{
-  align-self:center;grid-row:1/3;height:100%;max-height:100%;visibility:visible;outline-offset:2px;
-  --bg:#fff0c6;--rim:#d49c43;--shade:#f0c982;outline:0
- }
- #arena.practising .mobile button.smallbtn.turn.practice-key{flex-direction:row;width:122%;padding:0 3em;justify-self:end;border-radius:15em}
- #arena.practising .mobile button.smallbtn.turn.practice-key:before,#arena.practising .mobile button.smallbtn.turn.practice-key:after{border-radius:15em}
- #arena.practising .mobile .smallbtn.turn .glyph{width:clamp(20px,33em,39px);height:clamp(20px,33em,39px)}
- #arena.practising .mobile{grid-template-rows:1fr 1fr;gap:0}
- #arena.practising,#arena.practising.studying{
-  --coachHeight:max(50px,min(8svh,88em));
-  grid-template-rows:var(--head) var(--readout) 610em var(--preview) var(--coachHeight)
- }
  #arena .pocket #pocketNote,#arena #growth #fieldLabel{white-space:normal;max-width:43vw;text-align:right;text-wrap:balance}
  #arena .pocket #pocketNote{font-size:clamp(11px,19em,18px)}
-}
-@media(max-aspect-ratio:7/10){
- #arena.practising,#arena.practising.studying{--u:min(.162vw,calc(var(--usable) / 988),calc((var(--usable) - 255px)/610),1.46px);--g:clamp(4px,calc((var(--usable) - 958em) / 10),18em);grid-template-rows:var(--head) var(--readout) 610em max(100px,152em) var(--coachHeight)}
-}
-@media(max-aspect-ratio:7/10) and (max-height:660px){
- #arena.practising,#arena.practising.studying{grid-template-rows:44px 0 610em 96px 45px;--g:4px}
- #arena.practising .next{visibility:hidden}
 }
 /* Dusk. The board and all interactive surfaces share a neutral blue-grey base. */
 :root,body,body:has(#arena:not([hidden])){background:#1a2332}
@@ -1209,11 +1173,52 @@ body:has(#arena.resonating:not([hidden])) #land{opacity:.57}
 #arena #overlay .dialog #same52{--bg:#9ce3d1!important;--shine:#bcffec!important;--shade:#57ad99!important;--rim:#6fbaa8!important;color:#173f43}
 #arena #overlay .dialog:has(#same52:not([hidden])) .action{flex:1;min-width:0;white-space:nowrap}
 #arena #overlay .dialog:has(#same52:not([hidden])) .action b{font-size:clamp(11px,17em,19px)}
+
+#arena.practising #guideDots{gap:4em}
+#arena.practising #guideDots i{width:10em;height:5em;border-radius:4em}
+#arena.practising #guideName{white-space:nowrap;color:#ffdc92}
+#arena.practising #guideBar .guide-task{line-height:1.35}
+@media(min-aspect-ratio:1101/1000) and (pointer:fine){
+ #arena.practising .right .next:not(:has(.practice-key)){display:block}
+ #arena.practising .right #nextQueue{display:grid;opacity:.92}
+ #arena.practising #holdBtn:not(.practice-key){display:flex;opacity:.7}
+}
+@media(max-aspect-ratio:11/10){
+ #arena.practising .right .next,#arena.practising .right .next:not(:has(.practice-key)){display:none}
+ #arena.practising #guideBar{
+  top:calc(100% + var(--g));bottom:auto;left:2%;right:2%;height:var(--preview);background:transparent;
+  box-shadow:none;gap:0;border:none;padding:0;align-items:center
+ }
+ #arena.practising #guideBar .guide-top{position:absolute;left:0;right:0;bottom:calc(610em + 2 * var(--g) + var(--preview));height:var(--readout)}
+ #arena.practising #guideBar .guide-task{min-height:0;height:100%;padding-inline:2em}
+ #arena.practising #guideBar #guideCopy{font-size:clamp(13px,23.5em,21px);line-height:1.28}
+ #arena.practising #guideGo{height:100%;padding:0 .55em;min-height:0;border-radius:9px}
+ #arena.practising .mobile,#arena.practising .mobile:not(:has(.practice-key)){visibility:visible}
+ #arena.practising .mobile button.smallbtn:not(.practice-key){opacity:.35;pointer-events:none}
+ #arena.practising .mobile button.smallbtn.practice-key{outline:0;filter:none}
+ #arena.practising .mobile button.smallbtn:not(.practice-key).turn svg g path:first-child{stroke:#c5e4ef}
+ #arena.practising .mobile button.smallbtn:not(.practice-key).turn svg g path:nth-child(2){fill:#c5e4ef}
+}
+
+body:has(#arena.resonating:not([hidden])) #land{opacity:.28}
+#arena.resonating .board:before{opacity:1;box-shadow:0 0 42em 10em #9781ff60;transition:box-shadow .32s,opacity .2s}
+#arena.resonating.zoneEnd .board:before{box-shadow:0 0 46em 8em #ff805e66}
+#arena.resonating #zoneBtn.active,#arena.resonating #zoneBtnMobile.active{
+ --bg:#d9d2ff;--rim:#b4aafc;--shine:#f1edff;--shade:#9686cb;background:#d9d2ff;border-color:#bdafff;color:#292052;font-variant-numeric:tabular-nums
+}
+#arena.resonating #zoneBtn.active #zoneNote{color:#413271}
+#arena.resonating :is(#zoneBtn,#zoneBtnMobile).active i{background:#7753dd}
+#arena.resonating.zoneEnd #zoneBtn.active,#arena.resonating.zoneEnd #zoneBtnMobile.active{
+ --bg:#ffb493;--rim:#ff956d;--shade:#b85443;background:#ffb493;color:#792317;border-color:#ffa586
+}
+#arena.resonating.zoneEnd #zoneBtn.active #zoneNote{color:#762814}
+#arena.resonating.zoneEnd :is(#zoneBtn,#zoneBtnMobile).active i{background:#c44926}
+@media(prefers-reduced-motion:reduce){#arena.resonating .board:before{transition:none}}
 </style>
 </head>
 <body>
 <canvas id="land" aria-hidden="true"></canvas>
-<section id="lobby" aria-label="四面八方 v5.2，选择世界">
+<section id="lobby" aria-label="四面八方 v5.3，选择世界">
  <canvas id="brand" role="img" width="124" height="52" aria-label="四面八方 CORE DROP"></canvas>
  <h1>选择世界</h1>
  <div id="entries"></div>
@@ -1392,18 +1397,19 @@ const sfx=(()=>{
    if(now-(last[id]??-1)<gate)return;last[id]=now;
    prepare(c);
    const [body,contact,decay,weight]=materials[kind]||materials.trial;
+   const trim=id==='intake'?.38:id==='zone'?.55:id==='seal'?1.18:id==='warning'?1.14:1;
    const grain=(start,end,time,amp,attack=.002,delay=0,q=1.2)=>{
-    if(voices.size>=30)return;
+    if(voices.size>=36)return;
     const src=c.createBufferSource(),filter=c.createBiquadFilter(),env=c.createGain(),t=now+delay+.002;
     src.buffer=bed;filter.type='bandpass';filter.Q.value=q;
     const variation=.96+.08*rand();
     filter.frequency.setValueAtTime(start*variation,t);filter.frequency.exponentialRampToValueAtTime(end*variation,t+time);
     env.gain.setValueAtTime(0,t);
-    env.gain.linearRampToValueAtTime(Math.min(1.65,amp*weight*Math.sqrt(1000/start)*Math.sqrt(q)),t+attack);
+    env.gain.linearRampToValueAtTime(trim*Math.min(1.65,amp*weight*Math.sqrt(1000/start)*Math.sqrt(q)),t+attack);
     env.gain.exponentialRampToValueAtTime(.0001,t+time);
     src.connect(filter);filter.connect(env);env.connect(bus);voices.add(src);
     src.onended=()=>{voices.delete(src);src.disconnect();filter.disconnect();env.disconnect()};
-    src.start(t,rand()*.45);src.stop(t+time+.01)
+    src.start(t,rand()*Math.min(.45,1.485-time));src.stop(t+time+.01)
    };
    const tap=(power,delay=0)=>{
     grain(body,body*.7,decay*1.6,.47*power,.002,delay,3.6);
@@ -1434,12 +1440,53 @@ const sfx=(()=>{
      for(let i=0;i<2+mass;i++)grain(contact*(.65+rand()),body,.085,.125,.002,.045+rand()*.114,3.1);
      break
     }
-    case 'zone':grain(415,1600,.44,.24,.16,0,.83);grain(220,95,.52,.45,.045,.12);break;
+    case 'zone':{
+     // Short pressure drop, air drawn into the core, then a muffled impact.
+     grain(1150,174,.31,.42,.015,0,.72);
+     grain(260,1820,.39,.32,.235,.013,.59);
+     grain(245,67,.79,.62,.008,.24,.83);
+     grain(740,154,.94,.37,.046,.238,.92);
+     grain(3080,640,.46,.12,.021,.249,.8);break
+    }
+    case 'seal':{
+     const amount=Math.min(4,count);
+     grain(1960,780,.135,.28,.003,0,1.95);
+     grain(330,155,.29+.042*amount,.48,.012,.011,1.22);
+     grain(690,2020,.33,.18,.081,.022,.95);
+     for(let j=0;j<3+amount;j++){
+      const noise=1300+2200*rand();
+      grain(noise,noise*.64,.05+rand()*.08,.17,.0015,.011+rand()*.147,2.8);
+     }
+     break
+    }
+    case 'warning':{
+     // A compression click marks each of the last three seconds.
+     const load=4-count;
+     grain(640,265,.104,.18+.045*load,.002,0,1.85);
+     grain(198,84,.255+.048*load,.43,.008,.009,.86);
+     grain(390,104,.34,.23,.046,.013,1.08);break
+    }
+    case 'intake':{
+     grain(191,1700,.51,.27,.41,0,.67);
+     grain(720,3100,.505,.19,.43,0,.57);break
+    }
+    case 'dissolve':grain(640,98,.51,.29,.042,0,.84);break;
     case 'perfect':grain(470,1390,.23,.35,.017);grain(1290,520,.54,.22,.068,.07,.85);grain(310,155,.25,.48,.011);
      for(let i=0;i<5;i++)grain(contact*(.78+rand()*.6),body,.102,.14,.002,.09+rand()*.145,3);break;
-    case 'supernova':grain(610,155,.64,.43,.079);grain(227,92,.55,.56,.02,.08);
-     grain(1880,430,.55,.23,.044,.14);
-     for(let i=0;i<7;i++)grain(contact*(1+rand()*.44),body,.105,.125,.004,.1+rand()*.23,3.2);break;
+    case 'supernova':{
+     const size=Math.min(5,count);
+     // A break at the centre, low air displacement, and falling flecks.
+     grain(1620,390,.187,.33,.003,0,1.15);
+     grain(403,104,.53,.64,.012,.012,.75);
+     grain(210,59,1.13,.64,.036,.042,.83);
+     grain(760,142,1.03+.054*size,.52,.114,.046,.57);
+     grain(2450,295,.92,.285,.112,.051,.82);
+     for(let i=0;i<5+size;i++){
+      const f=850+rand()*1910;
+      grain(f,f*.42,.13+rand()*.17,.146,.003,.086+rand()*.357,1.6)
+     }
+     break
+    }
     case 'over':grain(630,105,.69,.34,.047);grain(242,96,.47,.4,.009,.03);break;
     case 'grow':grain(body*.61,contact,.34,.22,.068,0,.81);break;
     case 'shrink':grain(contact,body*.4,.36,.16,.033);break;
@@ -1450,8 +1497,8 @@ const sfx=(()=>{
    if(h&&navigator.vibrate&&!softMotion)navigator.vibrate(h)
   }catch{}
  }
- const fx={stop,clear:(combo,multi,b2b)=>sound('clear',Math.max(1,(combo||0)+(multi?1:0)+(b2b?1:0))),range:up=>sound(up?'grow':'shrink')};
- for(const id of ['move','turn','core','hold','lock','drop','blocked','over','skate','push','spin','zone','supernova','perfect'])fx[id]=()=>sound(id);
+ const fx={stop,zoneFX:(id,n=0)=>sound(id,n),clear:(combo,multi,b2b)=>sound('clear',Math.max(1,(combo||0)+(multi?1:0)+(b2b?1:0))),range:up=>sound(up?'grow':'shrink')};
+ for(const id of ['move','turn','core','hold','lock','drop','blocked','over','skate','push','spin','zone','supernova','perfect'])fx[id]=(count=0)=>sound(id,count);
  return fx
 })();
 const font={
@@ -1923,8 +1970,8 @@ function paintPostcard(cv,id){
  }
 }
 const worlds={
- trial:{name:'快速游玩',short:'消除 100 圈，挑战最快用时',stages:['基础挑战'],rules:'转动核心带动整座积木。封环向心收拢，消线后上层沿原列补位，无支撑的长条继续落向核心。棋盘大小固定，速度随圈数提高。'},
- zen:{name:'禅修模式',short:'无限拼搭，自由练习',stages:['无限拼搭'],rules:'核心带动整座积木旋转。封环后向心收拢，消线后上层沿原列补位，无支撑的长条继续落向核心。恒定落速，不限时、不限圈数。'},
+ trial:{name:'快速游玩',short:'消除 100 圈，挑战最快用时',stages:['基础挑战'],rules:'转动核心带动整座积木。封环四面直落，角块斜落。没有支撑的长条会整体补位。棋盘大小固定，速度随圈数提高。'},
+ zen:{name:'禅修模式',short:'无限拼搭，自由练习',stages:['无限拼搭'],rules:'核心带动整座积木旋转。封环后四面直落，角块斜落。没有支撑的长条会整体补位。恒定落速，不限时、不限圈数。'},
  puzzle:{name:'拼图解密',short:'九道棋谱，步步清盘',stages:['拼图解密'],rules:'在规定步数内清空棋盘。'},
  gravity:{name:'万有引力',short:'转动星球，牵引星尘',resource:'质量',field:'锁定',stages:['小行星','蓝色行星','星环巨星','黑洞'],tip:'转核带动内圈，重击推近悬浮块。',rules:'圈内锁定，圈外悬浮。转核时内圈推开悬浮块，优先沿转向滑到最近的空格，平手时往内收。每 3 手自动牵引一次。重击距离越远，推进越深，最多 3 格。封环后内层向心坍缩。'},
  root:{name:'枝繁叶茂',short:'接续根系，唤醒枝叶',resource:'养分',field:'供养',stages:['幼苗','新枝','繁荫','世界树'],tip:'沿绿箭头压入细根，邻近枝叶加快复苏。',rules:'养分沿相邻枝条传递。断供 3 手结壳，命中先破壳。恢复供养后 4 手软化外壳，再每 2 手恢复一级叶色。消除处留下可穿过的细根。把旧砖压入细根，落点和四邻已接通的枝叶额外恢复一手。'},
@@ -2277,7 +2324,7 @@ function growth(){
   kind==='gravity'?w.tip+(zoneActive?'谐振中暂停牵引。':turns%3===2?'下一手牵引。':'再 '+(3-turns%3)+' 手牵引。'):w.tip
 }
 function boardGuide(){
- const falls=['trial','zen','gold'].includes(kind)?'<span class="section">消线时上层沿原列补位，没有支撑的长条会继续落向核心。</span>':'';
+ const falls=['trial','zen','gold'].includes(kind)?'<span class="section">消环后，四面直落，角块斜落。没有支撑的砖块会滑到支点或中线，旁边的空洞会保留。</span>':'';
  return '<em>从四边落向核心</em>边缘浅金箭头提示当前方向，下一块在边缘露出一小截。'+
  '<span class="legend"><span><i class="ticks"></i>围满一圈即可消除。'+(kind==='puzzle'?'横竖连通两端刻度之间的 '+spanWidth()+' 格也能消除。':'横竖长线要在青色短边对应的行或列，填满两端刻度之间的 '+spanWidth()+' 格。外圈的边可以留着封环。')+'</span>'+
  '<span><i class="middle"></i>前方没有遮挡时，积木的前端停在中线。</span>'+
@@ -2294,9 +2341,9 @@ function guideText(mobile){
  const goal=kind==='trial'?'围满一圈就能消除。累计 100 圈停表，长线只计分。结算后可继续无尽。':kind==='zen'?'围满一圈就能消除。不限时，不限圈数，速度恒定。':'每消 1 环或 2 条长线加 1 进度。到 8、20、35 时进化，满 50 通关，可继续无尽。连续 6 手没消除，从第 6 手起每手回缩 0.25，等级保留。';
  const push=rootedWorld()?item('补缺',(mobile?'顺着下落方向滑动':'按空格')+'可以把挡路的旧砖朝缺口推一格。能直接消除时优先消除。'):'';
  const detail=w.rules.replace('再按落下',mobile?'再顺向滑动一次':'再按空格');
- const rules=plainWorld()?'转动核心会带动整座积木。封环后外层向内收拢。'+(kind==='trial'?'圈数越多，落速越快。':''):detail+(kind==='gold'?' 封环时，聚财圈内和圈外一圈的财宝各褪一层锈。':'');
+ const rules=plainWorld()?'转动核心时，已落定的积木一起转，手里的积木保持方向。'+(kind==='trial'?'圈数越多，落速越快。':''):detail+(kind==='gold'?' 封环时，聚财圈内和圈外一圈的财宝各褪一层锈。':'');
  return '<em>'+w.name+'</em>'+(plainWorld()?goal+rules:rules+item('成长',goal))+push+
-  (base52()?item('预演', (mobile?'在棋盘空白处按住不动':'按住 V 或在棋盘上长按')+'，查看补位后的棋盘和下一块直落的虚框。'+(mobile?'保持按住，左右拖动可试转。':'按住 V 时用 Q / E 试转。')+'松开还原，计时和下落照常。'):'')+
+  item('落点','对准缺口稍停，直接消掉的旧砖会变淡。推挤、滑移和谐振时看描边。')+
   item('操作',controls+(mobile?'':'Z 逆旋，X 贴到表面，P 暂停，M 音效。'))+(base52()?item('预转', '落定、消除或补位时，'+(mobile?'点一次左转核或右转核':'提前按 Q 或 E')+'。下一块出现时会快速转核一次，反向可取消预转。'):'')+item('暂存','每手可用一次。暂存后立即接下一块。交换时，取回的积木沿当前方向下落。')
 }
 // These two short, silent replays use the coordinates of two playable 20-cell openings.
@@ -2487,14 +2534,14 @@ function enterWorld(k,deck=null){
  document.body.dataset.world=k;$('arena').dataset.world=k;
  $('arena').hidden=false;$('lobby').hidden=true;
  document.activeElement?.blur();init(false,deck);draw(clock);
- if(!deck&&needPractice(k)){beginPractice();return}
+ if(!deck&&needPractice(k)&&(kind!=='puzzle'||!studyDone())){beginPractice();return}
  if(kind==='puzzle'){
   beginStudy(Math.max(0,records.findIndex(v=>v===null)));
   openBook(true)
  }
 }
 function home(){
- trackClock(false);study=null;$('arena').classList.remove('studying');
+ sfx.stop();trackClock(false);study=null;$('arena').classList.remove('studying');
  $('books').hidden=true;
  inMenu=true;state='menu';pressed=queued=touch=dialog=null;phase=turning=null;active=null;zoneActive=false;zoneTime=hitstop=shake=0;
  $('overlay').hidden=true;$('arena').hidden=true;$('lobby').hidden=false;
@@ -2613,7 +2660,7 @@ function syncZoneUI(){
  const note=zoneActive?(locked?locked+'  +'+z.points+' 分':'手动落下 · 到时自动结算'):
   ready?'暂停下落 '+(zoneDuration()/1000).toFixed(1)+' 秒':'消除蓄能 · 50% 可开启';
  const put=(id,value)=>{const el=$(id);if(el&&el.textContent!==value)el.textContent=value};
- put('zoneTitle',zoneActive?'谐振中':trigger);
+ put('zoneTitle',zoneActive?(zoneTime<=3000?'即将释放':'谐振中'):trigger);
  put('zonePct',zoneActive?seconds:pct+' · F');
  put('zoneNote',note);
  put('zoneTextMobile',zoneActive?seconds:ready?'开启谐振':'谐振 '+pct);
@@ -2629,9 +2676,10 @@ function syncZoneUI(){
  for(const el of [btn,m]){
   el.setAttribute('aria-disabled',String(zoneActive));
   el.classList.toggle('active',zoneActive);el.classList.toggle('ready',ready);
-  el.classList.toggle('urgent',zoneActive&&zoneTime<3000);
+  el.classList.toggle('urgent',zoneActive&&zoneTime<=3000);
  }
  $('arena').classList.toggle('resonating',zoneActive);
+ $('arena').classList.toggle('zoneEnd',zoneActive&&zoneTime<=3000);
  $('zoneFill').style.width=width;$('zoneFillMobile').style.width=(ratio*97.4)+'%';
 }
 function zenTotals(){
@@ -2657,7 +2705,8 @@ function award(n){
  hud()
 }
 function status(s){
- viewKey52=-1;if(s!=='playing')touch=null;
+ if(s==='paused'||s==='ready')sfx.stop?.();
+ if(s!=='playing')touch=null;
  $('arena').dataset.play=s;
  if(s==='playing'&&state==='ready')syncZoneUI();
  trackClock(s==='playing');tickHud();
@@ -2831,7 +2880,7 @@ function rewards(sets,board,ahead=0){
   const v=board.get(k);return removed.has(k)&&(v.rooted||v.temp>0)
  }));
  const gain=removed.size?Math.max(1,Math.round(base*mult*(1+interest/100))):0;
- return {gain,sealed:ringsDone>0,linked,outer,mult,interest,ringsDone,linesDone,perfect:removed.size>0&&removed.size===board.size}
+ return {removed,gain,sealed:ringsDone>0,linked,outer,mult,interest,ringsDone,linesDone,perfect:removed.size>0&&removed.size===board.size}
 }
 function previewClear(landing,board,network=traces){
  const projected=new Map(board);
@@ -2900,6 +2949,11 @@ function init(start=false,deck=null){
  lastOp='';lastKick=[0,0];lockResets=b2b=hitstop=shake=zoneMeter=zoneTime=zoneRings=zoneLines=zoneSpins=zoneTiles=0;zoneActive=false;
  loadBest();syncShapesUI();
  $('overlay').hidden=true;
+ // A same-deal retry starts at the very point the guided opening handed over.
+ if(base52()&&deck?.opening53){
+  ({cells,active,queue,held,canHold,bag,face}=structuredClone(deck.opening53));
+  next=queue[0];conduct();updateNear();status(start?'playing':'ready');hud();refresh();return
+ }
  const d=pick(4);cells=new Map();
  for(let [color,pts]of [
  [1,[[6,7],[6,8],[6,9],[5,8]]],
@@ -2911,6 +2965,18 @@ function init(start=false,deck=null){
  active=lateral(piece(0,d,pieceColors[0],2),pick(2)?1:-1);bag=makeBag(true);
  queue=[randomPiece(),randomPiece(),randomPiece()];next=queue[0];
  if(run.deck52?.example)doubleSetup52();
+ if(run.deck52?.zone53){
+  cells.clear();zoneMeter=50;
+  for(let r=1;r<=2;r++)for(const k of paths().rings[r]){
+   const x=k%N,y=Math.floor(k/N);
+   if(x>=8&&x<=11&&y===9-r)continue;
+   cells.set(k,{pos:[x,y],color:r===1?3:4})
+  }
+  active=piece(2,0,pieceColors[2],2);
+  queue=[piece(2,0,pieceColors[2],2),piece(0,1,pieceColors[0],2),piece(6,3,pieceColors[6],2)];
+  bag=makeBag().filter((id,i)=>i>=7||![2,0,6].includes(id));
+  next=queue[0];conduct();updateNear()
+ }
  status(start?'playing':'ready');hud();refresh()
 }
 // Optional practice link to the fifth move of the seven-piece replay.
@@ -3078,7 +3144,7 @@ function startZone(){
  zoneMeter=0;zoneRings=zoneLines=zoneSpins=zoneTiles=0;
  gravity=lockTime=0;run.zones++;
  events.push({type:'opening',t:0,life:710});
- relabel('手动落下 · 到时自动结算',960);
+ if(!run.deck52?.zone53)relabel('谐振开启　手动落定',900);
  sfx.zone();syncZoneUI();growth()
 }
 // Existing crystals can support another ring or line. Only a change in
@@ -3127,23 +3193,28 @@ function crystallizeInZone(sets,spinKind){
   else v.zoned=true
  }
  if(fragile.length){flash(fragile);burst(fragile,kind==='root'?6:0,4)}
+ if(c.newly)events.push({type:'sealed',pts:[...c.hit].map(k=>cells.get(k)).filter(v=>v.zoned).map(v=>v.pos),t:0,life:370});
  zoneRings+=c.ringsDone;zoneLines+=c.linesDone;zoneTiles+=c.newly;
  if(spinKind){zoneSpins++;run.spins++;if(!c.newly)award(400)}
  prediction=null;syncZoneUI();
  hitstop=Math.max(hitstop,22);shake=Math.max(shake,1);
- sfx.clear(Math.min(6,zoneRings+zoneLines),true,Math.min(2,zoneSpins));
+ if(c.newly)sfx.zoneFX?.('seal',c.ringsDone+c.linesDone);
+ else sfx.clear(1,false,0);
  const prefix=spinKind==='tspin'?'T-SPIN · ':spinKind==='allspin'?'巧旋 · ':'';
+ if(run.deck52?.zone53&&zoneRings===2&&zoneTiles===cells.size){
+  relabel('双环已封存　等倒数归零',1950);return
+ }
  const detail=[c.ringsDone&&'+'+c.ringsDone+' 环',c.linesDone&&'+'+c.linesDone+' 线'].filter(Boolean).join(' ');
  relabel(prefix+(detail?'封存 '+detail:spinKind&&!c.newly?'+400':kind==='heat'?'碎冰':'破壳'),760)
 }
 function detonateZone(){
  if(!zoneActive)return;
- zoneActive=false;zoneTime=0;prediction=null;syncZoneUI();growth();
+ zoneActive=false;zoneTime=0;prediction=null;syncZoneUI();
  pressed=queued=null;
  const pts=[],zonedSet=new Set();
  for(const [k,v] of cells)if(v.zoned){pts.push(v.pos);zonedSet.add(k)}
  if(!pts.length){
-  relabel('谐振结束',650);
+  growth();sfx.zoneFX?.('dissolve');relabel('谐振结束',650);
   // A blocked spawn has no active piece. Resume once, now with normal
   // edge and spawn checks, or keep the current piece exactly as positioned.
   if(!active||[...cells.values()].some(v=>radius(v.pos)===N/2-1))resumeBoard();
@@ -3156,11 +3227,12 @@ function detonateZone(){
  if(groups){b2b++;run.bestB2b=Math.max(run.bestB2b,b2b)}
  hitstop=60;shake=4;
  tally({ringsDone:zoneRings,linesDone:zoneLines},1);
- total+=groups;award(points);
- if(groups)sfx.supernova(groups);
- events.push({type:'release',pts,t:0,life:955});
+ total+=groups;award(points);growth();
+ sfx.supernova(Math.max(1,groups));
+ events=events.filter(e=>e.type!=='opening'&&e.type!=='sealed');
+ events.push({type:'release',pts,t:0,life:1020});
  relabel(title+'  ·  '+(groupText(zoneRings,zoneLines)||pts.length+' 格')+'   +'+points,1300);
- for(const pos of pts)burst([pos],cells.get(key(pos)).color,4);
+
  phase={type:'clear',pts,gain,rings:zoneRings,sets:{hit:zonedSet,bands,rows},t:0,life:560,combo:groups?1:0,fromZone:true}
 }
 function flash(pts){events.push({type:'flash',pts,t:0,life:145})}
@@ -3332,40 +3404,6 @@ function pressLane(landing,board){
  }
  return best
 }
-// Projection lives on the existing prediction, so a re-draw needs no simulation.
-let viewKey52=-1,holdingLook52=false;
-function canLook52(){
- return base52()&&!inMenu&&!dialog&&!zoneActive&&!coach&&!!active&&!turning&&!phase&&!study&&(state==='ready'||state==='playing')
-}
-function afterMove52(p){
- if(!p||!canLook52())return null;
- const spin=detectSpin(active,cells);
- if(p.future52&&p.future52.spin===spin&&p.future52.next===next)return p.future52;
- const board=new Map(p.board);
- for(const pos of p.landing.pts)board.set(key(pos),{pos,color:p.landing.color});
- const result=p.clear?simulateAfter52(board):{board,steps:[]};
- const out=result.board;
- let points=0,charge=0,rings=0,lines=0,streak=b2b;
- for(const [i,step] of result.steps.entries()){
-  if(!i)streak=(step.rings+step.lines>=2||spin)?streak+1:0;
-  const award=clearValue52(step,i+1,i===0?spin:null,streak);
-  points+=award.points;charge+=award.charge;rings+=step.rings;lines+=step.lines
- }
- if(!result.steps.length&&spin){points+=400;charge+=12}
- if(!out.size){points+=PERFECT_BONUS;charge+=35}
- const edge=[...out.values()].some(v=>radius(v.pos)===N/2-1);
- const spawn=next&&!edge?placePiece(next,out):null;
- const ghost=spawn?target(spawn,out):null;
- return p.future52={...result,points,charge,rings,lines,spin,next,ghost,spawn,edge}
-}
-function viewActive52(){
- if(!canLook52())return false;
- if(viewKey52===handSerial)return true;
- if(touch&&!touch.axis&&touch.serial===handSerial&&touch.travel<9&&performance.now()-touch.since>=310)touch.looking=true;
- return !!touch?.looking
-}
-// Try a single quick turn on the projected board, never on the live one.
-let compareAngle52=0;
 function rotatedLayout52(source,d){
  const board=new Map();
  for(const v of source.values()){
@@ -3380,15 +3418,6 @@ function legalAfterTurn52(piece,board){
   if(target(test,board))return test
  }
  return null
-}
-function trialTurn52(base,dir){
- if(!base||!base.spawn||!dir)return base;
- const memo=dir>0?'right52':'left52';
- if(base[memo])return base[memo];
- const board=rotatedLayout52(base.board,dir),spawn=legalAfterTurn52(base.spawn,board);
- const ghost=spawn?target(spawn,board):null;
- if(!spawn)return base[memo]={board:base.board,spawn:base.spawn,ghost:base.ghost,steps:base.steps,charge:base.charge,blocked:true};
- return base[memo]={board,spawn,ghost,steps:base.steps,charge:base.charge,angle:dir}
 }
 function predict(a){
  if(prediction&&prediction.piece===a&&prediction.source===cells)return prediction;
@@ -3523,7 +3552,7 @@ function relabel(text,life=850){
 let traces=new Map(),netDistance=new Map();
 const gridSizes=[20,24,28,28];
 function addPower(amount){
- if(plainWorld())return;
+ if(plainWorld()||coach)return;
  const ms=milestones(),start=level?ms[level-1]:0,span=ms[level]-start;
  const fraction=clamp((field-ground())/(ceiling()-ground()),0,1);
  const step=(ceiling()-ground())*(amount<=12?amount/12:Math.sqrt(amount/12))*(rootedWorld()?1.68-1.03*fraction:1.18-.38*fraction)/span;
@@ -3676,7 +3705,7 @@ function resumeBoard(){
   return
  }
  phase=null;
- if(coach&&coach.index===coach.steps.length)return;
+ if(coach&&coach.index===coach.steps.length&&kind==='puzzle')return;
  if(timedWorld()&&!won&&evoProgress()>=ringGoal()){
   finishSprint();queued=null;draw(clock);openDialog('win');return
  }
@@ -3738,7 +3767,7 @@ function check(combo){
  const {points,charge}=clearValue52({rings:ringsDone,lines:linesDone,bands:sets.bands,removed:pts.length},combo,spinKind,b2b,interest);
  if(kind==='gold'){lastProfit=turns;streak=interest/10}
  tally({ringsDone,linesDone},combo);total+=ringsDone+linesDone;award(points);
- chargeZone(charge);
+ if(!coach)chargeZone(charge);
  const impactLv=ringsDone+linesDone+(spinKind?1:0)+(combo>1?1:0);
  if(impactLv>=2){hitstop=Math.min(60,18+impactLv*10);shake=Math.min(4,.9+impactLv*.75)}
  sfx.clear(combo+Math.max(0,ringsDone+linesDone-1),mult>1||!!spinKind,b2b>=2?b2b-1:0);
@@ -3749,7 +3778,7 @@ function check(combo){
  const b2bTag=!study&&b2b>=2?'连击 +'+Math.min(100,(b2b-1)*25)+'% · ':'';
  const title=plainResult(ringsDone,linesDone,rings-ringsDone,lines-linesDone,fragile.length,mult);
  const bonus=interest?'  复利 +'+interest+'%':'';
- relabel(b2bTag+spinTag+(combo>1?combo+' 连消 · ':'')+title+'  '+(plainWorld()?'+'+points:worlds[kind].resource+' +'+gain)+bonus,1180);
+ if(!coach)relabel(b2bTag+spinTag+(combo>1?combo+' 连消 · ':'')+title+'  '+(plainWorld()?'+'+points:worlds[kind].resource+' +'+gain)+bonus,1180);
  for(let pos of pts)burst([pos],cells.get(key(pos)).color,Math.max(1,Math.min(plainWorld()?4:3,Math.floor(75/pts.length))))
 }
 
@@ -3820,22 +3849,9 @@ function drawIn(pts,sets,board=cells,network=traces,dir=previousDir,radial=false
  }
  return {longest,moves,filled:[...board].filter(([k])=>!occupiedBefore.has(k)).map(([,v])=>v)}
 }
-// One layout feeds both the live animation and the look-ahead. Every tile
-// has a separate start position for each wave, even after several falls.
+// Preserve origin for the settlement animation.
 function settleNormal(pts,sets){
  cells=resolveSupport52(cells,pts,sets)
-}
-function resolveSupport52(board,pts,sets){
- const frame=settleFrame52(board,pts);
- if(sets.bands.size)board=packSectors52(board,sets.bands,frame);
- else drawIn(pts,sets,board,null,frame.first,true);
- for(let pass=0;pass<N;pass++){
-  if(!dropLooseBars52(board,frame)&&(pass||sets.bands.size))break;
-  const starts=new Map([...board].map(([k,t])=>[k,t.from]));
-  board=packSectors52(board,new Set(),frame);
-  for(const v of board.values())v.from=starts.get(key(v.from))
- }
- return board
 }
 function dropLooseBars52(board,{first,period}){
  // A side or overhead attachment is not a supporting foot. Keep ledges
@@ -3908,7 +3924,7 @@ function settle(pts,combo){
  }
  addPower(phase.gain);conduct();updateNear();
  const fresh=shift?new Set(shift.filled.map(v=>key(v.pos))):null;
- const duration=shift?.longest?Math.min(720,375+shift.longest*60):plainWorld()?245:300;
+ const duration=([...cells.values()].some(v=>v.bend53)?425:0)|| (shift?.longest?Math.min(720,375+shift.longest*60):plainWorld()?245:300);
  phase={type:'settle',fresh,t:0,life:chainResize?Math.max(690,duration):duration,combo:combo+1}
 }
 
@@ -3946,7 +3962,105 @@ function compact(){
  }
 }
 function sectorCompact(clearedBands){
- cells=packSectors52(cells,clearedBands)
+ cells=resolveSupport52(cells,[],{bands:clearedBands,rows:[]})
+}
+// Choose a lane only once per wave. The original square face fixes the
+// normal, a removed line pulls perpendicular to itself, corners stay diagonal.
+function resolveSupport52(source,pts,sets){
+ const board=new Map(),tiles=[],cuts=new Set(pts.map(key)),horizontal=new Set(),vertical=new Set();
+ for(const row of sets.rows||[]){
+  if(row[1]===row[0]+1)horizontal.add(Math.floor(row[0]/N));
+  else vertical.add(row[0]%N)
+ }
+ for(const old of source.values()){
+  const from=old.pos,[x,y]=from,a=mid-x,b=mid-y,i=Math.sign(a),j=Math.sign(b);
+  const r=radius(from),ax=Math.abs(a),ay=Math.abs(b),axis=ax-ay;
+  let dx=axis>=0?i:0,dy=axis<=0?j:0,pull=0;
+  for(const band of sets.bands)if(r>band)pull++;
+  if(!pull&&(horizontal.size||vertical.size)){
+   let nx=0,ny=0;
+   if(dx)for(const u of vertical)if((u-x)*i>0&&(mid-u)*i>0&&cuts.has(y*N+u))nx++;
+   if(dy)for(const v of horizontal)if((v-y)*j>0&&(mid-v)*j>0&&cuts.has(v*N+x))ny++;
+   if(nx||ny){
+    if(nx>ny){dx=i;dy=0;pull=nx}
+    else if(ny>nx){dy=j;dx=0;pull=ny}
+    else pull=nx
+   }
+  }
+  const v={...old,from};
+  delete v.glideFrom;delete v.bend53;
+  const t={v,dx,dy,pull,delta:dy*N+dx,k:key(from)};
+  tiles.push(t);board.set(t.k,t)
+ }
+ // Opposing faces cannot cross the centre. At a shared corner, favour
+ // the approaching straight lane on the clockwise side. This is invariant
+ // under quarter turns, insertion order and the preceding piece's direction.
+ const mayMove=t=>{
+  const [x,y]=t.v.pos;
+  return (!t.dx||(mid-x)*t.dx>.5)&&(!t.dy||(mid-y)*t.dy>.5)&&(Math.abs(mid-x-t.dx)>.5||Math.abs(mid-y-t.dy)>.5)
+ };
+ const shift=groups=>{
+  const claimed=new Map();
+  for(const group of groups)for(const t of group){
+   const k=t.k+t.delta,[x,y]=t.v.pos;
+   const priority=(x-mid)*t.dy-(y-mid)*t.dx;
+   const ahead=claimed.get(k);
+   if(!ahead||priority<ahead.priority)claimed.set(k,{group,priority})
+  }
+  const moving=[];
+  for(const group of groups)if(group.every(t=>claimed.get(t.k+t.delta).group===group)){
+   for(const t of group){board.delete(t.k);moving.push(t)}
+  }
+  for(const t of moving){
+   t.v.pos=offset(t.v.pos,t.dx,t.dy);
+   t.k+=t.delta;board.set(t.k,t)
+  }
+  return moving.length
+ };
+ // Remove exactly one layer at a time, from the inside outward. Packed
+ // columns follow their leading tile. Vacant pockets elsewhere stay vacant.
+ tiles.sort((a,b)=>radius(a.v.pos)-radius(b.v.pos)||
+  Math.abs(a.v.pos[0]-mid)+Math.abs(a.v.pos[1]-mid)-Math.abs(b.v.pos[0]-mid)-Math.abs(b.v.pos[1]-mid)||
+  (a.v.pos[0]-mid)*a.dy-(a.v.pos[1]-mid)*a.dx-(b.v.pos[0]-mid)*b.dy+(b.v.pos[1]-mid)*b.dx);
+ for(const t of tiles){
+  for(let n=0;n<t.pull&&mayMove(t)&&!board.has(t.k+t.delta);n++){
+   board.delete(t.k);t.v.pos=offset(t.v.pos,t.dx,t.dy);t.k+=t.delta;board.set(t.k,t)
+  }
+ }
+ // Rigid fragments move one cell together. If a fragment has a foot, its
+ // ledges stay in place. A long bar hanging only by its top can break free.
+ let pass=0;
+ for(;;){
+  const groups=[];pass++;
+  for(const t of tiles){
+   if(t.seen===pass)continue;
+   const group=[t];t.seen=pass;
+   for(let h=0;h<group.length;h++){
+    const q=group[h];
+    for(const s of [1,-1,N,-N]){
+     if(s===1&&q.k%N===N-1||s===-1&&q.k%N===0)continue;
+     const next=board.get(q.k+s);
+     if(next&&next.delta===t.delta&&next.seen!==pass){next.seen=pass;group.push(next)}
+    }
+   }
+   if(group.every(u=>{
+    const front=board.get(u.k+u.delta);
+    return mayMove(u)&&(!front||(!(u.dx&&u.dy)&&front.delta===u.delta))
+   }))groups.push(group)
+  }
+  if(!groups.length||!shift(groups))break
+ }
+ // A beam can span two lanes or hang from a roof. If its entire foot is
+ // empty, settle it as a unit without scattering the tiles into gaps.
+ const out=new Map(tiles.map(t=>[t.k,t.v]));
+ const frame=settleFrame52(out,pts);
+ for(const {v} of tiles)if(v.pos!==v.from)v.bend53=v.pos;
+ for(let i=0;i<N;i++)if(!dropLooseBars52(out,frame))break;
+ for(const {v} of tiles){
+  const m=v.bend53;if(!m)continue;
+  if(m===v.pos||(v.pos[0]-m[0])*(m[1]-v.from[1])===(v.pos[1]-m[1])*(m[0]-v.from[0]))delete v.bend53
+ }
+ return out
 }
 // Compare occupancy on the four faces, nearest the core first. Equal faces
 // can be processed together if the entire position has the same symmetry.
@@ -3986,86 +4100,6 @@ function translateOrbit52(board,group,dx,dy,period){
  for(const [v,pos] of changes){v.pos=pos;board.set(key(pos),v)}
  return true
 }
-function packSectors52(board,clearedBands,frame=settleFrame52(board)){
- // Ties depend on the remaining geometry, never on the incoming piece.
- const {first,period}=frame;
- const rank=([x,y])=>{
-  const a=x-mid,b=y-mid;
-  return [Math.max(Math.abs(a),Math.abs(b)),Math.abs(a)+Math.abs(b),
-   Math.sign(a*b*(Math.abs(a)-Math.abs(b))),key(spin([x,y],(4-first)%4))]
- };
- const order=(a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]||a[3]-b[3];
- const tiles=[...board.values()].map(v=>({v,rank:rank(v.pos)})).sort((a,b)=>order(a.rank,b.rank));
- const out=new Map();
- const normal=([x,y])=>{
-  const a=mid-x,b=mid-y;
-  return [Math.abs(a)>=Math.abs(b)?Math.sign(a):0,Math.abs(b)>=Math.abs(a)?Math.sign(b):0]
- };
- // Stay in the original lane. Only tiles on a corner move diagonally.
- for(const {v} of tiles){
-  let pos=v.pos;
-  const r=radius(pos),[dx,dy]=normal(pos);
-  for(const b of clearedBands){
-   if(b>=r)continue;
-   const p=offset(pos,dx,dy);
-   if(occupied(p,out)||radius(p)>=radius(pos))break;
-   pos=p
-  }
-  out.set(key(pos),{...v,from:v.pos,pos})
- }
- // Reconnect unsupported islands as rigid units. Keep the old normal of the
- // closest brick, so a detached wall never sheds its foot across a well.
- const c=N/2;
- while(out.size){
-  const seen=new Set();
-  function flood(seeds){
-   for(let i=0;i<seeds.length;i++)for(const [dx,dy] of dirs){
-    const p=offset(seeds[i],dx,dy),k=key(p);
-    if(!seen.has(k)&&inBounds(p)&&out.has(k)){seen.add(k);seeds.push(p)}
-   }
-   return seeds
-  }
-  flood([[c-1,c-1],[c,c-1],[c-1,c],[c,c]]);
-  if(seen.size===out.size)break;
-  let root,priority,island;
-  for(const [k,seed] of out)if(!seen.has(k)){
-   seen.add(k);
-   const group=flood([seed.pos]).map(p=>out.get(key(p)));
-   for(const tile of group){
-    const next=rank(tile.pos);
-    // Pull the nearest island first. At equal distance, move less material.
-    if(!root|| (next[1]-priority[1]||group.length-island.length||order(next,priority))<0){
-     root=tile;priority=next;island=group
-    }
-   }
-  }
-  let [dx,dy]=normal(root.pos);
-  if(dx&&dy){
-   // When the diagonal is taken, follow the blocker’s approach. A mirrored
-   // corner cap then lands on the outside of its roof on either side.
-   const blocker=out.get(key(offset(root.pos,dx,dy)));
-   let [u,v]=normal(root.from);
-   if(u&&v&&blocker)[u,v]=normal(blocker.from);
-   if(!u)dx=0;
-   else if(!v)dy=0;
-   else if(island.length>1||blocker||radius(root.pos)===1){
-    if(dx===dy)dx=0;else dy=0
-   }
-  }
-  // A board-spanning arch can touch the far rim. In that case move only
-  // its leading lane. The closest distance to the core strictly decreases
-  // each step until at least that lane reconnects.
-  if(island.some(t=>radius(offset(t.pos,dx,dy))>=c-1&&radius(t.pos)<radius(offset(t.pos,dx,dy)))){
-   island=[root];
-   for(let p=offset(root.pos,-dx,-dy);inBounds(p)&&out.has(key(p));p=offset(p,-dx,-dy))
-    island.push(out.get(key(p)))
-  }
-  // A disconnected arch wrapping all sides cannot move as one rigid
-  // object without choosing an arbitrary side. Lower its matching feet together.
-  if(!translateOrbit52(out,island,dx,dy,period))translateOrbit52(out,[root],dx,dy,period)
- }
- return out
-}
 function update(dt){
  if(state!=='playing')return;
  fieldShown+=(field-fieldShown)*(1-Math.exp(-dt/220));
@@ -4073,7 +4107,13 @@ function update(dt){
  chainResize=Math.max(0,chainResize-dt);zonePulse=Math.max(0,zonePulse-dt);burstTime=Math.max(0,burstTime-dt);
  events.forEach(e=>e.t+=dt);events=events.filter(e=>e.t<e.life);
  if(zoneActive&&!coach){
-  zoneTime=Math.max(0,zoneTime-dt);syncZoneUI();
+  const prev=zoneTime;
+  zoneTime=Math.max(0,zoneTime-dt);
+  for(const sec of [3,2,1]){
+   if(prev>sec*1000&&zoneTime<=sec*1000)sfx.zoneFX?.('warning',sec)
+  }
+  if(prev>520&&zoneTime<=520)sfx.zoneFX?.('intake');
+  syncZoneUI();
   if(zoneTime<=0){
    pressed=queued=null;
    if(!phase&&!turning){detonateZone();return}
@@ -4187,20 +4227,12 @@ function closeDialog(ok=true){
  if((d==='home'&&ok)||((d==='win'||d==='over')&&!ok)){home();return}
  if(d==='win'){status('playing');resumeBoard();return}
  if(d==='reset'&&ok&&study)beginStudy(study.index);else if((d==='reset'&&ok)||d==='over')init(true);
- else if(prior==='paused'){status('playing');openDialog('paused')}
+ else if(prior==='paused'){openDialog('paused');prior='playing'}
  else status(prior)
 }
 function act(name,source){
  if(inMenu)return;
  if(name==='mute'){toggleMute();return}
- if((name==='cw'||name==='ccw')&&(holdingLook52||touch?.looking)){
-  if(viewKey52===handSerial&&canLook52()){
-   const d=name==='cw'?1:-1;
-   compareAngle52=compareAngle52===d?0:d
-  }
-  return
- }
- if(viewKey52!==-1)viewKey52=-1;
  if(coach){practiceAction(name);return}
  if(name==='book'){openBook();return}
  if(study&&(name==='detail'||name==='undo')){undoHand();return}
@@ -4285,7 +4317,7 @@ addEventListener('keydown',e=>{
  if(e.ctrlKey||e.altKey||e.metaKey)return;
  if(inMenu){menuKey(e);return}
  const k=e.code,d=active?active.dir:0;
- if(k==='KeyV'&&canLook52()){e.preventDefault();if(!e.repeat){holdingLook52=true;viewKey52=handSerial;compareAngle52=0}return}
+
  if(coach){
   if(k==='Escape'){e.preventDefault();if(!e.repeat)practiceAction('skip');return}
   if(k==='Enter'||k==='Space'&&document.activeElement===$('guideSkip')){
@@ -4327,18 +4359,12 @@ addEventListener('keydown',e=>{
  if(k==='Escape'&&state==='ready')return;
  act(action,k)
 });
-addEventListener('keyup',e=>{if(e.code==='KeyV'){holdingLook52=false;viewKey52=-1}if(pressed?.source===e.code)pressed=null});
-function autopause(){holdingLook52=false;viewKey52=-1;touch=null;pressed=null;if(coach)return;if(state==='playing')openDialog('paused')}
+addEventListener('keyup',e=>{if(pressed?.source===e.code)pressed=null});
+function autopause(){touch=null;pressed=null;if(coach)return;if(state==='playing')openDialog('paused')}
 addEventListener('blur',autopause);document.addEventListener('visibilitychange',()=>{if(document.hidden)autopause()});
 let touch=null;
 function gesturePoint(e,release=false){
  const t=touch;if(!t||t.id!==e.pointerId)return;
- if(t.looking||(canLook52()&&!t.axis&&t.travel<9&&performance.now()-t.since>=310)){
-  t.looking=true;
-  const dx=e.clientX-t.x;
-  t.angle=Math.abs(dx)>Math.max(26,1.4*t.unit)?Math.sign(dx):0;
-  return
- }
  if(!active||t.serial!==handSerial||dialog||t.dir!==active.dir||turning||phase&&phase.type!=='slide'||t.coach!==coach||t.index!==coach?.index){touch=null;return}
  const x=e.clientX-t.x,y=e.clientY-t.y,side=t.dir%2?y:x;
  const [dx,dy]=dirs[t.dir],along=dx*x+dy*y;
@@ -4366,7 +4392,7 @@ function gesturePoint(e,release=false){
   touch=null;act('turn','gesture')
  }
 }
-$('game').oncontextmenu=e=>{if(canLook52())e.preventDefault()};
+$('game').oncontextmenu=e=>{if(!inMenu&&!dialog)e.preventDefault()};
 $('game').onpointerdown=e=>{
  if(touch||dialog||inMenu||!active||turning||phase&&phase.type!=='slide'||e.button!==0||e.isPrimary===false)return;
  const size=$('game').getBoundingClientRect().width;
@@ -4517,7 +4543,7 @@ function paintBoard(){
  }
 }
 function incoming(t){
- if(!next||coach||zoneActive)return;
+ if(!next||coach&&!base52()||zoneActive)return;
  g.save();g.translate(292,292);g.rotate(next.dir*Math.PI/2);
  const shape=next.pts.map(p=>spin(p,(4-next.dir)%4));
  const offsetX=next.dir===(active?.dir??previousDir)?54:0;
@@ -4643,7 +4669,7 @@ function effects(){
  for(const e of events){
  const u=e.t/e.life,k=1-u;
  g.save();g.globalAlpha=Math.min(1,k*1.6);
- if(e.type==='opening'||e.type==='release'){
+ if(e.type==='opening'||e.type==='release'||e.type==='sealed'){
   resonanceFX(e,u)
  }else if(e.type==='polish'){
   g.translate(center,center+125*N/16);g.scale(N/16,N/16);
@@ -5000,7 +5026,11 @@ function tileLayer(t,floating=false){
  if(slide&&src&&(!turning||loose)){
  const u=slide.t/slide.life;
  const f=rootedWorld()&&(slide.type==='settle'||slide.pressFrom)?1-u*u*(3-2*u):(1-u)**3;
- x+=(src[0]-x)*f;y+=(src[1]-y)*f
+ if(slide.type==='settle'&&v.bend53){
+  const p=clamp((u-.5)*2,0,1),q=clamp(u*2,0,1);
+  const [a,b]=v.bend53,m=q*q*(3-2*q),n=p*p*(3-2*p);
+  x=src[0]+(a-src[0])*m+(x-a)*n;y=src[1]+(b-src[1])*m+(y-b)*n
+ }else{x+=(src[0]-x)*f;y+=(src[1]-y)*f}
  }
  const yy=xy(y)+(loose&&!slide&&!softMotion&&!v.zoned?.88*Math.sin(t*.002+x+y):0);
  g.save();g.translate(xy(x),yy);softenImpact(lock,k);
@@ -5009,11 +5039,13 @@ function tileLayer(t,floating=false){
  }
  if(v.zoned||phase?.fromZone&&phase.sets.hit.has(k))drawChargeTile(t,x,y);
  else{
+  const fading=cue53&&cue53.hit.has(k);
+  if(fading)g.globalAlpha*=1-.59*cue53.amount;
   block(g,0,0,v.color);
   if(kind==='gold')paintTreasure(g,v,t);
   else if(!plainWorld())paintMaterial(g,kind,loose?{...v,float:true}:v,t);
   if(rootedWorld()||kind==='gold')progressDots(v,t);
-  if(!phase&&!turning&&holes.length<=2&&(nearSet.has(k)||lineHints.has(k))){
+  if(!fading&&!phase&&!turning&&holes.length<=2&&(nearSet.has(k)||lineHints.has(k))){
    g.globalAlpha=pulse;g.strokeStyle=nearSet.has(k)?'#fff496':'#6cedff';g.lineWidth=2.5;g.beginPath();g.roundRect(1.5,1.5,29,29,7);g.stroke()
   }
  }
@@ -5040,6 +5072,7 @@ function absorb(){
 function drawGaps(t){
  const f=softMotion?.9:.78+.14*Math.sin(t*.0026);
  for(const {x,y,ring} of holes){
+  if(cue53?.hit.has(y*N+x))continue;
   g.save();g.translate(xy(x)+16,xy(y)+16);
   g.fillStyle=ring?'#ffdc74':'#5de4e6';
   g.globalAlpha=.075*f;g.fillRect(-14,-14,28,28);
@@ -5108,91 +5141,24 @@ function drawPressure(info,t,progress=null){
  g.restore()
 }
 // Same scale as the live board. Keep the result label off the blocks.
-function pill52(main,aside,pts,d,look=false){
- const u=N/16;
- g.save();g.scale(u,u);
- g.font='760 17px "PingFang SC","Microsoft YaHei",sans-serif';
- const a=Math.ceil(g.measureText(main).width);
- g.font='650 15px "PingFang SC","Microsoft YaHei",sans-serif';
- let b=aside?Math.ceil(g.measureText(aside).width):0;
- if(a+b>416)b=0;
- const w=a+32+(b?b+30:0),h=36,ox=center/u;
- const options=d===2?[-211,211,-179,179]:[211,-211,179,-179];
- let spot=null;
- for(const off of options){
-  const y=ox+off;
-  for(const x of [ox,ox-240+w/2,ox+240-w/2]){
-   if(pts.every(([i,j])=>Math.abs((xy(j)+16)/u-y)>h/2+14||Math.abs((xy(i)+16)/u-x)>w/2+14)){
-    spot=[x,y];break
-   }
-  }
-  if(spot)break
- }
- if(!spot){g.restore();return}
- const fg=look?'#b8f2e9':'#ffe3a0';
- g.translate(spot[0]-w/2,spot[1]);
- g.beginPath();g.roundRect(0,-h/2,w,h,10);
- g.fillStyle=look?'#173a40':'#353037';g.fill();
- g.strokeStyle=look?'#579d9a':'#a78950';g.lineWidth=1.4;g.stroke();
- g.textAlign='left';g.textBaseline='middle';g.fillStyle=fg;
- g.font='760 17px "PingFang SC","Microsoft YaHei",sans-serif';g.fillText(main,16,1);
- if(b){
-  box(g,a+30,-9,1,18,look?'#508482':'#776753');
-  g.fillStyle=look?'#e2f8ff':'#f8e7cb';g.font='650 15px "PingFang SC","Microsoft YaHei",sans-serif';
-  g.fillText(aside,a+46,1)
- }
- g.restore()
+// The clock follows the projected landing, not the falling piece.
+// No delayed actions or timers survive a move, a new hand or a core turn.
+let cue53=null;
+function readCue53(t){
+ if(!active||turning||phase||study||zoneActive||inMenu||dialog)return null;
+ if(coach&&(!base52()||coach.steps[coach.index]?.[0]!=='drop'))return null;
+ const p=predict(active);
+ if(!p?.clear?.removed?.size||p.pressure||p.pushed||p.slip)return null;
+ if(cue53?.prediction===p){cue53.amount=cueMix53(t,cue53.start);return cue53}
+ const footprint=p.landing.pts.map(key).sort((a,b)=>a-b).join('.');
+ const same=cue53&&cue53.board===cells&&cue53.hand===handSerial&&cue53.footprint===footprint;
+ const start=same?cue53.start:t;
+ return {prediction:p,board:cells,hand:handSerial,footprint,start,hit:p.clear.removed,amount:cueMix53(t,start)}
 }
-function rewardChip52(p){
- const f=afterMove52(p);
- if(!f)return;
- const a=f.steps[0],lead=f.spin==='tspin'?'T 旋入 · ':f.spin?'巧旋 · ':'';
- const multi=multi52(a.rings,a.lines);
- const detail=(f.steps.length>1?f.steps.length+' 段连消':!f.board.size?'清盘':groupText(f.rings,f.lines)+(multi>1?' ×'+multi:''));
- const points='  +'+f.points.toLocaleString('en-US');
- const occupied=[...cells.values()].map(v=>v.pos).concat(active.pts,p.landing.pts);
- const hint=matchMedia('(pointer: coarse)').matches?'长按预演':'按住 V 预演';
- pill52(lead+detail+points, hint,occupied,active.dir)
-}
-function paintLook52(t){
- const d=touch?.looking?touch.angle||0:compareAngle52;
- const f=trialTurn52(afterMove52(predict(active)),d);
- if(!f)return false;
- g.save();g.drawImage(frame,0,0,584,584);
- const colour='#94e2da';
- g.strokeStyle=colour;g.lineWidth=2.7;g.strokeRect(33,33,518,518);
- // The live lock timer keeps running behind this projection.
- if(lockTime>0&&inContact()){
-  const left=clamp(1-lockTime/LOCK_MS,0,1);
-  fill(center-79,544,158,10,'#102333');
-  fill(center-76,546,152*left,6,left<.35?'#ff996b':'#ffdf8f')
- }
- g.translate(center,center);g.scale(16/N,16/N);g.translate(-center,-center);
- g.fillStyle='#11263561';g.fillRect(xy(0),xy(0),N*32,N*32);
- for(const v of f.board.values())block(g,xy(v.pos[0]),xy(v.pos[1]),v.color);
- core(t);
- const a=f.ghost,pts=[...f.board.values()].map(v=>v.pos);
- if(a){
-  // Next shape's starting lane, without rotating, moving, or spending Hold.
-  const tone=palette[a.color][1];
-  for(const [x,y] of a.pts){
-   g.fillStyle=tone;g.globalAlpha=.23;g.beginPath();g.roundRect(xy(x)+1.4,xy(y)+1.4,29.2,29.2,6);g.fill();
-   g.globalAlpha=1;g.lineWidth=2.6;g.strokeStyle=tone;g.stroke()
-  }
-  pts.push(...a.pts);
-  if(key(a.p)!==key(f.spawn.p)&&!f.spawn.pts.some(v=>a.pts.some(q=>key(q)===key(v)))){
-   g.globalAlpha=.84;
-   for(const [x,y] of f.spawn.pts)block(g,xy(x),xy(y),a.color,1,true);
-   pts.push(...f.spawn.pts);g.globalAlpha=1
-  }
-  g.save();g.translate(center,center);g.rotate(a.dir*Math.PI/2);
-  const y=-N*16;
-  g.fillStyle=colour;g.beginPath();g.moveTo(-13,y-12);g.lineTo(13,y-12);g.lineTo(0,y+2);g.fill();g.restore()
- }
- const head=f.blocked?'转核受阻':f.angle?(f.angle===1?'试转 · 右':'试转 · 左'):f.edge?'触及边界':!a?'下一块受阻':!f.board.size?'清盘后':f.steps.length>1?f.steps.length+' 段连消后':f.steps.length?'消除后':'落定后';
- const tail=f.blocked?'松开还原':a?('下一块 '+shapeNames[a.id]+' '+dirGlyph[a.dir]+(f.angle?'  ·  松开还原':touch?.looking?'  ·  左右拖动试转':'  ·  Q / E 试转')):'换个落点';
- pill52(head+(f.charge?'  ·  谐振 '+Math.min(100,zoneMeter+f.charge)+'%':''),tail,pts,a?.dir??active.dir,true);
- g.restore();return true
+function cueMix53(t,start){
+ if(softMotion)return +(t-start>=115);
+ const z=clamp((t-start-110)/110,0,1);
+ return z*z*(3-2*z)
 }
 function forecast(t){
  const p=predict(active);if(!p)return;
@@ -5215,12 +5181,14 @@ function forecast(t){
    else if(c.gain&&!plainWorld())text+=' · '+worlds[kind].resource+' +'+c.gain;
    else if(groups)text+=' · 合计 +'+c.zonePoints
   }else if(c.perfect){text+='  ·  清盘 +'+PERFECT_BONUS;gold=true}
+  if(!cue53){
   g.save();g.strokeStyle=gold?'#fff294':'#68eeff';g.lineWidth=3;
   g.globalAlpha=softMotion?.77:.69+.12*Math.sin(t*.003);
   for(const k of c.hit){
    g.beginPath();g.roundRect(xy(k%N)+1,xy(Math.floor(k/N))+1,30,30,7);g.stroke()
   }
   g.restore()
+  }
  }else if(!p.pressure&&!study&&!turns&&active.id===0&&holes.length){
   text='';
   for(const dir of [-1,1]){
@@ -5241,8 +5209,13 @@ function forecast(t){
   const tag=getComputedStyle(document.querySelector('.mobile')).display!=='none'?'顺向划动 ':'[空格] ';
   text=text?tag+'压入 · '+text:tag+(p.pressure.sprout?'沿根压入':'重落推进 1 格')
  }
+ if(run.deck52?.zone53&&turns<2&&active.id===2&&c?.ringsDone){
+  const phone=getComputedStyle(document.querySelector('.mobile')).display!=='none';
+  if(!turns&&!zoneActive&&zoneMeter>=50)text=phone?'先点「开启谐振」':'按 F 开启谐振';
+  else if(zoneActive&&zoneRings===turns)text=(phone?'向下滑动':'按空格')+(turns?' · 叠上外环':' · 封存内环')
+ }
  if(!text||coach)return;
- if(c&&canLook52()){rewardChip52(p);return}
+ if(cue53&&cue53.amount<.45)return;
  g.save();
  const b=N/16;
  const side=active.dir===2?-1:1;
@@ -5330,32 +5303,80 @@ const rails={
  trial:['#344968','#829abc'],zen:['#2a5469','#83bdd2'],puzzle:['#4a4878','#a39edf'],
  gravity:['#393e70','#9695dd'],root:['#24504e','#74bfa0'],heat:['#624445','#ed9664'],gold:['#614050','#e5ae6a']
 };
+// The board remains readable in the centre. The inward rush stays behind play.
+function eclipse53(){
+ const release=events.find(e=>e.type==='release');
+ if(!zoneActive&&!release)return;
+ const age=zoneMax-zoneTime,ending=zoneActive&&zoneTime<=3000;
+ const mix=softMotion?1:release?Math.max(0,1-release.t/785):clamp(age/290,0,1);
+ if(!mix)return;
+ const tension=ending?1-zoneTime/3000:0;
+ const pulse=!softMotion&&ending?Math.pow(1-(Math.ceil(zoneTime/1000)-zoneTime/1000),4):0;
+ g.save();g.translate(center,center);g.globalAlpha=mix;
+ const color=ending?'#ff7852':'#8596ff';
+ const a=g.createRadialGradient(0,0,18,0,0,352);
+ a.addColorStop(0,'#9b70fe42');a.addColorStop(.32,'#130e405c');a.addColorStop(.61,'#0d092f98');a.addColorStop(1,ending?'#bc415761':'#6652dd77');
+ fill(-256,-256,512,512,a);
+ const edge=g.createLinearGradient(0,-256,0,-148);
+ edge.addColorStop(0,color+'52');edge.addColorStop(.29,color+'18');edge.addColorStop(1,color+'00');
+ for(let i=0;i<4;i++){
+  g.globalAlpha=mix*(.68+.3*tension+.29*pulse);
+  fill(-256,-256,512,108,edge);g.rotate(Math.PI/2)
+ }
+ if(!softMotion){
+  const flow=age*.00043+tension*tension*1.04;
+  for(let i=0;i<54;i++){
+   const ang=i*2.3999632,d=1-(flow*(.69+i%7*.063)+i*.6180339)%1;
+   const x=Math.cos(ang),y=Math.sin(ang);
+   const max=255/Math.max(Math.abs(x),Math.abs(y));
+   const r=63+(max-63)*d,tail=Math.min(max-r,1.8+(i%4)*1.9+d*(4+tension*23));
+   g.globalAlpha=mix*Math.sin(d*Math.PI)*(.15+.085*(i%4)+pulse*.27);
+   g.lineWidth=.7+(i%3)*.32;g.strokeStyle=i%5?'#d2ceff':'#fff5c1';
+   g.beginPath();g.moveTo(r*x,r*y);g.lineTo((r+tail)*x,(r+tail)*y);g.stroke()
+  }
+ }
+ g.restore()
+}
 function drawZoneOverlay(t){
  if(study||!zoneActive&&zoneMeter<50)return;
- g.save();
+ g.save();g.translate(center,center);
  if(zoneActive){
-  const remain=clamp(zoneTime/zoneMax,0,1),soon=zoneTime<3000;
-  const tint=soon?'#ff9874':'#ffda7d';
-  const glow=g.createRadialGradient(center,center,118,center,center,350);
-  glow.addColorStop(0,'#4a246400');glow.addColorStop(1,'#dc88221c');
-  fill(36,36,512,512,glow);
-  g.translate(center,center);
+  const remain=clamp(zoneTime/zoneMax,0,1),soon=zoneTime<=3000;
+  const tint=soon?'#ff845f':'#c0acff',lite=soon?'#ffe3a0':'#e9f4ff';
+  const beat=soon&&!softMotion?Math.pow(1+zoneTime/1000-Math.ceil(zoneTime/1000),4):0;
   for(let i=0;i<4;i++){
    g.rotate(Math.PI/2);
    for(const sign of [1,-1]){
     g.save();g.scale(sign,1);
-    fill(0,-263,255,5,'#624432');fill(0,-263,255*remain,5,tint);
-    fill(0,-263,255*remain,1.6,'#fff4bd');
-    const x=clamp(255*remain,4,253);
-    fill(x-3,-265,6,9,'#fff5cf');
+    const x=15+240*remain;
+    fill(14,-263,241,5,soon?'#733a49':'#4a4483');
+    fill(14,-263,x-14,5,tint);fill(14,-263,x-14,1.5,lite);
+    fill(x-2,-265,4,8,lite);
     g.restore()
    }
-   fill(-261,-263,39,3,tint);fill(-263,-261,3,39,tint);
-   g.save();g.translate(-260,-260);g.rotate(Math.PI*.25);
-   fill(-7,-7,14,14,'#472b28');fill(-5,-5,10,10,tint);fill(-2,-2,4,4,'#fffddd');g.restore()
+   g.save();g.translate(-259,-259);g.rotate(Math.PI*.25);
+   fill(-7,-7,14,14,soon?'#7e3237':'#5950a8');fill(-5,-5,10,10,tint);fill(-2,-2,4,4,lite);
+   g.restore()
   }
+  // Confine the last seconds to the physical footprint of the core.
+  g.scale(16/N,16/N);
+  const arc=(r,from,to,line,col)=>{
+   g.beginPath();g.arc(0,0,r,from,to);g.strokeStyle=col;g.lineWidth=line;g.stroke()
+  };
+  const tau=2*Math.PI;
+  if(soon){
+   g.fillStyle='#411e30';g.beginPath();g.arc(0,0,31,0,tau);g.fill();
+   g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff2cd';
+   g.font='900 '+(41+beat*5)+'px system-ui,sans-serif';
+   g.fillText(String(Math.max(1,Math.ceil(zoneTime/1000))),0,.3);
+  }
+  const sweep=soon?1+zoneTime/1000-Math.ceil(zoneTime/1000):remain;
+  g.lineCap='round';
+  arc(30,0,tau,4.7,'#211933');
+  g.shadowBlur=softMotion?0:9;g.shadowColor=tint;
+  arc(30,-tau/4,(sweep-.25)*tau,3.6+beat,tint);
+  arc(30,-tau/4,(sweep-.25)*tau,1.4,lite);
  }else{
-  g.translate(center,center);
   g.rotate(softMotion?.78:t*.00056);
   for(let i=0;i<2;i++){
    g.rotate(Math.PI);
@@ -5365,41 +5386,64 @@ function drawZoneOverlay(t){
  g.restore()
 }
 function drawChargeTile(t,x,y){
- const a=softMotion?.4:.5+.5*Math.cos((x+y)*.54-t*.002);
+ const phase53=(x+y)*.54-t*.004;
+ const a=softMotion?.33:Math.pow(.5+.5*Math.cos(phase53),4);
  g.save();block(g,0,0,7,1,true);
- g.globalAlpha*=.23+.55*a;
- g.fillStyle='#fffde5';g.beginPath();g.moveTo(6,20);g.lineTo(6,14);g.lineTo(15,5);g.lineTo(21,5);g.fill();
- g.beginPath();g.moveTo(18,16);g.lineTo(19,20);g.lineTo(23,21);g.lineTo(19,22);g.lineTo(18,26);g.lineTo(17,22);g.lineTo(13,21);g.lineTo(17,20);g.fill();g.restore()
+ const opacity=g.globalAlpha;
+ g.globalAlpha=opacity*(.16+.63*a);g.fillStyle='#fffdeb';
+ g.beginPath();g.moveTo(3,20);g.lineTo(3,14);g.lineTo(14,3);g.lineTo(20,3);g.fill();
+ g.translate(17,16);g.globalAlpha=opacity*.92;
+ g.fillStyle='#995113';g.beginPath();g.moveTo(0,-7);g.lineTo(5,0);g.lineTo(0,7);g.lineTo(-5,0);g.fill();
+ g.fillStyle='#fffce3';g.beginPath();g.moveTo(0,-5);g.lineTo(3.4,0);g.lineTo(0,5);g.lineTo(-3.4,0);g.fill();
+ g.restore()
 }
 function resonanceFX(e,u){
- g.save();g.translate(center,center);
- const opening=e.type==='opening',tone=opening?'#ffdf9f':'#fff0a2';
- const age=opening?u:clamp((u-.19)/.81,0,1);
- const r=(1-(1-age)**2)*(N*16-34)+32;
- g.globalAlpha=.55*Math.sin(age*Math.PI);
- if(softMotion){g.restore();return}
- for(let n=0;n<2;n++){
-  g.lineWidth=n?1.5:3;
-  g.strokeStyle=n?'#ff965d':tone;
-  const s=r*(1-.12*n);g.strokeRect(-s,-s,s*2,s*2)
- }
- if(!opening){
-  const a=clamp(u*2.1,0,1);
-  g.rotate(a*a*.78);
-  const stride=Math.max(1,Math.ceil(e.pts.length/56));
-  for(let i=0;i<e.pts.length;i+=stride){
-   const [x,y]=e.pts[i],xx=xy(x)+16-center,yy=xy(y)+16-center;
-   const stop=Math.min(.78,34/Math.hypot(xx,yy));
-   const head=1-(1-stop)*a,tail=1-(1-stop)*a*.73;
-   g.globalAlpha=.82*Math.sin(a*Math.PI);
-   g.strokeStyle='#ffdf75';g.lineWidth=2.4;
-   g.beginPath();g.moveTo(xx*head,yy*head);g.lineTo(xx*tail,yy*tail);g.stroke();
-   fill(xx*head-2.5,yy*head-2.5,5,5,'#fff4c1')
+ if(softMotion)return;
+ const start=e.type==='opening',sealed=e.type==='sealed',radius=N*16;
+ g.save();g.translate(center,center);g.globalCompositeOperation='lighter';
+ const wave=(r,c,width,alpha)=>{
+  g.globalAlpha=clamp(alpha,0,1);
+  g.strokeStyle=c;g.lineWidth=width;g.beginPath();g.arc(0,0,r,0,2*Math.PI);g.stroke()
+ };
+ if(sealed){
+  const w=(1-u)**2;
+  for(const [x,y] of e.pts){
+   const xx=xy(x)+16-center,yy=xy(y)+16-center;
+   g.globalAlpha=.81*w;g.fillStyle='#fff2bd';g.beginPath();g.roundRect(xx-15,yy-15,30,30,8);g.fill();
+   const len=Math.hypot(xx,yy),d=1+(12+22*u)/len;
+   g.lineWidth=2*w+.4;g.strokeStyle='#ffcd52';
+   g.beginPath();g.moveTo(xx,yy);g.lineTo(xx*d,yy*d);g.stroke()
   }
-  g.globalAlpha=.65*Math.sin(age*Math.PI);
-  for(let i=0;i<12;i++){
-   g.rotate(Math.PI/6);
-   const d=r*(i%2?.77:.51);fill(d,-1.5,11,3,tone);fill(d+4,-4,3,8,tone)
+  wave(32+u*119,'#ffdd73',3,.6*(1-u));
+  g.restore();return
+ }
+ const gather=clamp(u/(start?.35:.28),0,1);
+ const show=clamp((u-(start?.32:.21))/(start?.68:.79),0,1);
+ const hue=start?'#aa96ff':'#ff9549',light=start?'#baefff':'#ffe58a';
+ if(gather<1){
+  wave(28+radius*(1-gather)**2,light,1+gather*3,Math.sin(gather*Math.PI)*.67);
+  const stride=start?1:Math.max(1,Math.ceil(e.pts.length/64)),len=start?32:e.pts.length;
+  for(let i=0;i<len;i+=stride){
+   const x=start?Math.cos(i*2.39996)*radius:xy(e.pts[i][0])+16-center;
+   const y=start?Math.sin(i*2.39996)*radius:xy(e.pts[i][1])+16-center;
+   const f=1-gather*gather*(1-27/Math.hypot(x,y));
+   g.globalAlpha=Math.sin(gather*Math.PI)*.65;g.lineWidth=start?1.7:3.2;g.strokeStyle=light;
+   g.beginPath();g.moveTo(x*f,y*f);g.lineTo(x*(f+.26),y*(f+.26));g.stroke()
+  }
+ }
+ if(show>0){
+  const d=1-(1-show)**2.4,w=(1-show)**1.75,r=27+d*radius*1.22;
+  const ring=g.createRadialGradient(0,0,0,0,0,r);
+  ring.addColorStop(0,light+'c0');ring.addColorStop(.48,hue+'20');ring.addColorStop(.91,hue+'4f');ring.addColorStop(1,light+'00');
+  g.globalAlpha=w*.74;fill(-r,-r,r*2,r*2,ring);
+  wave(r,light,2+5*w,w*.79);wave(r*.93,hue,1.5,w*.88);
+  const n=start?24:44;
+  for(let i=0;i<n;i++){
+   const a=i*2.39996,x=Math.cos(a),y=Math.sin(a),distance=r*(.55+(i*17%11)*.05);
+   const size=1.1+(i%5)*.61;
+   g.globalAlpha=w;g.strokeStyle=i%3?light:hue;g.lineWidth=size;
+   const tail=distance-(6+32*w)*(1+i%3*.5);
+   g.beginPath();g.moveTo(distance*x,distance*y);g.lineTo(tail*x,tail*y);g.stroke()
   }
  }
  g.restore()
@@ -5421,8 +5465,8 @@ function draw(t){
  g.setTransform(2,0,0,2,-52,-52);g.clearRect(0,0,584,584);
  g.save();
  if(!softMotion&&shake>.12)g.translate(Math.sin(t*.21)*shake,Math.cos(t*.27)*shake);
- if(viewActive52()&&paintLook52(t)){g.restore();return}
- g.drawImage(frame,0,0,584,584);arrows(t);incoming(t);
+ cue53=readCue53(t);
+ g.drawImage(frame,0,0,584,584);eclipse53();if(!zoneActive)arrows(t);incoming(t);
  g.save();g.beginPath();g.rect(pad,pad,512,512);g.clip();
  const zoom=1+(N/zoomStart-1)*(chainResize/675)**2;
  if(chainResize>0){
@@ -5497,7 +5541,7 @@ function draw(t){
  }
  }
  contactLine();effects();if(coach)practiceFocus(t);g.restore();
- if(zoneActive)drawZoneOverlay(t);
+ if(zoneActive){drawZoneOverlay(t);arrows(t)}
  if(phase?.type==='perfect'&&!coach)paintPerfect(phase);
  g.restore()
 }
@@ -5523,20 +5567,31 @@ function makePractice(k){
   }
  };
  const start=(active,title,steps,done,extra={})=>({
-  board,active,queue:[block(6),block(3),block(4)],title,steps,done,...extra
+  board,active,queue:[[6,1],[1,2],[4,3]].map(([id,d])=>piece(id,d,pieceColors[id])),title,steps,done,...extra
  });
  switch(k){
   case 'trial':
   case 'zen':{
-   // Rotate a vertical I into a four-cell gap. Each step has a single visible effect.
+   // The first ring is missing its left edge. Only the stack turns with the core.
    const left=k==='zen',a=block(2,+left,3);
    a.pts=shapes[2].map(([u])=>[a.p[0],a.p[1]+(left?-u:u)]);
-   ring(1,(x,y)=>y===8,[3,4,6,3]);
-   return start(a,'围成一圈',[
-    left?['minus','把长条向左移一格','向左拖动，把长条移一格']:['plus','把长条向右移一格','向右拖动，把长条移一格'],
-    ['turn','把长条转成横向','轻点棋盘，把长条转成横向'],
-    ['drop','落下长条，补齐这一圈','向下滑动，补齐这一圈']
-   ],left?'围满一圈就能消除。不限时，慢慢拼。':'消掉了第一圈！正式挑战要消满 100 圈。')
+   ring(1,x=>x===8,[3,4,6,3]);
+   for(let y=8;y<=11;y++)board.push([12,y,5]);
+   const steps=[
+    left?['minus','把长条向左移一格','向左拖动一格','平移']:['plus','把长条向右移一格','向右拖动一格','平移'],
+    ['turn','把长条旋成横向','轻点棋盘，把长条转横','旋转积木'],
+    ['fast','顺着来向按一下，向下走一格','点一下，让长条下降一格','加速下落'],
+    ['cw','右转核心，把左侧缺口转到上方','点右转核，把缺口转到上方','旋转核心'],
+    ['drop','按空格补齐缺口，消掉变淡的一圈','向下滑动，消掉变淡的一圈','直接落定'],
+    ['hold','把右侧的方块存起来，换下一块','点暂存，先收起右边的方块','暂存 · 每手一次'],
+    ['minus','积木从左边来，向上移一格','左边来块，向上拖动一格','侧面来块'],
+    ['drop','向右落定，下一块从下方来','向右滑动落定，下一块从下方来','四面来块']
+   ];
+   // Touch has direct swipe-to-lock. Never teach a keyboard-only gesture.
+   if(getComputedStyle(document.querySelector('.mobile')).display!=='none')steps.splice(2,1);
+   return start(a,'围成一圈',steps,'转核时，飞来的积木保持方向。',{
+    queue:[[3,1],[0,3],[1,2]].map(([id,d])=>piece(id,d,pieceColors[id],d===2?1:2))
+   })
   }
   case 'puzzle':
    ring(1,x=>x===8,[4,3,6,0]);
@@ -5577,7 +5632,7 @@ function makePractice(k){
 }
 // Practice takes a temporary board. The paused game retains its exact references.
 const seenPractice=new Set();
-const practiceKey=k=>'coredrop.guide51.'+k;
+const practiceKey=k=>'coredrop.guide53.'+k;
 function needPractice(k){
  if(seenPractice.has(k))return false;
  try{return localStorage.getItem(practiceKey(k))!=='1'}catch{return true}
@@ -5594,18 +5649,29 @@ function beginPractice(replay=false){
  $('arena').classList.add('practising');
  $('arena').classList.toggle('studying',kind==='puzzle');
  N=20;mid=9.5;level=0;
+ if(kind==='puzzle'&&!replay){
+  Object.assign(coach,{livePuzzle:true,title:'第 1 题 · 转境',steps:[
+   ['cw','按 E 把缺口转到右侧，转核不耗步数','点右转核，转动不耗步数','转核不耗步数']
+  ],done:'轮到你了'});
+  beginStudy(0);$('guideBar').hidden=false;$('guideSkip').textContent='跳过引导';
+  updatePractice();draw(clock);return
+ }
  const lesson=makePractice(kind);
  Object.assign(coach,lesson);
  traces=new Map((lesson.traces||[]).map(p=>[key(p),p]));netDistance=new Map();
  cells=new Map(lesson.board.map(([x,y,color,extra])=>[key([x,y]),{pos:[x,y],color,...extra}]));
  active=lesson.active;next=lesson.queue[0];queue=lesson.queue.slice();
  held=lesson.held||null;canHold=true;
- bag=[0,1,2,3,4,6,7];events=[];phase=turning=waiting=prediction=null;study=null;
+ run=emptyRun();
+ // Draw the rest of the first bag without repeating the guided pieces.
+ const used=new Set([active,held,...queue].filter(Boolean).map(a=>a.id));
+ bag=makeBag().filter((id,i)=>i>=7||!used.has(id));
+ events=[];phase=turning=waiting=prediction=null;study=null;
  zonePulse=chainResize=burstTime=hitstop=shake=face=turns=energy=idle=gravity=lockTime=lockResets=score=total=perfectCount=b2b=streak=0;
  lastProfit=-99;won=forcePull=waitingHold=dirty=false;zoomStart=N;
  field=fieldShown=ground();lastOp='';lastKick=[0,0];
  zoneMeter=lesson.zoneMeter||0;zoneActive=false;zoneMax=1;zoneTime=zoneRings=zoneLines=zoneSpins=zoneTiles=0;
- run=emptyRun();state='playing';paintBoard();backdrop();conduct();updateNear();refresh();hud();
+ state='playing';paintBoard();backdrop();conduct();updateNear();refresh();hud();
  $('guideBar').hidden=false;
  $('holdBtn').disabled=document.querySelector('.holdbtn').disabled=document.querySelector('.control [data-do=hold]').disabled=false;
  $('worldName').textContent=worlds[kind].name;
@@ -5618,14 +5684,41 @@ function beginPractice(replay=false){
 }
 function leavePractice(back=false){
  if(!coach)return;
- const {restore,replay}=coach;
+ const {restore,replay,index,steps,done,livePuzzle}=coach;
+ const continueHere=!back&&!replay&&kind!=='puzzle'&&index>0;
+ if((continueHere||livePuzzle&&!back)&&(turning||phase)){coach.leaveWhenReady=true;return}
  if(!back){
   seenPractice.add(kind);
   try{localStorage.setItem(practiceKey(kind),'1')}catch{}
  }
  clearPracticeKeys();$('guideBar').hidden=true;
  $('arena').classList.remove('practising');
- coach=null;restore();touch=pressed=null;$('arena').dataset.play=state;
+ coach=null;touch=pressed=queued=null;
+ if(livePuzzle&&!back){
+  document.activeElement?.blur();
+  syncShapesUI();growth();refresh();hud();
+  if(index>0)relabel(getComputedStyle(document.querySelector('.mobile')).display!=='none'?'向左滑动落定 · 只用一步':'按空格落定 · 只用一步',2200);
+  draw(clock);return
+ }
+ if(continueHere){
+  // Keep board, traces, current pose, queue and hold. Untimed moves give no head start.
+  run=emptyRun();run.previous=timedWorld()?readSprint():null;
+  if(base52()){
+   run.deck52={opening53:structuredClone({cells,active,queue,held,canHold,bag,face}),numbers:[]};
+   run.cursor52=0
+  }
+  level=energy=turns=score=total=perfectCount=b2b=streak=zoneMeter=idle=lockResets=0;
+  lastProfit=-99;lastOp='';lastKick=[0,0];dirty=false;prediction=null;
+  $('arena').classList.remove('studying');document.activeElement?.blur();
+  if(index===steps.length){
+   const text=kind==='trial'?'从这手开始计时 · 目标 100 环':kind==='zen'?'接着拼吧，禅修不限时':done;
+   events=events.filter(e=>e.type!=='supply');
+   events.push({type:'supply',text,t:200,life:2000})
+  }
+  syncShapesUI();conduct();updateNear();status('playing');refresh();hud();draw(clock);
+  return
+ }
+ restore();touch=pressed=null;$('arena').dataset.play=state;
  $('arena').classList.toggle('studying',!!study);
  if(back){home();return}
  if(!replay){
@@ -5646,13 +5739,14 @@ function clearPracticeKeys(){
 }
 function updatePractice(){
  const a=coach.steps[coach.index],done=!a,mobile=getComputedStyle(document.querySelector('.mobile')).display!=='none';
- const tag={minus:['←','左移'],plus:['→','右移'],turn:['W','旋转'],cw:['E','右转核'],hold:['C','交换'],drop:['空格','落下']};
+ const side=active?.dir%2;
+ const tag={minus:side?['↑','上移']:['←','左移'],plus:side?['↓','下移']:['→','右移'],turn:['W','旋转'],fast:['↓','下一格'],cw:['E','右转核'],hold:['C',held?'交换':'暂存'],drop:['空格','落下']};
  const busy=!!(phase||turning);
  coach.busy=busy;coach.mobile=mobile;
  clearPracticeKeys();
  const n=coach.steps.length;
  const cursor=busy?coach.index-1:coach.index;
- $('guideName').textContent=coach.title;
+ $('guideName').textContent=coach.steps[cursor]?.[3]||coach.title;
  $('guideDots').replaceChildren(...coach.steps.map((_,i)=>{
   const el=document.createElement('i');el.className=i<cursor?'passed':i===cursor?'here':'';return el
  }));
@@ -5660,7 +5754,7 @@ function updatePractice(){
  const cue=coach.steps[cursor];
  $('guideCopy').textContent=!cue?coach.done:mobile&&cue[2]?cue[2]:cue[1];
  $('guideGo').disabled=busy;
- $('guideGo').textContent=busy?'演示中':done?(coach.replay?'回到棋局':kind==='puzzle'?'去选题':'开始游戏'):tag[a[0]][+mobile];
+ $('guideGo').textContent=busy?'演示中':done?(coach.replay?'回到棋局':'继续游戏'):tag[a[0]][+mobile];
  $('guideGo').ariaLabel=done?'结束练习':$('guideGo').textContent+'，'+$('guideCopy').textContent;
  $('guideSkip').hidden=done&&!busy;
  $('dimension').textContent='入门练习';
@@ -5672,6 +5766,7 @@ function updatePractice(){
 function practiceAction(name){
  if(name==='home'){if(coach.replay){leavePractice();act('home')}else leavePractice(true);return}
  if(name==='skip'){leavePractice();return}
+ if(name==='play')return;
  if(phase||turning)return;
  const a=coach.steps[coach.index];
  if(!a){
@@ -5681,7 +5776,7 @@ function practiceAction(name){
   }
   return
  }
- if(name!=='guide'&&name!=='play'&&name!==a[0]){
+ if(name!=='guide'&&name!==a[0]){
   $('guideBar').classList.remove('remind');
   void $('guideBar').offsetWidth;
   $('guideBar').classList.add('remind');return
@@ -5693,7 +5788,12 @@ function practiceAction(name){
 addEventListener('resize',()=>{if(coach)updatePractice()});
 function practiceFrame(){
  if(!coach)return;
- if(coach.busy&&!phase&&!turning){coach.changed=clock;updatePractice()}
+ if(!phase&&!turning){
+  if(coach.leaveWhenReady||(!coach.replay&&coach.index===coach.steps.length)){
+   leavePractice();return
+  }
+  if(coach.busy){coach.changed=clock;updatePractice()}
+ }
 }
 function practiceFocus(t){
  if(!active||phase||turning)return;
@@ -5721,23 +5821,48 @@ function practiceFocus(t){
  };
  const xs=active.pts.map(p=>p[0]),ys=active.pts.map(p=>p[1]);
  const l=Math.min(...xs),r=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
- if(kind==='trial'||kind==='zen')outline(8,8,4,1);
+ if(coach.livePuzzle)outline(8,8,4,1);
+ if(base52()&&active.id===2){
+  if(face===0)outline(8,8,1,4);
+  else outline(8,8,4,1)
+ }
  if(a==='plus'||a==='minus'){
   const d=a==='plus'?1:-1;
-  outline(d>0?r+1:l-1,top,1,bottom-top+1);
-  arrow(x+d*((r-l+1)*16+76+pulse*3),y,d>0?0:Math.PI);
+  if(active.dir%2){
+   outline(l,d>0?bottom+1:top-1,r-l+1,1);
+   arrow(x,y+d*((bottom-top+1)*16+76+pulse*4),d*Math.PI/2)
+  }else{
+   outline(d>0?r+1:l-1,top,1,bottom-top+1);
+   arrow(x+d*((r-l+1)*16+76+pulse*4),y,d>0?0:Math.PI)
+  }
+ }else if(a==='fast'){
+  outline(l,bottom+1,r-l+1,1);
+  arrow(x+90,y+38+pulse*4,Math.PI/2)
  }else if(a==='turn'||a==='cw'){
-  if(a==='cw')arrow(center+82,center-26+pulse*2,1.24,76);
-  else arrow(x+58,y+pulse*2,1.55,34);
+  if(a==='cw'){
+   // Clockwise arc leads from the open side to its destination.
+   g.translate(center,center);g.rotate((coach.livePuzzle?Math.PI/2:0)+.05*pulse);
+   for(const edge of [true,false]){
+    g.strokeStyle=edge?ink:lit;g.lineWidth=edge?10:4;
+    g.beginPath();g.arc(0,0,97,Math.PI*1.01,Math.PI*1.47);
+    g.moveTo(-24,-107);g.lineTo(-9,-97);g.lineTo(-24,-86);g.stroke()
+   }
+  }else arrow(x+58,y+pulse*2,1.55,34)
  }else if(a==='hold'){
-  g.translate(x,y+66);
-  for(let i=-2;i<2;i++)block(g,24*i,-12,held?.color??0,.75);
-  arrow(90,1,0)
+  if(held){
+   g.translate(x,y+66);
+   for(let i=-2;i<2;i++)block(g,24*i,-12,held.color,.75);
+   arrow(90,1,0)
+  }else{
+   const size=42+pulse*2;
+   g.strokeStyle=lit;g.lineWidth=3;
+   g.beginPath();g.roundRect(x-size,y-size,size*2,size*2,12);g.stroke()
+  }
  }else if(a==='drop'){
   const h=target(active);
   if(h){
-   const top=xy(bottom+1),end=xy(Math.min(...h.pts.map(p=>p[1])));
-   if(end-top>47)arrow(x,top+(end-top)/2+14+pulse*3,Math.PI/2)
+   const [dx,dy]=dirs[active.dir],[u,v]=centerOf(h.pts);
+   if(Math.hypot(u-x,v-y)>70)arrow((x+u)/2+dx*(14+pulse*5),(y+v)/2+dy*(14+pulse*5),Math.atan2(dy,dx))
   }
  }
  g.restore()
@@ -5746,7 +5871,8 @@ $('guideGo').onclick=()=>practiceAction('guide');
 $('guideSkip').onclick=()=>practiceAction('skip');
 $('guideReplay').onclick=()=>beginPractice(true);
 setupLobby();
-if(location.hash==='#double')enterWorld('zen',{numbers:[],seed:84610,example:true,drill:'双环试手'});
+if(location.hash==='#zone')enterWorld('zen',{numbers:[],seed:84610,drill:'双环谐振',zone53:true});
+else if(location.hash==='#double')enterWorld('zen',{numbers:[],seed:84610,example:true,drill:'双环试手'});
 else if(location.hash==='#seven')enterWorld('zen',{numbers:[],seed:84610,drill:'七手开局'});
 requestAnimationFrame(loop)
 
