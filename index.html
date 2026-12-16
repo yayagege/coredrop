@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#192230">
-<title>四面八方 v5.1 · CORE DROP</title>
+<title>四面八方 v5.2 · CORE DROP</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--ink:#152849;--paper:#fff9e7;--u:min(.0865vw,.128vh,1.25px);--u:min(.0865vw,.128svh,1.25px)}
@@ -1201,11 +1201,19 @@ body:has(#arena.resonating:not([hidden])) #land{opacity:.57}
  #arena.practising .mobile .turn svg g path:first-child{stroke:#364b64}
  #arena.practising .mobile .turn svg g path:nth-child(2){fill:#364b64}
 }
+#game{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+
+#arena[data-buffer=cw] [data-do=cw],#arena[data-buffer=ccw] [data-do=ccw]{outline:2px solid #ffe29a;outline-offset:2px}
+
+#arena #overlay .dialog:has(#same52:not([hidden])){width:480em;max-width:100%}
+#arena #overlay .dialog #same52{--bg:#9ce3d1!important;--shine:#bcffec!important;--shade:#57ad99!important;--rim:#6fbaa8!important;color:#173f43}
+#arena #overlay .dialog:has(#same52:not([hidden])) .action{flex:1;min-width:0;white-space:nowrap}
+#arena #overlay .dialog:has(#same52:not([hidden])) .action b{font-size:clamp(11px,17em,19px)}
 </style>
 </head>
 <body>
 <canvas id="land" aria-hidden="true"></canvas>
-<section id="lobby" aria-label="四面八方 v5.1，选择世界">
+<section id="lobby" aria-label="四面八方 v5.2，选择世界">
  <canvas id="brand" role="img" width="124" height="52" aria-label="四面八方 CORE DROP"></canvas>
  <h1>选择世界</h1>
  <div id="entries"></div>
@@ -1242,7 +1250,7 @@ body:has(#arena.resonating:not([hidden])) #land{opacity:.57}
 <div id="overlay" hidden>
 <div class="panel dialog" role="dialog" aria-modal="true" aria-labelledby="caption">
 <h2 id="caption"></h2><div id="helpNav" role="group" aria-label="说明栏目" hidden></div><p id="copy"></p>
-<div id="books" hidden></div><div class="buttons"><button class="action" id="pauseReset" data-do="reset" hidden><b>重新开始</b></button><button class="action" id="guideReplay" hidden><b>重玩引导</b></button><button class="action" id="cancel"><b>取消</b></button><button class="action" id="accept"><b>继续游戏</b></button></div>
+<div id="books" hidden></div><div class="buttons"><button class="action" id="pauseReset" data-do="reset" hidden><b>重新开始</b></button><button class="action" id="guideReplay" hidden><b>重玩引导</b></button><button class="action" id="same52" hidden><b>同局重试</b></button><button class="action" id="cancel"><b>取消</b></button><button class="action" id="accept"><b>继续游戏</b></button></div>
 </div>
 </div>
 </section>
@@ -1983,9 +1991,10 @@ const evoProgress=(er=0,el=0)=>plainWorld()
  :run.rings+er+Math.floor((run.lines+el)/2);
 const plainWorld=()=>kind==='zen'||kind==='trial'||kind==='puzzle';
 const timedWorld=()=>kind!=='zen'&&kind!=='puzzle';
-const sprintKey=(id=kind)=> 'coredrop.4.4.sprint.'+id;
+const base52=(id=kind)=>id==='trial'||id==='zen';
+const sprintKey=(id=kind)=> (base52(id)?'coredrop.5.2.sprint.':'coredrop.4.4.sprint.')+id;
 function emptyRun(){
- return {rings:0,lines:0,multi:0,chains:0,bestChain:0,spins:0,bestB2b:0,zones:0,ms:0,since:null,finish:null,stamp:null,previous:null}
+ return {rings:0,lines:0,multi:0,chains:0,bestChain:0,spins:0,bestB2b:0,zones:0,rot52:0,early52:0,plan52:0,ms:0,since:null,finish:null,stamp:null,previous:null}
 }
 let run=emptyRun();
 function readSprint(id=kind){
@@ -2045,7 +2054,7 @@ function finishSprint(){
  const skill=Math.min(20,run.multi*2+run.chains+run.spins*2+perfectCount*3);
  const mark=speed+points+skill;
  const grade=mark>=90?'S':mark>=75?'A':mark>=60?'B':'C';
- const result={ms,score,grade,mark,speed,points,skill,rings:run.rings,lines:run.lines,multi:run.multi,chains:run.chains,spins:run.spins,perfect:perfectCount,turns};
+ const result={ms,score,grade,mark,speed,points,skill,rot52:run.rot52,early52:run.early52,rings:run.rings,lines:run.lines,multi:run.multi,chains:run.chains,spins:run.spins,perfect:perfectCount,turns};
  const old=run.previous,fast=!old||ms<old.fast.ms,top=!old||score>old.top.score;
  run.finish=result;won=true;
  const tag=isTrial?'百环':worlds[kind].name+'目标';
@@ -2060,7 +2069,7 @@ function sprintReport(){
  return '<span class="resultCard"><b class="medal">'+r.grade+'</b><span><b>'+run.news+'</b><small>综合评价 '+r.mark+' / 100</small></span></span>'+
  '<span class="scorePair"><span>'+label+'<b>'+timeText(r.ms,true)+'</b></span><span>最终得分<b>'+r.score.toLocaleString('en-US')+'</b></span></span>'+
  '<span class="marks">速度 '+r.speed+'/45　得分 '+r.points+'/35　技巧 '+r.skill+'/20</span>'+
- '<span class="section">'+r.turns+' 手　'+r.rings+' 环　'+r.lines+' 线　巧旋 '+(r.spins||0)+' 次<br>多消 '+r.multi+' 次　连消 '+r.chains+' 次　清盘 '+r.perfect+' 次</span>'+
+ '<span class="section">'+r.turns+' 手　'+r.rings+' 环　'+r.lines+' 线　巧旋 '+(r.spins||0)+' 次<br>多消 '+r.multi+' 次　连消 '+r.chains+' 次　清盘 '+r.perfect+' 次'+(base52()?'<br>转核 '+r.rot52+' 次　其中预转 '+r.early52+' 次':'')+'</span>'+
  '<span class="section">最快 '+timeText(run.previous.fast.ms,true)+'　最高 '+run.previous.top.score+' 分</span><span class="footHint">继续无尽可保留棋局，通关成绩已锁定。</span>'
 }
 function recordsText(){
@@ -2093,7 +2102,7 @@ function syncShapesUI(){
  $('mobileMode').setAttribute('aria-label',title);
  $('goalTrack').hidden=!timed;
  $('trialLeft').hidden=kind!=='trial';
- $('bestText').textContent='最高分';$('countText').textContent='消除次数';
+ $('bestText').textContent=run.deck52?.drill?'已落手数':'最高分';$('countText').textContent='消除次数';
  $('back').title='返回世界选择';$('back').querySelector('span').textContent='选关';
  $('studyHelp').textContent=puzzle?'提示与玩法':'玩法说明';
  $('holdBtn').querySelector('span').textContent='按 C 交换';
@@ -2229,7 +2238,7 @@ function growth(){
  const w=worlds[kind],plain=plainWorld(),max=level===3;
  const panel=$('growth');
  panel.classList.toggle('zenOnly',plain);
- $('worldName').textContent=w.name;
+ $('worldName').textContent=run.deck52?.drill||w.name;
 
  if(study){noteStudy();return}
  if(coach){$('dimension').textContent='入门练习'}
@@ -2244,7 +2253,7 @@ function growth(){
   if(plain)return
  }
  if(plain){
-  $('evoGoal').textContent=kind==='trial'?(won?'百环成绩已锁定':'完整方环计入进度'):'恒定落速 · 不限时';
+  $('evoGoal').textContent=kind==='trial'?(won?'百环成绩已锁定':'完整方环计入进度'):run.deck52?.drill?'自由练习 · 不记最高分':'恒定落速 · 不限时';
   $('tip').innerHTML=kind==='trial'?'<span>长线 '+run.lines+' 次　巧旋 '+run.spins+' 次<br>落速 '+(pace()/1000).toFixed(2)+' 秒 / 格</span><span>'+(won?'无尽挑战':('还差 '+Math.max(0,100-run.rings)+' 圈'))+' · 长线 '+run.lines+' 次</span>':'<span>方环 '+run.rings+' 圈　长线 '+run.lines+' 次<br>巧旋 '+run.spins+' 次　最高连消 '+run.bestChain+' 段</span>';
   return
  }
@@ -2274,7 +2283,7 @@ function boardGuide(){
  '<span><i class="middle"></i>前方没有遮挡时，积木的前端停在中线。</span>'+
  '<span><i class="danger"></i>消除后，最外圈红色边带还有积木，本局就会结束。</span>'+
  '<span><i class="prize"></i>清空棋盘，只剩核心，额外加 '+PERFECT_BONUS+' 分。</span></span>'+
- '同手多消每多一组加 50%，最高 3 倍。交点只算一次。'+falls
+ (base52()?'同手多封一环加 1 倍，多消一线加半倍，最高 4 倍。交点只计一次。详见「技巧」。':'同手多消每多一组加 50%，最高 3 倍。交点只算一次。')+falls
 }
 function guideText(mobile){
  const controls=mobile?'轻点棋盘顺时针转动积木。积木从上方或下方来时，左右拖动。从两侧来时，上下拖动。顺着下落方向滑动可直接落定。'+(study?'':'反向滑动可逆时针转动。')+'两侧按键转动核心。点暂存可保留或交换积木，滑出按键再松开可取消。':
@@ -2287,7 +2296,8 @@ function guideText(mobile){
  const detail=w.rules.replace('再按落下',mobile?'再顺向滑动一次':'再按空格');
  const rules=plainWorld()?'转动核心会带动整座积木。封环后外层向内收拢。'+(kind==='trial'?'圈数越多，落速越快。':''):detail+(kind==='gold'?' 封环时，聚财圈内和圈外一圈的财宝各褪一层锈。':'');
  return '<em>'+w.name+'</em>'+(plainWorld()?goal+rules:rules+item('成长',goal))+push+
-  item('操作',controls+(mobile?'':'Z 逆旋，X 贴到表面，P 暂停，M 音效。'))+item('暂存','每手可用一次。暂存后立即接下一块。交换时，取回的积木沿当前方向下落。')
+  (base52()?item('预演', (mobile?'在棋盘空白处按住不动':'按住 V 或在棋盘上长按')+'，查看补位后的棋盘和下一块直落的虚框。'+(mobile?'保持按住，左右拖动可试转。':'按住 V 时用 Q / E 试转。')+'松开还原，计时和下落照常。'):'')+
+  item('操作',controls+(mobile?'':'Z 逆旋，X 贴到表面，P 暂停，M 音效。'))+(base52()?item('预转', '落定、消除或补位时，'+(mobile?'点一次左转核或右转核':'提前按 Q 或 E')+'。下一块出现时会快速转核一次，反向可取消预转。'):'')+item('暂存','每手可用一次。暂存后立即接下一块。交换时，取回的积木沿当前方向下落。')
 }
 // These two short, silent replays use the coordinates of two playable 20-cell openings.
 // The demonstration never calls game actions and cannot advance the paused board.
@@ -2299,6 +2309,7 @@ function showSkillDemo(mobile){
   '<span class="skillStep"><span><b></b><strong></strong></span><span class="skillText"></span>'+
   '<span class="skillControls"><button type="button"></button><button type="button">下一步</button></span></span>'+
   '<span class="skillInfo" hidden>'+
+   (base52()?'<strong>普通封环</strong>　内环底分 500，每向外一圈多 200 分。每条长线 200 分，每格另计 10 分。<span class="section"><strong>同手齐消</strong>　从第一环起，每多一环多 1 倍并额外充能 12%，每多一线多半倍，最高 4 倍。纯消线从第二条开始加倍数。内外两环同时补齐得 3,040 分，充能 38%。</span><span class="section"></span>':'')+
    '<strong>旋入</strong>　落定前的最后一个动作是旋转。T 块中心的四个斜角至少占三格，消除得分 ×2。其他能转动的积木卡进无法左右移动或后退的空隙，消除得分 ×1.5。旋入未消除也得 400 分。'+
    '<span class="section"><strong>谐振</strong>　消除和巧旋都能充能。能量越多，谐振时间越长。封存方环或长线越多，爆发倍率越高，每次巧旋额外增加 0.5 倍。</span>'+
    '<span class="section"><strong>连击</strong>　连续多消、旋入消除或谐振消除，从第二次起每次多加 25%，最高加 100%。普通单消会中断。</span></span></span>';
@@ -2321,7 +2332,7 @@ function showSkillDemo(mobile){
    ['留两排缺口','在相邻两圈的同一面，各留两个对齐的空格。'],
    ['对准方块','把 O 形方块对准这块 2 × 2 的空位。全程无需谐振。'],
    ['同时封环',(mobile?'向下滑动':'按空格')+'让方块落定。两圈在同一手补齐。'],
-   ['一起消除','两环都计入进度，本次消除得分 ×1.5。清空棋盘另加 3,000 分。']
+   ['一起消除',base52()?'双环 ×2，消除得 3,040 分，充能 38%。清盘另加 3,000 分。':'两环都计入进度，本次消除得分 ×1.5。清空棋盘另加 3,000 分。']
   ]
  ];
  let mode=0,elapsed=0,paused=softMotion,previous=-1,origin=0,frame=0;
@@ -2471,12 +2482,12 @@ function showHelpPage(index){
  $('copy').innerHTML=index===1?boardGuide():study&&index===0?'<em>'+study.q.goal+'</em>'+study.q.hint:!study&&index===2?shapeGallery():guideText(mobile);
  $('copy').scrollTop=0;drawGallery()
 }
-function enterWorld(k){
+function enterWorld(k,deck=null){
  kind=k;inMenu=false;
  document.body.dataset.world=k;$('arena').dataset.world=k;
  $('arena').hidden=false;$('lobby').hidden=true;
- document.activeElement?.blur();init();draw(clock);
- if(needPractice(k)){beginPractice();return}
+ document.activeElement?.blur();init(false,deck);draw(clock);
+ if(!deck&&needPractice(k)){beginPractice();return}
  if(kind==='puzzle'){
   beginStudy(Math.max(0,records.findIndex(v=>v===null)));
   openBook(true)
@@ -2542,7 +2553,19 @@ const radius=([x,y])=>Math.max(Math.abs(x-mid),Math.abs(y-mid))-.5;
 const inBounds=([x,y])=>x>=0&&y>=0&&x<N&&y<N;
 const rotate=([x,y],d=1)=>[mid-d*(y-mid),mid+d*(x-mid)];
 const spin=(pt,d)=>{for(let i=0;i<d;i++)pt=rotate(pt);return pt};
-const pick=n=>Math.floor(Math.random()*n);
+function pick(n){
+ const deck=run.deck52;
+ if(!deck)return Math.floor(Math.random()*n);
+ const i=run.cursor52++;
+ if(i===deck.numbers.length){
+  if(deck.seed==null)deck.numbers.push(Math.random());
+  else{
+   deck.seed=(Math.imul(1664525,deck.seed)+1013904223)>>>0;
+   deck.numbers.push(deck.seed/4294967296)
+  }
+ }
+ return Math.floor(deck.numbers[i]*n)
+}
 const shapes=[
  [[-1,0],[0,0],[1,0],[0,-1]], [[-1,0],[0,0],[1,0],[1,-1]], [[-1,0],[0,0],[1,0],[2,0]],
  [[0,0],[1,0],[0,-1],[1,-1]], [[-1,0],[0,0],[0,-1],[1,-1]], [[0,0],[-1,0],[1,0],[0,1],[0,-1]],
@@ -2565,7 +2588,7 @@ let state='ready',score,total,best=0,phase=null,turning=null,gravity=0,lockTime=
 let lastOp='',lastKick=[0,0],lockResets=0,b2b=0,hitstop=0,shake=0;
 let zoneMeter=0,zoneActive=false,zoneTime=0,zoneMax=1,zoneRings=0,zoneLines=0,zoneSpins=0,zoneTiles=0;
 
-function bestKey(){return 'coredrop.4.4.best.'+kind}
+function bestKey(){return (base52()?'coredrop.5.2.best.':'coredrop.4.4.best.')+kind}
 function loadBest(){try{best=Number(localStorage.getItem(bestKey()))||0}catch{best=0}}
 loadBest();
 function plainResult(r,l,protectedRings,protectedLines,shield,mult){
@@ -2626,14 +2649,15 @@ function hud(){
  if(b2b>=2){b2bEl.textContent='连击 '+b2b+' · +'+Math.min(100,(b2b-1)*25)+'%';b2bEl.title='背靠背高难连击：加分 +'+(Math.min(100,(b2b-1)*25))+'%'}
  syncZoneUI();
  if(study){number($('score'),score,6);number($('best'),study.rotations,2);showStudyHands();return}
- number($('score'),score,6);number($('best'),best,5);number($('rings'),timedWorld()?(won?evoProgress():Math.min(ringGoal(),evoProgress())):total,2);tickHud();
+ number($('score'),score,6);number($('best'),run.deck52?.drill?turns:best,5);number($('rings'),timedWorld()?(won?evoProgress():Math.min(ringGoal(),evoProgress())):total,2);tickHud();
 }
 function award(n){
  score+=n;
- if(!coach&&!study&&score>best){best=score;try{localStorage.setItem(bestKey(),best)}catch{}}
+ if(!coach&&!study&&!run.deck52?.drill&&score>best){best=score;try{localStorage.setItem(bestKey(),best)}catch{}}
  hud()
 }
 function status(s){
+ viewKey52=-1;if(s!=='playing')touch=null;
  $('arena').dataset.play=s;
  if(s==='playing'&&state==='ready')syncZoneUI();
  trackClock(s==='playing');tickHud();
@@ -2771,6 +2795,22 @@ function updateNear(){
 function nextInterest(ahead=0){
  return kind==='gold'&&turns+ahead-lastProfit<=4?Math.min(50,(streak+1)*10):0
 }
+// The ordinary clear and the look-ahead share the same arithmetic.
+// Radius is counted once per ring. The zone has its own multi-hand rule.
+function multi52(r,l){
+ const extra=Math.max(0,l+r-1);
+ return 1+.5*(base52()?Math.min(6,extra+Math.max(0,r-1)):Math.min(4,extra))
+}
+function clearValue52(step,combo,spin,streak,interest=0){
+ const {rings:r,lines:l,bands,removed}=step;
+ let base=500*r+200*l+10*removed;
+ if(base52())for(const layer of bands)base+=(layer-1)*200;
+ const twist=spin==='tspin'?2:spin==='allspin'?1.5:1;
+ const chain=!study&&streak>=2?1+Math.min(1,(streak-1)*.25):1;
+ const points=Math.round(base*combo*multi52(r,l)*twist*chain*(1+interest/100));
+ const charge=r*13+l*8+8*(combo-1)+(spin?18:0)+(streak>=2?8:0)+(base52()?12*Math.max(0,r-1):0);
+ return {points,charge}
+}
 function rewards(sets,board,ahead=0){
  let ringGain=0,lineCells=0;
  const sealed=new Set(sets.bands),removed=new Set();
@@ -2784,7 +2824,7 @@ function rewards(sets,board,ahead=0){
  }
  const outer=[...sealed].some(r=>r>1);
  const ringsDone=sealed.size,linesDone=sets.rows.filter(row=>row.every(k=>removed.has(k))).length;
- const mult=1+Math.min(4,Math.max(0,linesDone+ringsDone-1))*.5;
+ const mult=multi52(ringsDone,linesDone);
  const interest=nextInterest(ahead);
  const base=ringGain+(rootedWorld()?lineCells:Math.ceil(lineCells/4-1e-6));
  const linked=rootedWorld()&&sets.rows.some(row=>row.some(k=>{
@@ -2843,8 +2883,10 @@ function refresh(){
  b.setAttribute('aria-label',canHold?(held?'交换暂存的'+shapeNames[held.id]+'形方块':'暂存当前方块'):'本手暂存已用');
  b.title=canHold?'暂存或交换当前方块':'本手暂存已用';
 }
-function init(start=false){
- run=emptyRun();run.previous=timedWorld()?readSprint():null;
+function init(start=false,deck=null){
+ run=emptyRun();
+ if(base52()){run.deck52=deck||{numbers:[]};run.cursor52=0}
+ run.previous=timedWorld()?readSprint():null;
  study=null;touch=pressed=queued=null;
 
  level=energy=turns=zonePulse=chainResize=burstTime=0;waiting=prediction=null;won=forcePull=false;
@@ -2868,7 +2910,26 @@ function init(start=false){
  conduct();updateNear();
  active=lateral(piece(0,d,pieceColors[0],2),pick(2)?1:-1);bag=makeBag(true);
  queue=[randomPiece(),randomPiece(),randomPiece()];next=queue[0];
+ if(run.deck52?.example)doubleSetup52();
  status(start?'playing':'ready');hud();refresh()
+}
+// Optional practice link to the fifth move of the seven-piece replay.
+// Recreate the four non-clears using the normal bag, collision and lane rules.
+function doubleSetup52(){
+ function pose(rot,n){
+  let a=active;
+  for(let j=0;j<rot;j++){
+   const [cx,cy]=a.p;
+   a={...a,pts:a.pts.map(([x,y])=>[cx+cy-y,cy+x-cx])}
+  }
+  return lateral(a,n)
+ }
+ for(const [rot,n] of [[0,3],[0,-1],[1,2],[0,-2]]){
+  const q=target(pose(rot,n));
+  for(const pos of q.pts)cells.set(key(pos),{pos,color:q.color});
+  active=shiftQueue()
+ }
+ active=pose(2,2);conduct();updateNear()
 }
 function occupied(p,board=cells){return inBounds(p)&&(radius(p)===0||board.has(key(p)))}
 function legal(pts,board=cells){return pts.every(p=>inBounds(p)&&!occupied(p,board))}
@@ -2887,10 +2948,10 @@ function target(a,board=cells){
  }
  return a
 }
-function placePiece(base){
+function placePiece(base,board=cells){
  for(let n of [0,...Array.from({length:N/2},(_,i)=>[i+1,-i-1]).flat()]){
   const a=lateral(base,n);
-  if(target(a))return a;
+  if(target(a,board))return a;
  }
  return null;
 }
@@ -3271,6 +3332,64 @@ function pressLane(landing,board){
  }
  return best
 }
+// Projection lives on the existing prediction, so a re-draw needs no simulation.
+let viewKey52=-1,holdingLook52=false;
+function canLook52(){
+ return base52()&&!inMenu&&!dialog&&!zoneActive&&!coach&&!!active&&!turning&&!phase&&!study&&(state==='ready'||state==='playing')
+}
+function afterMove52(p){
+ if(!p||!canLook52())return null;
+ const spin=detectSpin(active,cells);
+ if(p.future52&&p.future52.spin===spin&&p.future52.next===next)return p.future52;
+ const board=new Map(p.board);
+ for(const pos of p.landing.pts)board.set(key(pos),{pos,color:p.landing.color});
+ const result=p.clear?simulateAfter52(board):{board,steps:[]};
+ const out=result.board;
+ let points=0,charge=0,rings=0,lines=0,streak=b2b;
+ for(const [i,step] of result.steps.entries()){
+  if(!i)streak=(step.rings+step.lines>=2||spin)?streak+1:0;
+  const award=clearValue52(step,i+1,i===0?spin:null,streak);
+  points+=award.points;charge+=award.charge;rings+=step.rings;lines+=step.lines
+ }
+ if(!result.steps.length&&spin){points+=400;charge+=12}
+ if(!out.size){points+=PERFECT_BONUS;charge+=35}
+ const edge=[...out.values()].some(v=>radius(v.pos)===N/2-1);
+ const spawn=next&&!edge?placePiece(next,out):null;
+ const ghost=spawn?target(spawn,out):null;
+ return p.future52={...result,points,charge,rings,lines,spin,next,ghost,spawn,edge}
+}
+function viewActive52(){
+ if(!canLook52())return false;
+ if(viewKey52===handSerial)return true;
+ if(touch&&!touch.axis&&touch.serial===handSerial&&touch.travel<9&&performance.now()-touch.since>=310)touch.looking=true;
+ return !!touch?.looking
+}
+// Try a single quick turn on the projected board, never on the live one.
+let compareAngle52=0;
+function rotatedLayout52(source,d){
+ const board=new Map();
+ for(const v of source.values()){
+  const pos=rotate(v.pos,d);
+  board.set(key(pos),{...v,pos})
+ }
+ return board
+}
+function legalAfterTurn52(piece,board){
+ for(let n=0;n<=N;n++){
+  const test=step(piece,-n);
+  if(target(test,board))return test
+ }
+ return null
+}
+function trialTurn52(base,dir){
+ if(!base||!base.spawn||!dir)return base;
+ const memo=dir>0?'right52':'left52';
+ if(base[memo])return base[memo];
+ const board=rotatedLayout52(base.board,dir),spawn=legalAfterTurn52(base.spawn,board);
+ const ghost=spawn?target(spawn,board):null;
+ if(!spawn)return base[memo]={board:base.board,spawn:base.spawn,ghost:base.ghost,steps:base.steps,charge:base.charge,blocked:true};
+ return base[memo]={board,spawn,ghost,steps:base.steps,charge:base.charge,angle:dir}
+}
 function predict(a){
  if(prediction&&prediction.piece===a&&prediction.source===cells)return prediction;
  let landing=target(a),board=cells,pushed=0,slip=0,path=[];
@@ -3449,25 +3568,27 @@ function closeLineGaps(pts){
  }
 }
 
-function turnCore(d){
+function planTurn52(name){
+ if(!base52()||coach||study||waiting||zoneActive||active||!next||state!=='playing'||!(name==='cw'||name==='ccw'))return false;
+ if(!['fixed','clear','settle','perfect'].includes(phase?.type))return false;
+ const d=name==='cw'?1:-1;
+ run.plan52=run.plan52===-d?0:d;
+ return true
+}
+function turnCore(d,early=false){
  const before=cells;
- let board=new Map();
- if(kind==='gravity')board=gravitySpin(cells,d,range());
- else for(const v of cells.values()){
- const pos=rotate(v.pos,d);board.set(key(pos),{...v,pos})
- }
- for(let n=0;n<=N;n++){
- const t=step(active,-n);
- if(target(t,board)){
+ const board=kind==='gravity'?gravitySpin(cells,d,range()):rotatedLayout52(cells,d);
+ const t=legalAfterTurn52(active,board);
+ if(t){
  for(const e of events)if(e.type==='graft')e.keys=new Set([...e.keys].map(k=>key(rotate([k%N,Math.floor(k/N)],d))));
  if(traces.size)traces=new Map([...traces.values()].map(p=>{const q=rotate(p,d);return [key(q),q]}));
  const ticking=!study&&!zoneActive&&lockResets>=LOCK_RESETS&&inContact(t,board);
  resetContact();lastOp='core';lastKick=[0,0];
- active=t;cells=board;conduct();updateNear();turning={d,t:0,life:345,ticking};face=(face+d+4)%4;dirty=true;
+ active=t;cells=board;conduct();updateNear();turning={d,t:0,life:early?170:345,ticking,early};face=(face+d+4)%4;dirty=true;
  if(zoneActive&&kind==='gravity')turning.fresh=newCoverage(board,before);
  if(study){study.rotations++;hud()}
- sfx.core();events.push({type:'spin',d,t:0,life:440});return
- }
+ if(base52()&&!coach){run.rot52++;if(early)run.early52++}
+ sfx.core();events.push({type:'spin',d,t:0,life:early?255:440});return
  }
  blocked()
 }
@@ -3571,7 +3692,9 @@ function resumeBoard(){
  if(!active){if(zoneActive){waiting=a;detonateZone();return}endGame();return}
  refresh();lockTime=contact;
  }else spawn();
- const action=queued;queued=null;if(action&&active)execute(action)
+ const action=queued,sign=run.plan52;run.plan52=0;queued=null;
+ if(action&&active)execute(action);
+ if(sign&&active&&!turning&&!phase&&state==='playing'&&!zoneActive&&base52()&&!coach)turnCore(sign,true)
 }
 function check(combo){
  const spinKind=combo===1?phase?.spin||null:null;
@@ -3612,12 +3735,10 @@ function check(combo){
   else b2b=0
  }
  if(spinKind)run.spins++;
- const spinMult=spinKind==='tspin'?2:spinKind==='allspin'?1.5:1;
- const b2bMult=!study&&b2b>=2?1+Math.min(1,(b2b-1)*.25):1;
- const points=Math.round((ringsDone*500+linesDone*200+10*pts.length)*combo*mult*spinMult*b2bMult*(1+interest/100));
+ const {points,charge}=clearValue52({rings:ringsDone,lines:linesDone,bands:sets.bands,removed:pts.length},combo,spinKind,b2b,interest);
  if(kind==='gold'){lastProfit=turns;streak=interest/10}
  tally({ringsDone,linesDone},combo);total+=ringsDone+linesDone;award(points);
- chargeZone(ringsDone*13+linesDone*8+(combo>1?8*(combo-1):0)+(spinKind?18:0)+(b2b>=2?8:0));
+ chargeZone(charge);
  const impactLv=ringsDone+linesDone+(spinKind?1:0)+(combo>1?1:0);
  if(impactLv>=2){hitstop=Math.min(60,18+impactLv*10);shake=Math.min(4,.9+impactLv*.75)}
  sfx.clear(combo+Math.max(0,ringsDone+linesDone-1),mult>1||!!spinKind,b2b>=2?b2b-1:0);
@@ -3655,7 +3776,7 @@ function settleGravity(){
 }
 // A gap pulls only the first contiguous run along its outward normal.
 // Reserve the full sweep so crossing lanes cannot move one tile twice.
-function drawIn(pts,sets,board=cells,network=traces,dir=previousDir){
+function drawIn(pts,sets,board=cells,network=traces,dir=previousDir,radial=false){
  const requests=[],occupiedBefore=new Set(board.keys()),swept=new Set();
  for(const v of board.values()){v.from=v.pos;delete v.glideFrom}
  const horizontal=new Set(),vertical=new Set();
@@ -3681,7 +3802,7 @@ function drawIn(pts,sets,board=cells,network=traces,dir=previousDir){
    requests.push({lane,gap,inner,across,i})
   }
  }
- requests.sort((a,b)=>a.inner-b.inner||a.gap-b.gap||a.i-b.i||a.across-b.across);
+ requests.sort((a,b)=>a.inner-b.inner||a.gap-b.gap||(radial?a.across-b.across||a.i-b.i:a.i-b.i||a.across-b.across));
  const moves=[];let longest=0;
  for(const {lane,gap} of requests){
   if(lane.slice(0,gap+1).some(p=>swept.has(key(p))))continue;
@@ -3699,45 +3820,62 @@ function drawIn(pts,sets,board=cells,network=traces,dir=previousDir){
  }
  return {longest,moves,filled:[...board].filter(([k])=>!occupiedBefore.has(k)).map(([,v])=>v)}
 }
-// Move the entire contiguous column over a cleared line, then bring
-// unsupported stacks down as units. Keep the original animation origins.
+// One layout feeds both the live animation and the look-ahead. Every tile
+// has a separate start position for each wave, even after several falls.
 function settleNormal(pts,sets){
- if(sets.bands.size)sectorCompact(sets.bands);
- else drawIn(pts,sets,cells,null);
- // A falling bar can expose another on a perpendicular face. Recheck
- // after loose groups move, retaining their pre-clear animation origins.
- for(let pass=0;pass<N;pass++){
-  if(!dropLooseBars()&&(pass||sets.bands.size))break;
-  const starts=new Map([...cells].map(([k,t])=>[k,t.from]));
-  sectorCompact(new Set());
-  for(const v of cells.values())v.from=starts.get(key(v.from))
- }
+ cells=resolveSupport52(cells,pts,sets)
 }
-function dropLooseBars(){
- // An upper or side attachment is not a foot. Scan from the inside out
- // and move a whole unsupported bar, preserving any supported overhang.
- // Only the face toward the midpoint may claim it, to keep well walls.
+function resolveSupport52(board,pts,sets){
+ const frame=settleFrame52(board,pts);
+ if(sets.bands.size)board=packSectors52(board,sets.bands,frame);
+ else drawIn(pts,sets,board,null,frame.first,true);
+ for(let pass=0;pass<N;pass++){
+  if(!dropLooseBars52(board,frame)&&(pass||sets.bands.size))break;
+  const starts=new Map([...board].map(([k,t])=>[k,t.from]));
+  board=packSectors52(board,new Set(),frame);
+  for(const v of board.values())v.from=starts.get(key(v.from))
+ }
+ return board
+}
+function dropLooseBars52(board,{first,period}){
+ // A side or overhead attachment is not a supporting foot. Keep ledges
+ // intact whenever at least one tile has support under it.
  let moved=false;
- for(let i=0;i<4;i++){
-  const d=(previousDir+i)%4,[dx,dy]=dirs[d];
+ for(let i=0;i<period;i++){
+  const d=(first+i)%4,[dx,dy]=dirs[d];
   for(let y=N/2-2;y>=0;y--){
-   const tile=x=>cells.get(key(spin([x,y],d)));
+   const tile=x=>board.get(key(spin([x,y],d)));
    for(let x=0;x<N;){
     if(!tile(x)){x++;continue}
     const a=x,run=[];
     while(x<N&&tile(x))run.push(tile(x++));
     if(run.length<3||Math.abs((a+x-1)/2-mid)>mid-y)continue;
     let n=0;
-    while(y+n<N/2-1&&!run.some(v=>occupied(offset(v.pos,dx*(n+1),dy*(n+1)))))n++;
+    while(y+n<N/2-1&&!run.some(v=>occupied(offset(v.pos,dx*(n+1),dy*(n+1)),board)))n++;
     if(!n)continue;
-    moved=true;
-    for(const v of run){
-     cells.delete(key(v.pos));v.pos=offset(v.pos,dx*n,dy*n);cells.set(key(v.pos),v)
-    }
+    // When four bars meet at all four corners, preserve the middle spans.
+    while(n&&!translateOrbit52(board,run,dx*n,dy*n,period))n--;
+    if(!n)translateOrbit52(board,[run[Math.floor(run.length/2)]],dx,dy,period);
+    moved=true
    }
   }
  }
  return moved
+}
+// Standard, non-zone rules only. Copy tile records so line pulls and all
+// subsequent waves may update the preview without touching the live game.
+function simulateAfter52(input){
+ let board=new Map([...input].map(([k,v])=>[k,{...v,pos:[...v.pos]}]));
+ const steps=[];
+ while(board.size){
+  const sets=fullSets(board);
+  if(!sets.hit.size)break;
+  const pts=[];
+  for(const k of sets.hit){pts.push(board.get(k).pos);board.delete(k)}
+  steps.push({rings:sets.rings,lines:sets.lines,bands:[...sets.bands],removed:pts.length});
+  board=resolveSupport52(board,pts,sets)
+ }
+ return {board,steps}
 }
 function settle(pts,combo){
  let shift=null;
@@ -3808,15 +3946,56 @@ function compact(){
  }
 }
 function sectorCompact(clearedBands){
- // Corner conflicts use the same clockwise priority in all four sectors.
- // A common incoming frame breaks any remaining ties after a quarter turn.
+ cells=packSectors52(cells,clearedBands)
+}
+// Compare occupancy on the four faces, nearest the core first. Equal faces
+// can be processed together if the entire position has the same symmetry.
+function settleFrame52(board,removed=[]){
+ let faces=[0,1,2,3];
+ const gaps=removed.length?new Set(removed.map(key)):null;
+ for(let r=1;r<N/2&&faces.length>1;r++){
+  const a=N/2-1-r,b=N/2+r;
+  for(let t=0;t<4&&faces.length>1;t++)for(let x=a;x<b&&faces.length>1;x++){
+   let best=-1,keep=[];
+   for(const d of faces){
+    const k=key(spin([x,a],(t+d)%4)),weight=board.has(k)?2:gaps?.has(k)?1:0;
+    if(weight>best){best=weight;keep=[d]}
+    else if(weight===best)keep.push(d)
+   }
+   faces=keep
+  }
+ }
+ return {first:faces[0],period:4/faces.length}
+}
+// Translate equal components at the same time. On symmetric boards check
+// whether the components are joined or their targets would overlap.
+function translateOrbit52(board,group,dx,dy,period){
+ if(period===4){
+  for(const v of group)board.delete(key(v.pos));
+  for(const v of group){v.pos=offset(v.pos,dx,dy);board.set(key(v.pos),v)}
+  return true
+ }
+ const changes=[],from=new Set(),to=new Set();
+ for(const v of group)for(let d=0;d<4;d+=period){
+  const k=key(spin(v.pos,d)),dest=spin(offset(v.pos,dx,dy),d),target=key(dest);
+  if(from.has(k)||to.has(target))return false;
+  from.add(k);to.add(target);changes.push([board.get(k),dest])
+ }
+ for(const k of to)if(board.has(k)&&!from.has(k))return false;
+ for(const k of from)board.delete(k);
+ for(const [v,pos] of changes){v.pos=pos;board.set(key(pos),v)}
+ return true
+}
+function packSectors52(board,clearedBands,frame=settleFrame52(board)){
+ // Ties depend on the remaining geometry, never on the incoming piece.
+ const {first,period}=frame;
  const rank=([x,y])=>{
   const a=x-mid,b=y-mid;
   return [Math.max(Math.abs(a),Math.abs(b)),Math.abs(a)+Math.abs(b),
-   Math.sign(a*b*(Math.abs(a)-Math.abs(b))),key(spin([x,y],(4-previousDir)%4))]
+   Math.sign(a*b*(Math.abs(a)-Math.abs(b))),key(spin([x,y],(4-first)%4))]
  };
  const order=(a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]||a[3]-b[3];
- const tiles=[...cells.values()].map(v=>({v,rank:rank(v.pos)})).sort((a,b)=>order(a.rank,b.rank));
+ const tiles=[...board.values()].map(v=>({v,rank:rank(v.pos)})).sort((a,b)=>order(a.rank,b.rank));
  const out=new Map();
  const normal=([x,y])=>{
   const a=mid-x,b=mid-y;
@@ -3881,12 +4060,11 @@ function sectorCompact(clearedBands){
    for(let p=offset(root.pos,-dx,-dy);inBounds(p)&&out.has(key(p));p=offset(p,-dx,-dy))
     island.push(out.get(key(p)))
   }
-  for(const tile of island)out.delete(key(tile.pos));
-  for(const tile of island){
-   tile.pos=offset(tile.pos,dx,dy);out.set(key(tile.pos),tile)
-  }
+  // A disconnected arch wrapping all sides cannot move as one rigid
+  // object without choosing an arbitrary side. Lower its matching feet together.
+  if(!translateOrbit52(out,island,dx,dy,period))translateOrbit52(out,[root],dx,dy,period)
  }
- cells=out
+ return out
 }
 function update(dt){
  if(state!=='playing')return;
@@ -3952,6 +4130,7 @@ function execute(name){
 }
 function openDialog(which){
  touch=null;
+ $('same52').hidden=!base52()||!run.deck52||!['over','reset'].includes(which);
  $('pauseReset').hidden=which!=='paused';
  $('pauseReset').firstElementChild.textContent=study?'重做本题':'重新开始';
  if(!dialog)prior=state;
@@ -3964,18 +4143,19 @@ function openDialog(which){
  }
  $('overlay').dataset.dialog=which;
  $('books').hidden=true;
- const summary=perfectCount?'<br><strong>完美清盘 ×'+perfectCount+'　奖励 +'+(perfectCount*PERFECT_BONUS)+' 分</strong>':'';
+ const summary=(perfectCount?'<br><strong>完美清盘 ×'+perfectCount+'　奖励 +'+(perfectCount*PERFECT_BONUS)+' 分</strong>':'')+
+ (base52()?'<br>'+turns+' 手　转核 '+run.rot52+' 次　预转 '+run.early52+' 次':'');
  const [title,copy,accept]={
  book:['拼图解密  ·  '+studyDone()+' / '+koans.length,'每次落定算一步。不限时，清空棋盘即可过关。','继续本题'],
  solved:['解开了 · '+(study?.q.title||''),'<strong>清盘奖励 +'+PERFECT_BONUS+' 分　总分 '+score+'</strong><br>用了 '+turns+' 步，转核 '+study?.rotations+' 次。最少转核 '+records[study?.index]+' 次。',study?.index===koans.length-1?'选择关卡':'下一关'],
  retry:['还差 '+cells.size+' 格','<strong>'+study?.q.goal+'</strong><br>'+study?.q.hint,'撤销一步'],
  detail:[kind==='trial'?'百环记录':timedWorld()?'通关记录 · '+worlds[kind].name:'方块图鉴',which==='detail'?(timedWorld()?recordsText():shapeGallery()):'','返回棋盘'],
  help:['玩法说明','','知道了'],
- home:['返回选关？','离开将结束本局，最高分会保留。','返回选关'],
+ home:['返回选关？',run.deck52?.drill?'离开将结束练习，本局不记最高分。':'离开将结束本局，最高分会保留。','返回选关'],
  win:[kind==='trial'?'百环达成':worlds[kind].name+' · 挑战完成',which==='win'?sprintReport():'','继续无尽'],
  paused:['已暂停','当前得分　'+score+'　　消除　'+total+' 次'+(timedWorld()?'<br>'+run.rings+' 环　'+run.lines+' 线　'+(won?'已通关':'用时 '+timeText(elapsed())):'')+summary,'继续游戏'],
- reset:['重新开始？',study?'重做当前题目，已解记录会保留。':'本局进度将清空，最高分会保留。','重新开始'],
- over:['游戏结束','得分　'+score+'　　消除　'+total+' 次'+(timedWorld()?'<br>'+run.rings+' 环　'+run.lines+' 线　'+(won?'通关成绩已保存':'用时 '+timeText(elapsed())):'')+summary+'<br>落点受阻或积木触及边界。试试转核或暂存，为下一块留出位置。','再来一局']
+ reset:['重新开始？',study?'重做当前题目，已解记录会保留。':base52()?'同局重试会保留开局、积木顺序和来向。也可以换一局，重新随机。':'本局进度将清空，最高分会保留。',base52()?'换一局':'重新开始'],
+ over:['游戏结束','得分　'+score+'　　消除　'+total+' 次'+(timedWorld()?'<br>'+run.rings+' 环　'+run.lines+' 线　'+(won?'通关成绩已保存':'用时 '+timeText(elapsed())):'')+summary+'<br>落点受阻或积木触及边界。试试转核或暂存，为下一块留出位置。',base52()?'换一局':'再来一局']
  }[which];
  $('caption').textContent=study&&which==='help'?study.q.title+' · 提示与玩法':title;
  $('helpNav').hidden=which!=='help';$('guideReplay').hidden=which!=='help';
@@ -4013,6 +4193,14 @@ function closeDialog(ok=true){
 function act(name,source){
  if(inMenu)return;
  if(name==='mute'){toggleMute();return}
+ if((name==='cw'||name==='ccw')&&(holdingLook52||touch?.looking)){
+  if(viewKey52===handSerial&&canLook52()){
+   const d=name==='cw'?1:-1;
+   compareAngle52=compareAngle52===d?0:d
+  }
+  return
+ }
+ if(viewKey52!==-1)viewKey52=-1;
  if(coach){practiceAction(name);return}
  if(name==='book'){openBook();return}
  if(study&&(name==='detail'||name==='undo')){undoHand();return}
@@ -4031,7 +4219,7 @@ function act(name,source){
  return
  }
  if(name==='help'||name==='detail'){openDialog(name);return}
- if(name==='reset'){if(dirty||state==='playing')openDialog('reset');else init();return}
+ if(name==='reset'){if(dirty||state==='playing'||run.deck52?.drill)openDialog('reset');else init();return}
  if(name==='play'){state==='ready'?status('playing'):openDialog('paused');return}
  if(name==='zone'&&(study||zoneActive))return;
  if(state==='ready'&&name==='zone'&&zoneMeter<50){
@@ -4041,6 +4229,7 @@ function act(name,source){
   setTimeout(()=>{if(stamp===handSerial&&state==='ready')syncZoneUI()},1350);
   return
  }
+ if(planTurn52(name))return;
  if(name==='hold'&&!study&&!waiting&&!active&&['fixed','settle','clear','pull'].includes(phase?.type)&&(!zoneActive||zoneTime>0)){
   queued='hold';document.querySelector('.holdbtn b').textContent='已选';$('holdBtn').querySelector('span').textContent='下一手暂存';return
  }
@@ -4051,7 +4240,11 @@ function act(name,source){
  execute(name);
  if(['minus','plus','fast'].includes(name)&&state==='playing'&&active&&!turning&&!phase)pressed={name,time:name==='fast'?130:245,source}
 }
-$('accept').onclick=()=>closeDialog();$('cancel').onclick=()=>closeDialog(false);
+$('accept').onclick=()=>closeDialog();
+$('same52').onclick=()=>{
+ if(!['reset','over'].includes(dialog)||!base52()||!run.deck52)return;
+ document.activeElement?.blur();init(false,run.deck52);draw(clock)
+};$('cancel').onclick=()=>closeDialog(false);
 $('overlay').onclick=e=>{if(e.target===$('overlay')&&!['over','win','solved','retry'].includes(dialog))closeDialog(false)};
 all('[data-do]').forEach(b=>{
  const name=b.dataset.do;
@@ -4063,7 +4256,8 @@ all('[data-do]').forEach(b=>{
   const abort=()=>{finger=null;b.classList.remove('cancelled')};
   b.onpointerdown=e=>{
    if(finger||e.button!==0||!e.isPrimary||touch||dialog||inMenu||b.disabled)return;
-   finger={id:e.pointerId,x:e.clientX,y:e.clientY,serial:handSerial,guide:coach?.index,arm:name!=='zone'||zoneMeter>=50};
+   const bridge=base52()&&!coach&&!study&&!zoneActive&&!active&&phase&&(name==='cw'||name==='ccw')&&!run.plan52;
+   finger={id:e.pointerId,x:e.clientX,y:e.clientY,serial:handSerial,until:bridge?performance.now()+260:0,guide:coach?.index,arm:name!=='zone'||zoneMeter>=50};
    b.setPointerCapture(e.pointerId)
   };
   function track(e){
@@ -4072,12 +4266,14 @@ all('[data-do]').forEach(b=>{
    if(Math.hypot(e.clientX-finger.x,e.clientY-finger.y)>22||e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){
     b.classList.add('cancelled');finger.cancel=true
    }
-   return !finger.cancel&&finger.serial===handSerial&&finger.guide===coach?.index&&(finger.arm||zoneMeter<50)&&!dialog&&!inMenu&&!b.disabled
+   const crossed=finger.until>performance.now()&&finger.serial+1===handSerial&&active&&!turning&&!phase&&state==='playing'&&base52()&&!zoneActive;
+   return !finger.cancel&&(finger.serial===handSerial||crossed)&&finger.guide===coach?.index&&(finger.arm||zoneMeter<50)&&!dialog&&!inMenu&&!b.disabled
   }
   b.onpointermove=track;
   b.onpointerup=e=>{
    if(finger?.id!==e.pointerId)return;
-   const apply=track(e);abort();if(apply)act(name,'pointer')
+   const apply=track(e),late=apply&&finger.serial!==handSerial;
+   abort();if(late)turnCore(name==='cw'?1:-1,true);else if(apply)act(name,'pointer')
   };
   b.onlostpointercapture=b.onpointercancel=e=>{if(finger?.id===e.pointerId)abort()};
   b.onclick=e=>{if(!e.detail)act(name)}
@@ -4089,6 +4285,7 @@ addEventListener('keydown',e=>{
  if(e.ctrlKey||e.altKey||e.metaKey)return;
  if(inMenu){menuKey(e);return}
  const k=e.code,d=active?active.dir:0;
+ if(k==='KeyV'&&canLook52()){e.preventDefault();if(!e.repeat){holdingLook52=true;viewKey52=handSerial;compareAngle52=0}return}
  if(coach){
   if(k==='Escape'){e.preventDefault();if(!e.repeat)practiceAction('skip');return}
   if(k==='Enter'||k==='Space'&&document.activeElement===$('guideSkip')){
@@ -4103,6 +4300,7 @@ addEventListener('keydown',e=>{
   {ArrowUp:'minus',ArrowDown:'plus',ArrowRight:'fast',ArrowLeft:'turn'}
  ][d];
  const fixedMap={KeyA:'minus',KeyD:'plus',KeyW:'turn',KeyS:'fast',KeyX:'sonic',KeyF:'zone',KeyQ:'ccw',KeyE:'cw',KeyC:'hold',ShiftLeft:'hold',ShiftRight:'hold',Space:'drop',KeyP:'play',Escape:'play',Enter:'play',KeyR:'reset',KeyM:'mute',KeyB:'book',KeyZ:study?'undo':'turnCCW'};
+ if(dialog&&document.activeElement===$('same52')&&['Enter','Space'].includes(k))return;
  if(dialog==='book'){
   if(/^Digit[1-9]$/.test(k)&&+k.slice(-1)<=koans.length){e.preventDefault();if(!e.repeat)beginStudy(+k.slice(-1)-1);return}
   if((k==='Enter'||k==='Space')&&document.activeElement?.classList.contains('studyCard'))return
@@ -4129,12 +4327,18 @@ addEventListener('keydown',e=>{
  if(k==='Escape'&&state==='ready')return;
  act(action,k)
 });
-addEventListener('keyup',e=>{if(pressed?.source===e.code)pressed=null});
-function autopause(){pressed=null;if(coach)return;if(state==='playing')openDialog('paused')}
+addEventListener('keyup',e=>{if(e.code==='KeyV'){holdingLook52=false;viewKey52=-1}if(pressed?.source===e.code)pressed=null});
+function autopause(){holdingLook52=false;viewKey52=-1;touch=null;pressed=null;if(coach)return;if(state==='playing')openDialog('paused')}
 addEventListener('blur',autopause);document.addEventListener('visibilitychange',()=>{if(document.hidden)autopause()});
 let touch=null;
 function gesturePoint(e,release=false){
  const t=touch;if(!t||t.id!==e.pointerId)return;
+ if(t.looking||(canLook52()&&!t.axis&&t.travel<9&&performance.now()-t.since>=310)){
+  t.looking=true;
+  const dx=e.clientX-t.x;
+  t.angle=Math.abs(dx)>Math.max(26,1.4*t.unit)?Math.sign(dx):0;
+  return
+ }
  if(!active||t.serial!==handSerial||dialog||t.dir!==active.dir||turning||phase&&phase.type!=='slide'||t.coach!==coach||t.index!==coach?.index){touch=null;return}
  const x=e.clientX-t.x,y=e.clientY-t.y,side=t.dir%2?y:x;
  const [dx,dy]=dirs[t.dir],along=dx*x+dy*y;
@@ -4162,6 +4366,7 @@ function gesturePoint(e,release=false){
   touch=null;act('turn','gesture')
  }
 }
+$('game').oncontextmenu=e=>{if(canLook52())e.preventDefault()};
 $('game').onpointerdown=e=>{
  if(touch||dialog||inMenu||!active||turning||phase&&phase.type!=='slide'||e.button!==0||e.isPrimary===false)return;
  const size=$('game').getBoundingClientRect().width;
@@ -4902,6 +5107,93 @@ function drawPressure(info,t,progress=null){
  }
  g.restore()
 }
+// Same scale as the live board. Keep the result label off the blocks.
+function pill52(main,aside,pts,d,look=false){
+ const u=N/16;
+ g.save();g.scale(u,u);
+ g.font='760 17px "PingFang SC","Microsoft YaHei",sans-serif';
+ const a=Math.ceil(g.measureText(main).width);
+ g.font='650 15px "PingFang SC","Microsoft YaHei",sans-serif';
+ let b=aside?Math.ceil(g.measureText(aside).width):0;
+ if(a+b>416)b=0;
+ const w=a+32+(b?b+30:0),h=36,ox=center/u;
+ const options=d===2?[-211,211,-179,179]:[211,-211,179,-179];
+ let spot=null;
+ for(const off of options){
+  const y=ox+off;
+  for(const x of [ox,ox-240+w/2,ox+240-w/2]){
+   if(pts.every(([i,j])=>Math.abs((xy(j)+16)/u-y)>h/2+14||Math.abs((xy(i)+16)/u-x)>w/2+14)){
+    spot=[x,y];break
+   }
+  }
+  if(spot)break
+ }
+ if(!spot){g.restore();return}
+ const fg=look?'#b8f2e9':'#ffe3a0';
+ g.translate(spot[0]-w/2,spot[1]);
+ g.beginPath();g.roundRect(0,-h/2,w,h,10);
+ g.fillStyle=look?'#173a40':'#353037';g.fill();
+ g.strokeStyle=look?'#579d9a':'#a78950';g.lineWidth=1.4;g.stroke();
+ g.textAlign='left';g.textBaseline='middle';g.fillStyle=fg;
+ g.font='760 17px "PingFang SC","Microsoft YaHei",sans-serif';g.fillText(main,16,1);
+ if(b){
+  box(g,a+30,-9,1,18,look?'#508482':'#776753');
+  g.fillStyle=look?'#e2f8ff':'#f8e7cb';g.font='650 15px "PingFang SC","Microsoft YaHei",sans-serif';
+  g.fillText(aside,a+46,1)
+ }
+ g.restore()
+}
+function rewardChip52(p){
+ const f=afterMove52(p);
+ if(!f)return;
+ const a=f.steps[0],lead=f.spin==='tspin'?'T 旋入 · ':f.spin?'巧旋 · ':'';
+ const multi=multi52(a.rings,a.lines);
+ const detail=(f.steps.length>1?f.steps.length+' 段连消':!f.board.size?'清盘':groupText(f.rings,f.lines)+(multi>1?' ×'+multi:''));
+ const points='  +'+f.points.toLocaleString('en-US');
+ const occupied=[...cells.values()].map(v=>v.pos).concat(active.pts,p.landing.pts);
+ const hint=matchMedia('(pointer: coarse)').matches?'长按预演':'按住 V 预演';
+ pill52(lead+detail+points, hint,occupied,active.dir)
+}
+function paintLook52(t){
+ const d=touch?.looking?touch.angle||0:compareAngle52;
+ const f=trialTurn52(afterMove52(predict(active)),d);
+ if(!f)return false;
+ g.save();g.drawImage(frame,0,0,584,584);
+ const colour='#94e2da';
+ g.strokeStyle=colour;g.lineWidth=2.7;g.strokeRect(33,33,518,518);
+ // The live lock timer keeps running behind this projection.
+ if(lockTime>0&&inContact()){
+  const left=clamp(1-lockTime/LOCK_MS,0,1);
+  fill(center-79,544,158,10,'#102333');
+  fill(center-76,546,152*left,6,left<.35?'#ff996b':'#ffdf8f')
+ }
+ g.translate(center,center);g.scale(16/N,16/N);g.translate(-center,-center);
+ g.fillStyle='#11263561';g.fillRect(xy(0),xy(0),N*32,N*32);
+ for(const v of f.board.values())block(g,xy(v.pos[0]),xy(v.pos[1]),v.color);
+ core(t);
+ const a=f.ghost,pts=[...f.board.values()].map(v=>v.pos);
+ if(a){
+  // Next shape's starting lane, without rotating, moving, or spending Hold.
+  const tone=palette[a.color][1];
+  for(const [x,y] of a.pts){
+   g.fillStyle=tone;g.globalAlpha=.23;g.beginPath();g.roundRect(xy(x)+1.4,xy(y)+1.4,29.2,29.2,6);g.fill();
+   g.globalAlpha=1;g.lineWidth=2.6;g.strokeStyle=tone;g.stroke()
+  }
+  pts.push(...a.pts);
+  if(key(a.p)!==key(f.spawn.p)&&!f.spawn.pts.some(v=>a.pts.some(q=>key(q)===key(v)))){
+   g.globalAlpha=.84;
+   for(const [x,y] of f.spawn.pts)block(g,xy(x),xy(y),a.color,1,true);
+   pts.push(...f.spawn.pts);g.globalAlpha=1
+  }
+  g.save();g.translate(center,center);g.rotate(a.dir*Math.PI/2);
+  const y=-N*16;
+  g.fillStyle=colour;g.beginPath();g.moveTo(-13,y-12);g.lineTo(13,y-12);g.lineTo(0,y+2);g.fill();g.restore()
+ }
+ const head=f.blocked?'转核受阻':f.angle?(f.angle===1?'试转 · 右':'试转 · 左'):f.edge?'触及边界':!a?'下一块受阻':!f.board.size?'清盘后':f.steps.length>1?f.steps.length+' 段连消后':f.steps.length?'消除后':'落定后';
+ const tail=f.blocked?'松开还原':a?('下一块 '+shapeNames[a.id]+' '+dirGlyph[a.dir]+(f.angle?'  ·  松开还原':touch?.looking?'  ·  左右拖动试转':'  ·  Q / E 试转')):'换个落点';
+ pill52(head+(f.charge?'  ·  谐振 '+Math.min(100,zoneMeter+f.charge)+'%':''),tail,pts,a?.dir??active.dir,true);
+ g.restore();return true
+}
 function forecast(t){
  const p=predict(active);if(!p)return;
  const c=p.clear;
@@ -4950,6 +5242,7 @@ function forecast(t){
   text=text?tag+'压入 · '+text:tag+(p.pressure.sprout?'沿根压入':'重落推进 1 格')
  }
  if(!text||coach)return;
+ if(c&&canLook52()){rewardChip52(p);return}
  g.save();
  const b=N/16;
  const side=active.dir===2?-1:1;
@@ -5123,9 +5416,12 @@ function contactLine(){
  g.restore()
 }
 function draw(t){
+ const pending=base52()&&run.plan52&&phase?(run.plan52===1?'cw':'ccw'):'';
+ if(($('arena').dataset.buffer||'')!==pending)$('arena').dataset.buffer=pending;
  g.setTransform(2,0,0,2,-52,-52);g.clearRect(0,0,584,584);
  g.save();
  if(!softMotion&&shake>.12)g.translate(Math.sin(t*.21)*shake,Math.cos(t*.27)*shake);
+ if(viewActive52()&&paintLook52(t)){g.restore();return}
  g.drawImage(frame,0,0,584,584);arrows(t);incoming(t);
  g.save();g.beginPath();g.rect(pad,pad,512,512);g.clip();
  const zoom=1+(N/zoomStart-1)*(chainResize/675)**2;
@@ -5449,7 +5745,10 @@ function practiceFocus(t){
 $('guideGo').onclick=()=>practiceAction('guide');
 $('guideSkip').onclick=()=>practiceAction('skip');
 $('guideReplay').onclick=()=>beginPractice(true);
-setupLobby();requestAnimationFrame(loop)
+setupLobby();
+if(location.hash==='#double')enterWorld('zen',{numbers:[],seed:84610,example:true,drill:'双环试手'});
+else if(location.hash==='#seven')enterWorld('zen',{numbers:[],seed:84610,drill:'七手开局'});
+requestAnimationFrame(loop)
 
 </script>
 </body>
