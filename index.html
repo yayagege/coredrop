@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1b1d35">
-<title>四面八方 · CORE DROP · Beta 2026.12.16.2</title>
+<title>四面八方 · CORE DROP · Beta 2026.12.16.3</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--ink:#152849;--paper:#fff9e7;--u:min(.0865vw,.128vh,1.25px);--u:min(.0865vw,.128svh,1.25px)}
@@ -1582,13 +1582,54 @@ body{background:#1b1d35}
  #arena #overlay[data-dialog=book] #accept b{font-size:14px}
  #arena.studying:not(.practising) #studyAim{font-size:clamp(12px,1.6vw,16px);text-align:center}
 }
+@media(max-width:374px){
+ html:lang(en) #arena.studying:not(.practising) #studyAim{max-width:42vw;text-wrap:balance}
+}
+#lobby .language{position:relative}
+.language:before{content:"";position:absolute;inset:-5px -3px}
+@media(min-height:600px){#lobby h1 .language{min-height:32px}}
+/* Language control */
+.language{display:inline-flex;align-items:center;justify-content:center;gap:.37em;white-space:nowrap;line-height:1.25;min-height:2.34em;border-radius:2em;font-weight:730;color:#edecff;letter-spacing:.01em;padding:.28em .85em;background:linear-gradient(165deg,#535780,#333555);box-shadow:inset 0 1px 1px #f6f6ff33,inset 0 -2px 2px #17173042,0 2px 6px #1b193a44;border:1px solid #acbffa55;transition:transform .13s ease}
+.language svg{height:1.22em;width:1.22em;color:#9de4ff}
+.language:hover{filter:brightness(1.15)}
+.language:active{transform:scale(.96)}
+.language:focus-visible{outline:2px solid #ffdf92;outline-offset:3px}
+#lobby h1:before,#lobby h1:after{display:none}
+#lobby h1 .language{font-size:clamp(12px,1.02em,18px);margin-left:.42em;min-width:7.25em}
+#overlay:not([data-dialog=paused]) .language{display:none}
+#overlay[data-dialog=paused] .dialog{position:relative}
+#overlay[data-dialog=paused] .language{position:absolute;right:5%;top:.96em;font-size:clamp(12px,16em,17px)}
+html:lang(en) #entries .portal .enter h2{letter-spacing:0;font-weight:820;font-size:22em}
+html:lang(en) #arena :is(#guideName,#guideGo,#guideSkip,#modeText,#worldName,.action b,.control span,.zone-meta b,#evoName,#ratio,#fieldLabel,#guideCopy,#zoneTextMobile,#caption,.tag,.mobile b){letter-spacing:0}
+html:lang(en) #arena #overlay[data-dialog=book] #copy button{gap:.31em;letter-spacing:0}
+html:lang(en) #arena #overlay[data-dialog=book] #books .studyCard strong{letter-spacing:-.02em}
+html:lang(en) #arena #overlay[data-dialog=book] #books .nameplate{padding-inline:5%}
+html:lang(en) #arena .dialog .buttons b{letter-spacing:0}
+html:lang(en) #arena #copy .raceRow{font-size:.9em}
+@media(max-aspect-ratio:11/10){
+ html:lang(en) #entries .portal .enter h2{font-size:23.5em}
+ html:lang(en) #arena #overlay[data-dialog=book] #books[data-pack=basic] .studyCard{--caption-h:clamp(38px,11vw,60px)}
+ html:lang(en) #arena #overlay[data-dialog=book] #books[data-pack=basic] .nameplate{flex-direction:column;justify-content:center;gap:.12em;padding:.15em 0 .25em}
+ html:lang(en) #arena #overlay[data-dialog=book] #books[data-pack=basic] .studyCard small{background:none;font-size:max(10px,.78em);padding:0}
+}
+@media(max-width:440px){
+ html:lang(en) #arena #overlay[data-dialog=book] #copy button{font-size:clamp(11px,3.4vw,15px)}
+ html:lang(en) #arena #overlay[data-dialog=book] #copy button:before{display:none}
+ html:lang(en) #arena #overlay[data-dialog=book] #books .studyCard small{padding:.14em .35em}
+}
+@media(max-height:540px) and (min-aspect-ratio:1101/1000){
+ #lobby h1 .language{font-size:10px}
+ html:lang(en) #arena #overlay[data-dialog=book] #books .studyCard{grid-template-columns:51% auto}
+ html:lang(en) #arena #overlay[data-dialog=book] #books .nameplate{font-size:clamp(10px,1.92vw,15px);padding-inline:0}
+}
+
 </style>
 </head>
 <body>
 <canvas id="land" aria-hidden="true"></canvas>
 <section id="lobby" aria-label="四面八方，选择世界">
  <canvas id="brand" role="img" width="124" height="52" aria-label="四面八方 CORE DROP，四面来块，围绕核心旋转"></canvas>
- <h1><b>Beta</b><time datetime="2026-12-16">2026.12.16.2</time></h1>
+ <h1><b>Beta</b><time datetime="2026-12-16">2026.12.16.3</time><button class="language" type="button"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.3" ry="9.6"/><path d="M2 12h20"/></svg><span lang="en">English</span></button></h1>
  <div id="entries"></div>
  <div id="footnote"><span>← →</span> 选择　 <span>ENTER</span> 进入</div>
 </section>
@@ -1622,7 +1663,7 @@ body{background:#1b1d35}
 </aside>
 <div id="overlay" hidden>
 <div class="panel dialog" role="dialog" aria-modal="true" aria-labelledby="caption">
-<h2 id="caption"></h2><div id="helpNav" role="group" aria-label="说明栏目" hidden></div><p id="copy"></p>
+<h2 id="caption"></h2><button class="language" type="button"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.3" ry="9.6"/><path d="M2 12h20"/></svg><span lang="en">English</span></button><div id="helpNav" role="group" aria-label="说明栏目" hidden></div><p id="copy"></p>
 <div id="mix54" role="group" aria-label="声音设置">
  <button type="button" id="speaker54"><span class="mute-ico" data-i="soundOn"></span></button>
  <label for="fx54">音效</label><input id="fx54" type="range" min="0" max="100"><output for="fx54"></output>
@@ -1684,6 +1725,85 @@ const $=id=>document.getElementById(id), all=q=>[...document.querySelectorAll(q)
 const box=(c,x,y,w,h,a)=>{c.fillStyle=a;c.fillRect(x,y,w,h)};
 const clamp=(n,l,h)=>Math.max(l,Math.min(n,h));
 const ink='#152849';
+// A language change only redraws labels. No game restart, new deal or clock reset.
+let english=false;
+try{english=localStorage.getItem('coredrop.lang')==='en'}catch{}
+const L=(zh,en)=>english?en:zh;
+const enCount=(n,unit)=>n+' '+unit+(n===1?'':'s');
+const amount=(n,zh,en)=>english?enCount(n,en):n+' '+zh;
+const leftCount=(n,zh,en)=>english?enCount(n,en)+' left':(zh==='手'?'余 ':'还差 ')+n+' '+zh;
+const groupCounts=(r,l)=>amount(r,'环','ring')+' · '+amount(l,'线','line');
+const resultStats=r=>english?enCount(r.turns,'move')+' · '+groupCounts(r.rings,r.lines):r.turns+' 手　'+r.rings+' 环　'+r.lines+' 线';
+const drillName=d=>d.clearDemo?L('消除试手','All Clear'):d.zone53?L('双环谐振','Zone Pairs'):d.example?L('双环试手','Two Rings'):d.seven?L('七手开局','Opening'):d.drill;
+function dialogEnglish(which){
+ const q=study?.q,rot=study?.rotations;
+ const summary=perfectCount?'<br><strong>All clear ×'+perfectCount+'</strong>':'';
+ const stats='Score '+score+'　'+enCount(total,'clear')+(timedWorld()?'<br>'+groupCounts(run.rings,run.lines)+' · '+(won?'Finished':timeText(elapsed())):'')+summary;
+ switch(which){
+  case 'book':return ['Puzzles · '+studyDone()+' / '+koans.length,'','Resume'];
+  case 'solved':return ['Solved · '+q.title,'<strong>'+(q.theme?q.goal:'All clear +'+PERFECT_BONUS+' · Score '+score)+'</strong><br>'+enCount(turns,'move')+' · '+enCount(rot,'core turn')+'<br>Fewest core turns '+records[study.index],study.index===koans.length-1?'Puzzles':'Next puzzle'];
+  case 'retry':return [q.theme?'Try again':!cells.size?'Best chain ×'+run.bestChain:enCount(cells.size,'cell')+' left','<strong>'+q.goal+'</strong><br>'+q.hint,'Undo'];
+  case 'detail':return [kind==='rush'?'Time Rush · 3 minutes':kind==='trial'?'100 Rings':timedWorld()?worlds[kind].name+' · Records':'Pieces',kind==='rush'?rushReport(false):timedWorld()?recordsText():shapeGallery(),'Back'];
+  case 'help':return ['How to Play','','Got it'];
+  case 'home':return ['Back to menu?',run.deck52?.drill?'This ends your practice. Practice scores aren’t saved.':'This ends your game. Your best score is saved.','Menu'];
+  case 'win':return [kind==='trial'?'100 rings complete!':worlds[kind].name+' complete!',sprintReport(),'Play on'];
+  case 'paused':return ['Paused',kind==='rush'?rushTime()+' left　Score '+score:stats,'Resume'];
+  case 'reset':return ['Restart?',study?'Retry this puzzle. Solved puzzles stay saved.':openPlay54()?'Choose Same deal to replay the same pieces from the same directions.':'Your current game will end. Your best score is saved.',openPlay54()?'New deal':'Restart'];
+  case 'over':return kind==='rush'?[run.expired?'Time’s up!':'No room',rushReport(true),'New deal']:['Game over',stats,openPlay54()?'New deal':'Play again']
+ }
+}
+const localeLabels=[];
+function collectLabels(){
+ const translations={"四面八方，选择世界":"Core Drop · Choose a game","四面八方 CORE DROP，四面来块，围绕核心旋转":"Core Drop · Pieces fall toward a rotating core from four sides","选择":"Select","进入":"Play","四面八方 CORE DROP":"Core Drop","返回世界选择":"Return to menu","选关":"Menu","禅修模式":"Zen","百环记录":"100 Rings","记录":"Records","得分":"Score","最高分":"Best","消除次数":"Clears","选择关卡 (B)":"Choose a puzzle (B)","选择关卡":"Puzzles","开始游戏":"Play","静音或开启音效":"Toggle sound","音效开关 (M)":"Toggle sound (M)","重新开始":"Restart","重新开始 (R)":"Restart (R)","四面八方游戏区，点击开始游戏，或使用键盘操作":"Core Drop board. Tap or use the keyboard to play.","入门练习":"Tutorial","跳过引导":"Skip","说明栏目":"Help topics","声音设置":"Sound settings","音效":"Effects","环境":"Ambient","重玩引导":"Tutorial","同局重试":"Same deal","取消":"Cancel","继续游戏":"Resume","后续三块预览":"Next three pieces","下一块":"Next","第二块":"Second piece","第三块":"Third piece","暂存或交换当前方块 (C)":"Hold or swap (C)","暂存槽":"Hold","按 C 交换":"C · Swap","暂存积木":"Held piece","蓄能达 50% 按 F 开启谐振，手动落下封存方环和长线，到时自动结算":"Press F at 50% to start Core Zone. Drop manually to store rings and lines. All stored clears burst when time runs out.","核心谐振":"Core Zone","操作指南":"Controls","左移或上移":"Move left or up","右移或下移":"Move right or down","移动方块":"Move","顺时针旋转方块":"Rotate clockwise","逆时针旋转方块":"Rotate counterclockwise","旋转方块":"Rotate","加速下落":"Soft drop","瞬贴落点不锁":"Drop without locking","加速 / 瞬贴":"Soft / Sonic","直接落下":"Hard drop","暂存方块":"Hold piece","暂存 / 谐振":"Hold / Zone","核心逆时针旋转":"Turn core counterclockwise","核心顺时针旋转":"Turn core clockwise","旋转核心":"Turn core","玩法说明":"How to Play","音效开关":"Toggle sound","开始或暂停":"Play or pause","逆时针旋转核心":"Turn core counterclockwise","左转核":"Core ↺","暂存":"Hold","谐振 0%":"Zone 0%","顺时针旋转核心":"Turn core clockwise","右转核":"Core ↻"};
+ const nodes=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ while(nodes.nextNode()){
+  const node=nodes.currentNode,key=node.data.trim();
+  if(node.parentElement.tagName==='SCRIPT'||!Object.hasOwn(translations,key))continue;
+  const zh=node.data,en=zh.replace(key,translations[key]);
+  localeLabels.push(()=>{if(node.isConnected)node.data=L(zh,en)})
+ }
+ for(const el of all('[aria-label],[title]')){
+  for(const key of ['aria-label','title']){
+   const zh=el.getAttribute(key);
+   if(zh&&Object.hasOwn(translations,zh))localeLabels.push(()=>el.setAttribute(key,L(zh,translations[zh])))
+  }
+ }
+}
+function applyLabels(){
+ document.documentElement.lang=L('zh-CN','en');
+ document.title=L('四面八方 · ','')+'CORE DROP · Beta '+document.querySelector('#lobby time').textContent;
+ for(const render of localeLabels)render();
+ for(const b of all('.language')){
+  const text=b.querySelector('span');
+  text.lang=L('en','zh-CN');
+  text.textContent=L('English','中文');
+  b.title=b.ariaLabel=L('Switch to English','切换至中文');
+  b.lang=text.lang
+ }
+}
+collectLabels();applyLabels();
+function wireLanguage(){
+ for(const b of all('.language'))b.onclick=()=>{
+  if(!inMenu&&dialog!=='paused')return;
+  english=!english;
+  try{localStorage.setItem('coredrop.lang',english?'en':'zh-CN')}catch{}
+  applyLabels();
+  Object.assign(worlds,worldCopy());
+  chapters.splice(0,chapters.length,...chapterCopy());
+  localizePuzzles();
+  shapeNames[5]=L('十字','Cross');
+  makeLogo();$('brand')._wordmark=null;paintMasthead($('brand'),mastTime);
+  lobbyLabels();syncMuteUI();
+  if(!inMenu){
+   syncShapesUI();paintStartLabels(state);paintHandLabels();hud();
+   // Clear obsolete text while leaving the particles and in-flight move intact.
+   events=events.filter(e=>!e.text);
+   draw(clock);openDialog('paused')
+  }
+  if(!b.matches(':focus-visible'))b.blur()
+ }
+}
+
 // Rounded vector artwork, rendered once at icon resolution.
 function ramp54(c,y,h,...colors){
  const grad=c.createLinearGradient(0,y,0,y+h);
@@ -1770,9 +1890,9 @@ function syncMuteUI(){
  all('.mute-ico').forEach(el=>{
   icon(el,muted?'soundOff':'soundOn');
   const b=el.parentElement;
-  b.setAttribute('aria-label',muted?'开启声音':'关闭声音');
+  b.setAttribute('aria-label',muted?L('开启声音',"Unmute"):L('关闭声音',"Mute"));
   b.setAttribute('aria-pressed',String(!muted));
-  b.title=muted?'开启声音 · M':'关闭声音 · M'
+  b.title=muted?L('开启声音 · M',"Unmute · M"):L('关闭声音 · M',"Mute · M")
  });
  $('mix54').classList.toggle('muted',muted)
 }
@@ -2094,9 +2214,74 @@ function number(el,value,len){
   c.fillText(digits[i],24+i*41,36,40)
  }
 }
+function makeLogoEN(c){
+ // A curved baseline and a rounded square counter tie the letters to the board.
+ const glyphs={
+  C:'M15 -21C13 -26 8 -29 1 -29Q-16 -29 -16 -11V11Q-16 29 1 29Q12 29 16 20',
+  O:'M0 -29Q16 -29 16 -12V12Q16 29 0 29Q-16 29 -16 12V-12Q-16 -29 0 -29Z',
+  R:'M-15 29V-29H0Q16 -29 16 -13Q16 3 0 3H-11M0 4L16 29',
+  E:'M13 -29H-14V29H14M-11 -1H9',
+  D:'M-15 -29H-3Q16 -29 16 -9V10Q16 29 -3 29H-15Z',
+  P:'M-14 29V-29H0Q17 -29 17 -11Q17 7 0 7H-11'
+ };
+ const xs=[43,97,152,204,272,327,382,437],ys=[90,83,78,76,76,79,84,91];
+ const angles=[-.13,-.06,-.085,-.018,.01,.075,.058,.135];
+ const colors=[
+  ['#efffff','#78f7ed','#2ac9e2','#2089b8','#184485'],
+  ['#e5fffd','#70f1fc','#2dcff4','#2a86d6','#224094'],
+  ['#ecfcff','#84e8ff','#52bfff','#3684ec','#313e99'],
+  ['#f0faff','#acdfff','#8eb4ff','#657be5','#493e97'],
+  ['#fffdda','#ffe782','#ffbd48','#ef8243','#b94052'],
+  ['#fff4cf','#ffcb74','#ff9656','#f56646','#b53d5a'],
+  ['#fff1ee','#ffa29f','#ff7783','#f54975','#a02e67'],
+  ['#fff0fb','#ffa0d6','#ff70b7','#e24e96','#912f73']
+ ];
+ const letters=Array.from('COREDROP',v=>new Path2D(glyphs[v]));
+ const each=draw=>letters.forEach((p,i)=>{
+  c.save();c.translate(xs[i],ys[i]);c.rotate(angles[i]);draw(p,i,colors[i]);c.restore();
+ });
+ const stroke=(p,d,w,col)=>{
+  c.save();c.translate(0,d);c.strokeStyle=col;c.lineWidth=w;c.stroke(p);c.restore()
+ };
+ const dot=(x,y,w,h,col,a=0)=>{
+  c.beginPath();c.ellipse(x,y,w,h,a,0,Math.PI*2);c.fillStyle=col;c.fill()
+ };
+ const star=(x,y,r,col)=>{
+  c.save();c.translate(x,y);c.beginPath();c.moveTo(0,-r);
+  for(let i=0;i<4;i++){c.quadraticCurveTo(0,0,r,0);c.rotate(Math.PI/2)}
+  c.fillStyle=col;c.fill();c.restore()
+ };
+ c.save();c.lineJoin=c.lineCap='round';
+ for(const [d,w,color] of [[12,33,'#16152e99'],[8,33,'#402d68'],[4,33,'#fff6f3'],[0,29,'#fffdf4']])
+  each(p=>stroke(p,d,w,color));
+ each((p,i,[top,mid,low,base,edge])=>{
+  const fill=c.createLinearGradient(0,-39,0,34);
+  fill.addColorStop(0,top);fill.addColorStop(.33,mid);fill.addColorStop(.88,low);fill.addColorStop(1,mid);
+  stroke(p,5.6,19,edge);stroke(p,3,19,base);stroke(p,0,18.8,low);stroke(p,-1.7,17.1,fill);
+  const [x,y]=[[-11,-30],[-11,-30],[-15,-33],[-14,-33],[-15,-33],[-15,-33],[-11,-30],[-14,-33]][i];
+  dot(x,y,4.5,2.25,'#fffffff0',-.55);
+  dot(x+7.5,y-2.2,1.5,1.55,'#ffffffd9')
+ });
+ for(const d of [-1,1]){
+  star(240+d*201,31,11,'#ffe9a4');star(240+d*175,20,4.25,'#fffcf5');
+  star(240+d*90,144,6.7,'#fffbf3');
+  dot(240+d*67,144,3.1,3.1,'#ffe39a');
+  dot(240+d*45,148,12.5,4,d===1?'#ffafce':'#89f3f4',d*.24)
+ }
+ // A single sugar star anchors the two words.
+ c.translate(240,149);c.rotate(.11);c.scale(1.53,1.53);
+ const spark=new Path2D('M0 -8L2.8 -3.9 8.3 -2.8 4.8 1.6 5.1 7 0 5.3 -5.1 7 -4.8 1.6 -8.3 -2.8 -2.8 -3.9Z');
+ const gold=c.createLinearGradient(0,-9,0,8);
+ gold.addColorStop(0,'#fffbd9');gold.addColorStop(.5,'#ffdd6b');gold.addColorStop(1,'#ffb132');
+ stroke(spark,1.9,3,'#bf594e');stroke(spark,.3,3,gold);c.fillStyle=gold;c.fill(spark);
+ stroke(new Path2D('M-6 -2.7L-2 -3.6 -.4 -6.4'),0,1.5,'#fffbea');
+ c.restore()
+}
+
 function makeLogo(){
  const cv=$('logo');cv.width=1200;cv.height=450;
  const c=cv.getContext('2d');c.scale(2.5,2.5);
+ if(english)return makeLogoEN(c);
  const paths=[
  'M-33 31V-27Q-33 -30 -29 -30H29Q33 -30 33 -26V31M-32 27H32M-11 -27V-9Q-11 6 -24 11M9 -27V3Q9 9 16 9H28',
  'M-37 -32H37M-3 -32L-10 -16M-32 34V-15H32V34M-32 30H32M-12 -14V29M12 -14V29M-11 0H10M-11 15H11',
@@ -2395,7 +2580,7 @@ function drawCandyFriend54(c,id,x,y,size,t=0,stage=0,joy=false){
  c.restore()
 }
 function drawFriend(c,id,l,t,portrait=false){
- const joy=!portrait&&(phase?.type==='clear'||burstTime>210||events.some(e=>e.type==='perfect'));
+ const joy=!portrait&&(phase?.type==='clear'||burstTime>210||phase?.type==='perfect');
  drawCandyFriend54(c,id,32,32,64,portrait?0:t,l,joy)
 }
 // Shared translucent layers keep the base colour and shape visible under the theme.
@@ -2607,16 +2792,17 @@ function paintPostcard(cv,id){
  drawCandyFriend54(dc,id,70,70,id==='gravity'?138:id==='trial'?123:130,0);
  cv.parentElement.appendChild(render)
 }
-const worlds={
- trial:{name:'快速游玩',stages:['基础挑战'],rules:'转动核心带动整座积木。封环四面直落，角块斜落。没有支撑的长条会整体补位。棋盘大小固定，速度随圈数提高。'},
- rush:{name:'限时冲分',stages:['限时冲分'],rules:'三分钟内尽可能多得分。'},
- zen:{name:'禅修模式',stages:['无限拼搭'],rules:'核心带动整座积木旋转。封环后四面直落，角块斜落。没有支撑的长条会整体补位。恒定落速，不限时、不限圈数。'},
- puzzle:{name:'拼图解密',stages:['拼图解密'],rules:'在规定步数内清空棋盘。'},
- gravity:{name:'万有引力',resource:'质量',field:'锁定',stages:['小行星','蓝色行星','星环巨星','黑洞'],tip:'重击可推近悬浮块。',rules:'圈内锁定，圈外悬浮。转核会推开悬浮块，重击最多推进 3 格。每 3 手牵引一次，谐振时暂停。封环后内层向心收拢。'},
- root:{name:'枝繁叶茂',resource:'养分',field:'供养',stages:['幼苗','新枝','繁荫','世界树'],tip:'沿绿箭头压入细根。',rules:'养分沿相邻枝条传递。断供 3 手结壳，命中先破壳。恢复供养后 4 手软化外壳，再每 2 手恢复一级叶色。消除处留下可穿过的细根。把旧砖压入细根，落点和四邻已接通的枝叶额外恢复一手。'},
- heat:{name:'熔火核心',resource:'热量',field:'导热',stages:['微火','赤热熔核','金焰','白炽恒星'],tip:'滑行时再落一次，快进一格。',rules:'热量沿相邻格传递。断供每 3 手结一层冰，最多两层。命中碎一层，接通后每 4 手融一层。遇冰缓滑，再按落下可快进一格。滑过的冰面本手视为接通热源，积累一手融冰进度。消除处留下可穿过的导热槽。'},
- gold:{name:'八方来财',resource:'财气',field:'聚财',stages:['聚宝盆','翡翠盏','金玉堂','富甲天下'],tip:'封环褪锈，四手内再消有复利。',rules:'封环把财宝聚入盆中。圈外财宝每 3 手生一层铜锈，最多三层，每层折损 20% 财气，回到圈内每 4 手褪一层。4 手内再消除可赚复利，每次多 10%，最高 50%。'}
-};
+function worldCopy(){return {
+ trial:{name:L('快速游玩',"Quick Play"),stages:[L('基础挑战',"Classic")],rules:L('转动核心带动整座积木。封环四面直落，角块斜落。没有支撑的长条会整体补位。棋盘大小固定，速度随圈数提高。',"Rotate the core to turn the whole stack. After a ring clears, each side slides inward and corners move diagonally. Unsupported bars fall in one piece. The board stays the same size, but pieces fall faster as you clear rings.")},
+ rush:{name:L('限时冲分',"Time Rush"),stages:[L('限时冲分',"Time Rush")],rules:L('三分钟内尽可能多得分。',"Score as much as you can in three minutes.")},
+ zen:{name:L('禅修模式',"Zen"),stages:[L('无限拼搭',"Endless")],rules:L('核心带动整座积木旋转。封环后四面直落，角块斜落。没有支撑的长条会整体补位。恒定落速，不限时、不限圈数。',"Rotate the core to turn the whole stack. After a ring clears, each side slides inward and corners move diagonally. Unsupported bars fall in one piece. Play at a steady speed with no time or ring limit.")},
+ puzzle:{name:L('拼图解密',"Puzzles"),stages:[L('拼图解密',"Puzzles")],rules:L('在规定步数内清空棋盘。',"Clear the board within the move limit.")},
+ gravity:{name:L('万有引力',"Gravity"),resource:L('质量',"Mass"),field:L('锁定',"Grip"),stages:[L('小行星',"Asteroid"),L('蓝色行星',"Blue Planet"),L('星环巨星',"Ringed Giant"),L('黑洞',"Black Hole")],tip:L('重击可推近悬浮块。',"Hard drop to push floaters. "),rules:L('圈内锁定，圈外悬浮。转核会推开悬浮块，重击最多推进 3 格。每 3 手牵引一次，谐振时暂停。封环后内层向心收拢。',"Blocks lock inside the field and float outside it. Rotate the core to nudge floaters aside. Hard drop to push them up to 3 cells inward. Gravity pulls every 3 turns, except during Core Zone. Clearing a ring draws the inner layers toward the core.")},
+ root:{name:L('枝繁叶茂',"Bloom"),resource:L('养分',"Nutrients"),field:L('供养',"Reach"),stages:[L('幼苗',"Sprout"),L('新枝',"Sapling"),L('繁荫',"Canopy"),L('世界树',"World Tree")],tip:L('沿绿箭头压入细根。',"Push into roots along the green arrow."),rules:L('养分沿相邻枝条传递。断供 3 手结壳，命中先破壳。恢复供养后 4 手软化外壳，再每 2 手恢复一级叶色。消除处留下可穿过的细根。把旧砖压入细根，落点和四邻已接通的枝叶额外恢复一手。',"Nutrients flow through connected branches. After 3 turns without nutrients, a block grows a shell. The first hit breaks it. Once reconnected, the shell softens in 4 turns. Leaves then regain one shade every 2 turns. Clears leave roots that pieces can pass through. Push a block into a root to give it and its connected neighbors one extra turn of recovery.")},
+ heat:{name:L('熔火核心',"Furnace"),resource:L('热量',"Heat"),field:L('导热',"Reach"),stages:[L('微火',"Ember"),L('赤热熔核',"Molten Core"),L('金焰',"Gold Flame"),L('白炽恒星',"White Star")],tip:L('滑行时再落一次，快进一格。',"Drop again to slide one cell ahead."),rules:L('热量沿相邻格传递。断供每 3 手结一层冰，最多两层。命中碎一层，接通后每 4 手融一层。遇冰缓滑，再按落下可快进一格。滑过的冰面本手视为接通热源，积累一手融冰进度。消除处留下可穿过的导热槽。',"Heat spreads between neighboring blocks. Cold blocks gain one layer of ice every 3 turns, up to two. Each hit breaks a layer. Once heat returns, one layer melts every 4 turns. Pieces slide on ice. While sliding, drop again to skip ahead one cell. Ice you slide over gets a turn of heat. Clears leave heat channels that pieces can pass through.")},
+ gold:{name:L('八方来财',"Fortune"),resource:L('财气',"Wealth"),field:L('聚财',"Reach"),stages:[L('聚宝盆',"Coin Pot"),L('翡翠盏',"Jade Cup"),L('金玉堂',"Gold Palace"),L('富甲天下',"Tycoon")],tip:L('封环褪锈，四手内再消有复利。',"Rings remove rust. Clear within 4 turns for interest."),rules:L('封环把财宝聚入盆中。圈外财宝每 3 手生一层铜锈，最多三层，每层折损 20% 财气，回到圈内每 4 手褪一层。4 手内再消除可赚复利，每次多 10%，最高 50%。',"Clear a ring to collect treasure. Outside your field, treasure gains a layer of rust every 3 turns, up to three. Each layer cuts its value by 20%. Back inside, treasure loses one layer every 4 turns. Clear again within 4 turns to earn interest. Each repeat adds 10%, up to 50%.")}
+}}
+const worlds=worldCopy();
 let kind='zen',level=0,energy=0,turns=0,inMenu=true,choice=0,won=false,waiting=null,waitingHold=false,zonePulse=0,chainResize=0,zoomStart=20,burstTime=0,forcePull=false;
 const rootedWorld=()=>kind==='root'||kind==='heat';
 const ground=()=> (rootedWorld()?[3,5,7,9]:[2,3,5,7])[level];
@@ -2667,10 +2853,11 @@ const koans=(()=>{
  ]
 })();
 
-const chapters=[
- ['basic','入门'],['weave','交织'],['reserve','留手'],['chain','连锁'],
- ['gravity','引力'],['root','枝叶'],['heat','熔火'],['gold','来财']
-];
+function chapterCopy(){return [
+ ['basic',L('入门',"Basics")],['weave',L('交织',"Weave")],['reserve',L('留手',"Hold")],['chain',L('连锁',"Chains")],
+ ['gravity',L('引力',"Gravity")],['root',L('枝叶',"Bloom")],['heat',L('熔火',"Fire")],['gold',L('来财',"Fortune")]
+]}
+const chapters=chapterCopy();
 const themedStudies=[...(()=>{
  const row=(y,...xs)=>xs.map(x=>[x,y]),col=(x,...ys)=>ys.map(y=>[x,y]);
  const bar=y=>row(y,8,9,10,11),edge=x=>col(x,8,9,10,11);
@@ -2867,6 +3054,15 @@ koans.push(...[
  ].map(q=>({...q,pack:'chain'}))
 })());
 for(const [id] of chapters)koans.push(...themedStudies.filter(q=>q.theme===id));
+const puzzleCopy=koans.map(q=>[q.title,q.goal,q.hint]);
+const translatedPuzzles={"转境":["Pivot","1 move · 1 ring + 1 line","Turn the core so the I piece fills the inner ring and the line at once."],"同心":["Nested","1 move · 2 rings at once","Point the T into the inner ring. Its crossbar should sit on the outer ring."],"留白":["Space","2 moves · 2 rings + 1 line","Hold the square. Turn the I to fill the left end of the row, then swap the square back in to close both rings."],"交汇":["Junction","2 moves · 1 ring + 2 lines","Fit the foot of the L along the bottom of the ring. Turn the core left, then center the cross where the lines meet."],"咬合":["Mesh","2 moves · 2 rings","Rest the lower edge of the S on the core. Leave a slot three cells deep for the J coming from the left."],"回声":["Echo","2 moves · 2-chain","Put the L at bottom left, then point the T down at top left. The loose blocks will form a second ring."],"合翼":["Wings","3 moves · 2 rings + 2 lines","Hold the T. Fit the S and Z at opposite ends, then bring back the T with its tip pointing at the core."],"潮汐":["Tides","3 moves · 3-chain","Fit the cross at bottom right and the J at bottom left. Finish with the T on its side at top right."],"归一":["Unity","4 moves · 3 rings + 3 lines","Save the J for last. Place the I below, the square on the right and the T on the left. Slide the upright J through all three rings."],"横桥":["Bridge","3 moves · 1 ring + 1 line","Give each I its own section. Start at the bottom, fill the right end of the row, then close the middle."],"折页":["Fold","3 moves · 1 ring + 2 lines","Use the square on the left and the J on the right. Turn the core, then point the T toward it."],"回纹":["Spiral","3 moves · 2 rings + 1 line","Fit the square into both rings from the right. Turn the core left, lay the S along the bottom and close the gap with the T."],"交点":["Crossing","3 moves · 1 ring + 2 lines","Fill the right half of the bottom edge with the I. Turn the core right after each of the first two drops. Aim the cross where the lines meet."],"穿针":["Needle","3 moves · 2 rings + 2 lines","Fit the Z on the left. Turn the core left and tuck the T into the side. Turn back and slide the long arm of the L straight down."],"织锦":["Brocade","3 moves · 3 rings + 3 lines","Turn the core right. Fill the edge with the L, then tuck in the T. Turn back and thread the upright J through all three rings."],"三扇窗":["Windows","3 moves · 2 rings","All three windows are the same size. Hold the cross on your second move."],"弯钩":["Hook","3 moves · 2 rings","Fill the bottom first. Point the foot of the L down to hook the left corner. Hold the cross and use the T on the right."],"错齿":["Gears","3 moves · 2 rings","Hold the Z and stand the S upright on the left. Swap the cross for the Z, then turn the core so the T can close the gap."],"星扣":["Clasp","3 moves · 3 rings","Save the J for last. Fit the cross at top right, then point the foot of the L left just above the cross."],"桥拱":["Arch","3 moves · 2 rings + 2 lines","Hold the T. Stand the J upright on the right, then turn the core and hook the L onto the left end. Bring back the T to cap the arch."],"藏星":["Stowaway","3 moves · 2 rings + 2 lines","Hold the J. Place the cross one cell right of center. Fill the shallow gap on the right with the tip of the T, then slide the J through the deep slot on the left."],"四角":["Corners","3 moves · 2-chain","Copy the bottom right corner. Place the squares at bottom left, top right and top left, in that order."],"叠浪":["Waves","3 moves · 2 rings, then 1","Set the I against the right side. Turn the core right, fit the L at bottom right and point the T down."],"过桥":["Span","3 moves · Chain 2 rings + 1 line","Point the hook of the J up. Lay the I flat at the right end, then tuck the foot of the L into the top left corner."],"远帆":["Sail","3 moves · 3-chain","Hold the L. Lay the I along the bottom and place the Z in the far top right corner. Bring back the L to close the inner ring."],"穿云":["Skyward","3 moves · Chain 4 rings + 1 line","Fit the L along the bottom. Point the T down at the right end of the line. Slide the upright J through the line and two rings at once."],"星瀑":["Cascade","3 moves · 5-chain","Hold the J and fit the S at top right. Turn the core right, put the T in the far top right corner, then bring back the J to close the ring."],"坠星":["Starfall","1 move · Hard drop for 1 ring","Move the L two cells right. Hard drop to push both bits of stardust down at once."],"对撞":["Impact","2 moves · 1 ring","The stardust sits at different heights. Hard drop at top left, then aim for bottom right."],"借势":["Assist","3 moves · Turn to close 1 ring","Turn the core right to line up all three gaps with the stardust. Press down from above, then fill the lower right and bottom edges."],"潮引":["Undertow","3 moves · Pull to close 1 ring","The stardust on the left only needs to move one cell. Let gravity pull it in on move three. Fill the other sides first."],"合轨":["Orbit","3 moves · 2 rings","Turn the core right. Press both sides into place, then point the T down through both rings."],"贯星":["Comet","3 moves · 3 rings","Hold the J. Push the stardust on both sides into the second ring. Bring back the J and stand it upright to pierce all three rings."],"萌芽":["Sprout","1 move · Root 1 ring","Move the square one cell right. Hard drop onto the column of branches to push the green block into the roots."],"分枝":["Branch","2 moves · 2 roots + 1 ring","Press the top branch into place. Turn the core right to bring the broken root on the left up to the top."],"并蒂":["Buds","3 moves · 2 rings","Use the T to reconnect the roots at the top. Turn the core right, then fit a square into each gap."],"复苏":["Revive","3 moves · Revive 1 ring","Dry husks need extra nutrients. Press the branch into the roots beside the husk, then fill the other gaps."],"双生":["Twins","3 moves · 2 husks + 2 rings","Close the outer ring first. Turn the two shoots to face the incoming pieces. Hard drop twice to feed the husks on both sides."],"林冠":["Canopy","4 moves · 2 rings","Fill the bottom edge. Bring each of the three branches to the top in turn and hard drop along the roots."],"破冰":["Glide","1 move · Slide into 1 ring","Move the square onto the ice on the right. Let it slide under the overhang."],"双轨":["Tracks","2 moves · Slide into 1 ring","Slide into the top gap first. Turn the core right and repeat to fill the gap on the left."],"融雪":["Thaw","3 moves · Thaw 2 rings","Warm up the bottom edge first. Slide along the ice on the right to fill the top. Once the outer ring clears, turn the core and close the inner ring."],"回廊":["Arcade","3 moves · 3 sides, 1 ring","Connect the two ice tracks first. Save the I to cover the entire bottom edge."],"冰桥":["Ice Arch","3 moves · Slide into 1 ring","Rest the right end of the I on the ice and slide under the overhang. Turn the core to fill the other two sides."],"星火":["Spark","4 moves · Thaw 2 rings","Close the outer ring with the I. Slide into two gaps, then turn the core to bring the right ice track to the top."],"拂尘":["Polish","1 move · 1 ring + polish 4","Turn the core right. The square will fill both gaps and polish all four rusty treasures outside the ring."],"生息":["Yield","2 moves · 1 ring + 10% interest","Complete the line on the right, then close the gap at the bottom."],"藏金":["Cache","3 moves · 2 rings + polish 3","Fill the right side with the square. Close the outer ring with the I to polish the inner treasures, then turn the inner gap to the right."],"连利":["Compound","3 moves · 3 rings + 20% interest","Start with the outermost ring. Turn the core right once, then close one ring with the second I and another with the square."],"周转":["Cashflow","3 moves · 2 rings + 20% interest","Hold the S. Use the I to complete the row and the T to close the left side. Bring back the S to support the inner ring."],"满仓":["Vault","4 moves · 4 rings + 30% interest","Fit the Z on the left and the L along the bottom. Turn the core left, then close one ring each with the S and the square."]};
+function localizePuzzles(){
+ koans.forEach((q,i)=>{
+  const original=puzzleCopy[i];
+  [q.title,q.goal,q.hint]=english?translatedPuzzles[original[0]]:original
+ })
+}
+localizePuzzles();
 const chapter=q=>q.theme||q.pack||'basic';
 const studyLabel=q=>chapters.find(([k])=>k===chapter(q))[1];
 const studyNo=q=>koans.filter(v=>chapter(v)===chapter(q)).indexOf(q)+1;
@@ -2877,9 +3073,9 @@ const studySolved=()=>study.q.theme
 function studyGoal(){
  const q=study.q;
  if(!q.theme)return q.goal;
- const progress=run.rings+'/'+q.rings+' 环';
- return q.interest?progress+' · 复利 '+streak*10+'/'+q.interest+'%':
-  q.polish?progress+' · 褪锈 '+(run.polished||0)+'/'+q.polish:
+ const progress=run.rings+'/'+q.rings+L(' 环',q.rings===1?' ring':' rings');
+ return q.interest?progress+L(' · 复利 '," · Interest ")+streak*10+'/'+q.interest+'%':
+  q.polish?progress+L(' · 褪锈 '," · Polished ")+(run.polished||0)+'/'+q.polish:
   turns?progress:q.goal
 }
 const PERFECT_BONUS=3000;
@@ -2925,8 +3121,8 @@ function rushReport(final){
  else try{r=JSON.parse(localStorage.getItem(rushKey))}catch{}
  const valid=r&&[r.score,r.rings,r.lines,r.turns].every(n=>Number.isSafeInteger(n)&&n>=0);
  const fmt=n=>n.toLocaleString('en-US');
- return '<span class="scorePair"><span>'+(final?'本局得分':'上局得分')+'<b>'+(valid?fmt(r.score):'—')+'</b></span><span>个人最高<b>'+fmt(best)+'</b></span></span>'+
-  (valid?'<span class="runStats">'+r.turns+' 手　'+r.rings+' 环　'+r.lines+' 线</span>':'')
+ return '<span class="scorePair"><span>'+(final?L('本局得分',"Score"):L('上局得分',"Last score"))+'<b>'+(valid?fmt(r.score):'—')+L('</b></span><span>个人最高<b>',"</b></span><span>Best score<b>")+fmt(best)+'</b></span></span>'+
+  (valid?'<span class="runStats">'+resultStats(r)+'</span>':'')
 }
 function finishRush(){
  if(run.finish)return;
@@ -2951,6 +3147,7 @@ function rushDeadline(){
  return true
 }
 function trackClock(playing){
+ if(phase?.type==='perfect')playing=false;
  if(kind==='rush'){
   const now=performance.now();
   run.ms=Math.min(RUSH_MS,elapsed(now));
@@ -2975,22 +3172,22 @@ function tickHud(force=false){
   run.stamp=stamp;
   $('arena').classList.toggle('lastTen',elapsed()>=RUSH_MS-10000);
   $('modeText').textContent=$('mobileStat').textContent=time;
-  $('dimension').textContent=run.rings+' 环 · '+run.lines+' 线';
+  $('dimension').textContent=groupCounts(run.rings,run.lines);
   $('goalTrack').firstElementChild.style.width=clamp(100*(1-elapsed()/RUSH_MS),0,100)+'%';
   return
  }
  if(coach||!timedWorld())return;
  const goal=ringGoal(),prog=evoProgress();
- const unit=kind==='trial'?'环':'进度';
+ const unit=kind==='trial'?L('环',"Rings"):L('进度',"Progress");
  const time=timeText(elapsed()),stamp=time+'|'+prog+'|'+won;
  if(!force&&stamp===run.stamp)return;
  run.stamp=stamp;
- $('modeText').textContent=won?'无尽挑战':time;
- $('dimension').textContent=won?'无尽 · '+prog+' '+unit:Math.min(goal,prog)+' / '+goal+' '+unit;
- $('mobileStat').textContent=won?'已通关':time;
- $('countText').textContent=won?'累计'+unit:unit+' / '+goal;
+ $('modeText').textContent=won?L('无尽挑战',"Endless"):time;
+ $('dimension').textContent=english?((won?'Endless · ':unit+' ')+(won?prog:Math.min(goal,prog)+' / '+goal)):won?'无尽 · '+prog+' '+unit:Math.min(goal,prog)+' / '+goal+' '+unit;
+ $('mobileStat').textContent=won?L('已通关',"Cleared"):time;
+ $('countText').textContent=won?L('累计',"Total ")+unit:unit+' / '+goal;
  $('goalTrack').firstElementChild.style.width=Math.min(100,100*prog/goal)+'%';
- if(kind==='trial')$('trialLeft').textContent=won?'无尽挑战':'还差 '+Math.max(0,goal-prog)+' 圈';
+ if(kind==='trial')$('trialLeft').textContent=won?L('无尽挑战',"Endless"):leftCount(Math.max(0,goal-prog),'圈','ring');
 }
 function tally(groups,combo){
  const {ringsDone:r,linesDone:l}=groups;
@@ -3014,35 +3211,35 @@ function finishSprint(){
  const old=run.previous,fast=!old||ms<old.fast.ms,top=!old||score>old.top.score;
  run.finish=result;won=true;
  const tag=isTrial?'百环':worlds[kind].name+'目标';
- run.news=!old?'首次达成'+tag:fast&&top?'刷新用时与得分纪录':fast?'刷新最快用时':top?'刷新最高得分':tag+'挑战完成';
+ run.news=english?(!old?'First finish!':fast&&top?'New time and score records!':fast?'New fastest time!':top?'New high score!':'Challenge complete!'):!old?'首次达成'+tag:fast&&top?'刷新用时与得分纪录':fast?'刷新最快用时':top?'刷新最高得分':tag+'挑战完成';
  run.previous={last:result,fast:fast?result:old.fast,top:top?result:old.top};
  try{localStorage.setItem(sprintKey(),JSON.stringify(run.previous))}catch{}
  tickHud(true);growth();hud()
 }
 function sprintReport(){
  const r=run.finish;if(!r)return '';
- const label=kind==='trial'?'百环用时':'通关用时';
- return '<span class="resultCard"><b class="medal">'+r.grade+'</b><span><b>'+run.news+'</b><small>综合评价 '+r.mark+' / 100</small></span></span>'+
- '<span class="scorePair"><span>'+label+'<b>'+timeText(r.ms,true)+'</b></span><span>最终得分<b>'+r.score.toLocaleString('en-US')+'</b></span></span>'+
- '<span class="runStats">'+r.turns+' 手　'+r.rings+' 环　'+r.lines+' 线</span>'
+ const label=kind==='trial'?L('百环用时',"100 rings"):L('通关用时',"Clear time");
+ return '<span class="resultCard"><b class="medal">'+r.grade+'</b><span><b>'+run.news+L('</b><small>综合评价 ',"</b><small>Rating ")+r.mark+' / 100</small></span></span>'+
+ '<span class="scorePair"><span>'+label+'<b>'+timeText(r.ms,true)+L('</b></span><span>最终得分<b>',"</b></span><span>Score<b>")+r.score.toLocaleString('en-US')+'</b></span></span>'+
+ '<span class="runStats">'+resultStats(r)+'</span>'
 }
 function recordsText(){
  const r=run.previous;
- if(!r)return '<span class="emptyRecord">暂无通关记录</span>';
+ if(!r)return L('<span class="emptyRecord">暂无通关记录</span>',"<span class=\"emptyRecord\">No finishes yet</span>");
  const rows=new Map();
- for(const [label,v] of [['最近',r.last],['最快',r.fast],['最高',r.top]]){
+ for(const [label,v] of [[L('最近',"Last"),r.last],[L('最快',"Fastest"),r.fast],[L('最高',"High"),r.top]]){
   const key=[v.ms,v.score,v.grade].join('/');
   if(!rows.has(key))rows.set(key,{v,labels:[]});
   rows.get(key).labels.push(label)
  }
  return [...rows.values()].map(({labels,v})=>{
-  const label=labels.length===3?'个人最佳':labels.join(' / ');
-  return '<span class="raceRow"><b>'+label+'</b><b>'+timeText(v.ms,true)+'</b><b>'+v.score.toLocaleString('en-US')+' 分</b><strong>'+v.grade+'</strong></span>'
+  const label=labels.length===3?L('个人最佳',"Best"):labels.join(' / ');
+  return '<span class="raceRow"><b>'+label+'</b><b>'+timeText(v.ms,true)+'</b><b>'+v.score.toLocaleString('en-US')+L(' 分</b><strong>',"</b><strong>")+v.grade+'</strong></span>'
  }).join('')
 }
 function shapeGallery(){
  return '<span class="shapesView">'+[2,3,0,6,1,4,7,5].map(i=>'<span><canvas data-piece="'+i+'" width="112" height="74"></canvas>'+shapeNames[i]+'</span>').join('')+'</span>'+
- '<span class="section">每组 8 块，八种形状各一块，顺序随机。</span>'
+ L('<span class="section">每组 8 块，八种形状各一块，顺序随机。</span>',"<span class=\"section\">Each bag has one of every shape, shuffled into a random order.</span>")
 }
 function drawGallery(){
  for(const c of all('#copy canvas[data-piece]')){
@@ -3052,30 +3249,30 @@ function drawGallery(){
 }
 function syncShapesUI(){
  const timed=timedWorld()||kind==='rush',puzzle=kind==='puzzle'||!!study;
- $('holdLegend').textContent=puzzle?'暂存方块':'暂存 / 谐振';
- const title=puzzle?'撤销上一步 (Z)':timed?(kind==='rush'?'冲分记录':kind==='trial'?'百环记录':'通关记录'):'方块图鉴';
+ $('holdLegend').textContent=puzzle?L('暂存方块',"Hold piece"):L('暂存 / 谐振',"Hold / Zone");
+ const title=puzzle?L('撤销上一步 (Z)',"Undo last move (Z)"):timed?(kind==='rush'?L('冲分记录',"Time Rush records"):kind==='trial'?L('百环记录',"100 Rings"):L('通关记录',"Records")):L('方块图鉴',"Pieces");
  const sym=puzzle?'undo':timed?'trophy':'blocks';
  icon($('modeIcon'),sym);all('.mode-ico-m').forEach(el=>icon(el,sym));
- $('modeText').textContent=puzzle?'撤销一步':timed?'00:00':'方块图鉴';
- $('modeBtn').querySelector('.tag').textContent=puzzle?'Z':timed?'记录':'查看';
+ $('modeText').textContent=puzzle?L('撤销一步',"Undo"):timed?'00:00':L('方块图鉴',"Pieces");
+ $('modeBtn').querySelector('.tag').textContent=puzzle?'Z':timed?L('记录',"Records"):L('查看',"View");
  $('modeBtn').title=title;
  $('mobileMode').setAttribute('aria-label',title);
  $('goalTrack').hidden=!timed;
  $('trialLeft').hidden=kind!=='trial';
- $('bestText').textContent=run.deck52?.drill?'已落手数':'最高分';$('countText').textContent='消除次数';
- $('back').title='返回世界选择';$('back').querySelector('span').textContent='选关';
- $('studyHelp').textContent=puzzle?'提示与玩法':'玩法说明';
- $('holdBtn').querySelector('span').textContent='按 C 交换';
+ $('bestText').textContent=run.deck52?.drill?L('已落手数',"Moves"):L('最高分',"Best");$('countText').textContent=L('消除次数',"Clears");
+ $('back').title=L('返回世界选择',"Return to menu");$('back').querySelector('span').textContent=L('选关',"Menu");
+ $('studyHelp').textContent=puzzle?L('提示与玩法',"Hint & rules"):L('玩法说明',"How to Play");
+ $('holdBtn').querySelector('span').textContent=L('按 C 交换',"C · Swap");
  $('holdBtn').classList.remove('locked');$('holdBtn').disabled=false;
  document.querySelector('.holdbtn').disabled=false;
  document.querySelector('.control [data-do=hold]').disabled=false;
- $('mobileHelp').setAttribute('aria-label',puzzle?'提示与玩法':'玩法说明');
+ $('mobileHelp').setAttribute('aria-label',puzzle?L('提示与玩法',"Hint & rules"):L('玩法说明',"How to Play"));
  $('studyBtn').disabled=false;
  $('modeBtn').disabled=$('mobileMode').disabled=false;
  tickHud(true)
 }
 let study=null,coach=null;
-const progressKey=i=>i<9?'coredrop.study.43.'+i:'coredrop.study.beta.'+chapter(koans[i])+'.'+koans[i].title;
+const progressKey=i=>i<9?'coredrop.study.43.'+i:'coredrop.study.beta.'+chapter(koans[i])+'.'+puzzleCopy[i][0];
 const records=koans.map((_,i)=>{
  try{const s=localStorage.getItem(progressKey(i));if(s!==null&&Number.isInteger(+s)&&+s>=0)return +s}catch{}
  return null
@@ -3084,7 +3281,7 @@ const studyDone=()=>records.filter(n=>n!==null).length;
 function showStudyHands(){
  const left=Math.max(0,study.q.limit-turns);
 
- $('mobileStat').textContent='余 '+left+' 手';
+ $('mobileStat').textContent=leftCount(left,'手','move');
  number($('rings'),left,2)
 }
 function noteStudy(){
@@ -3093,12 +3290,12 @@ function noteStudy(){
  $('studyAim').textContent=$('tip').textContent=studyGoal();
  showStudyHands();
  $('dimension').textContent=q.title;
- $('worldName').textContent=q.theme?worlds[kind].name:'拼图解密';
- $('studyBtn').querySelector('b').textContent='选题 '+studyDone()+'/'+koans.length;
- $('bestText').textContent='转核次数';
- $('countText').textContent='剩余手数';
+ $('worldName').textContent=q.theme?worlds[kind].name:L('拼图解密',"Puzzles");
+ $('studyBtn').querySelector('b').textContent=L('选题 ',"Puzzles ")+studyDone()+'/'+koans.length;
+ $('bestText').textContent=L('转核次数',"Core turns");
+ $('countText').textContent=L('剩余手数',"Moves left");
  $('modeBtn').disabled=$('mobileMode').disabled=!study.undo.length;
- $('holdBtn').querySelector('span').textContent=canHold?'按 C 交换':!held&&!next?'没有下一块':'本手已用';
+ $('holdBtn').querySelector('span').textContent=canHold?L('按 C 交换',"C · Swap"):!held&&!next?L('没有下一块',"No next piece"):L('本手已用',"Used");
  $('holdBtn').classList.toggle('locked',!canHold);
  $('holdBtn').disabled=!canHold;
  document.querySelector('.holdbtn').disabled=!canHold;
@@ -3189,9 +3386,9 @@ function redrawShelf(){
 function openBook(initial=false){
  if(!study||inMenu||phase||turning||dialog)return;
  openDialog('book');
- if(initial){$('accept').firstElementChild.textContent='返回选关';study.firstMenu=true}
+ if(initial){$('accept').firstElementChild.textContent=L('返回选关',"Menu");study.firstMenu=true}
  const nav=$('copy');
- $('caption').innerHTML='<span>拼图解密</span><small>'+studyDone()+' / '+koans.length+'</small>';
+ $('caption').innerHTML=L('<span>拼图解密</span><small>',"<span>Puzzles</span><small>")+studyDone()+' / '+koans.length+'</small>';
  nav.replaceChildren();
  for(const [id,title] of chapters){
   const tab=document.createElement('button'),entries=koans.filter(q=>chapter(q)===id);
@@ -3199,7 +3396,7 @@ function openBook(initial=false){
   tab.type='button';tab.dataset.world=worlds[id]?id:'puzzle';
   tab.style.setProperty('--tab',bookPaint[id][2]);
   tab.textContent=title+(done&&done===entries.length?' ✓':'');
-  tab.setAttribute('aria-label',title+'，已解 '+done+' / '+entries.length);
+  tab.setAttribute('aria-label',title+L('，已解 '," · Solved ")+done+' / '+entries.length);
   tab.onclick=()=>showChapter(id);
   nav.append(tab)
  }
@@ -3219,10 +3416,10 @@ function showChapter(id){
   const record=records[index];
   if(record!==null)btn.classList.add('done');
   const no=studyNo(q);
-  btn.innerHTML='<canvas aria-hidden="true"></canvas><span class="levelPin">'+(record===null?'0'+no:'✓ '+no)+'</span><span class="nameplate"><strong>'+q.title+'</strong><small>'+q.limit+' 手</small></span>';
+  btn.innerHTML='<canvas aria-hidden="true"></canvas><span class="levelPin">'+(record===null?'0'+no:'✓ '+no)+'</span><span class="nameplate"><strong>'+q.title+'</strong><small>'+(english?enCount(q.limit,'move'):q.limit+' 手')+'</small></span>';
   btn.title=q.goal;
-  if(record!==null)btn.title+='，最少转核 '+record+' 次';
-  btn.setAttribute('aria-label',studyLabel(q)+'第 '+no+' 关 '+q.title+'，'+btn.title);
+  if(record!==null)btn.title+=L('，最少转核 ',", fewest core turns ")+record+L(' 次',"");
+  btn.setAttribute('aria-label',english?studyLabel(q)+' '+no+', '+q.title+', '+btn.title:studyLabel(q)+L('第 ',"Step ")+no+' 关 '+q.title+L('，',", ")+btn.title);
   btn.onclick=()=>beginStudy(index);
   shelf.append(btn)
  }
@@ -3269,12 +3466,11 @@ function undoHand(){
 function endStudy(ok){
  const {q,index,rotations}=study;
  active=null;pressed=queued=null;phase=null;events=[];
- hud();growth();
  if(ok){
   const n=records[index]=Math.min(records[index]??Infinity,rotations);
   try{localStorage.setItem(progressKey(index),String(n))}catch{}
  }
- draw(clock);
+ hud();growth();draw(clock);
  openDialog(ok?'solved':'retry')
 }
 function backdrop(){
@@ -3317,28 +3513,30 @@ function growth(){
  const w=worlds[kind],plain=plainWorld(),max=level===3;
  const panel=$('growth');
  panel.classList.toggle('zenOnly',plain||!!study);
- $('worldName').textContent=run.deck52?.drill||w.name;
+ $('worldName').textContent=(run.deck52?.drill?drillName(run.deck52):w.name);
 
  if(study){noteStudy();return}
- if(coach){$('dimension').textContent='入门练习'}
+ if(coach){$('dimension').textContent=L('入门练习',"Tutorial")}
  else if(timedWorld()||kind==='rush')tickHud(true);
  else{
   zenTotals()
  }
  $('evoName').textContent=w.stages[level];
  if(coach){
-  $('tip').textContent=coach.title+' · 不记入成绩';
-  $('evoGoal').textContent='按亮起的键试一试';
+  $('tip').textContent=coach.title+L(' · 不记入成绩'," · Unranked");
+  $('evoGoal').textContent=L('按亮起的键试一试',"Try the lit control");
   if(plain)return
  }
  if(plain){
   if(kind==='rush'){
-   $('evoGoal').textContent='3 分钟';
-   $('tip').textContent='多环 '+run.multi+' 次　最高连消 '+run.bestChain+' 段';
+   $('evoGoal').textContent=L('3 分钟',"3 minutes");
+   $('tip').textContent=L('多环 ',"Multi ")+run.multi+L(' 次　最高连消 '," · Best chain ")+run.bestChain+L(' 段',"");
    return
   }
-  $('evoGoal').textContent=kind==='trial'?(won?'百环成绩已锁定':'完整方环计入进度'):run.deck52?.drill?'自由练习 · 不记最高分':'恒定落速 · 不限时';
-  $('tip').innerHTML=kind==='trial'?'<span>长线 '+run.lines+' 次　巧旋 '+run.spins+' 次<br>落速 '+(pace()/1000).toFixed(2)+' 秒 / 格</span><span>'+(won?'无尽挑战':('还差 '+Math.max(0,100-run.rings)+' 圈'))+' · 长线 '+run.lines+' 次</span>':'<span>方环 '+run.rings+' 圈　长线 '+run.lines+' 次<br>巧旋 '+run.spins+' 次　最高连消 '+run.bestChain+' 段</span>';
+  $('evoGoal').textContent=kind==='trial'?(won?L('百环成绩已锁定',"100 rings complete"):L('完整方环计入进度',"Complete 100 rings")):run.deck52?.drill?L('自由练习 · 不记最高分',"Unranked practice"):L('恒定落速 · 不限时',"Steady pace · No timer");
+  $('tip').innerHTML=english?(kind==='trial'?
+   '<span>Lines '+run.lines+' · Spins '+run.spins+'<br>Speed '+(pace()/1000).toFixed(2)+' s / cell</span><span>'+(won?'Endless':leftCount(Math.max(0,100-run.rings),'圈','ring'))+' · Lines '+run.lines+'</span>':
+   '<span>Rings '+run.rings+' · Lines '+run.lines+'<br>Spins '+run.spins+' · Chain '+run.bestChain+'</span>'):kind==='trial'?'<span>长线 '+run.lines+' 次　巧旋 '+run.spins+' 次<br>落速 '+(pace()/1000).toFixed(2)+' 秒 / 格</span><span>'+(won?L('无尽挑战',"Endless"):('还差 '+Math.max(0,100-run.rings)+' 圈'))+' · 长线 '+run.lines+' 次</span>':'<span>方环 '+run.rings+' 圈　长线 '+run.lines+' 次<br>巧旋 '+run.spins+L(' 次　最高连消 '," · Best chain ")+run.bestChain+' 段</span>';
   return
  }
  const ms=milestones(),start=level?ms[level-1]:0,goal=ms[level],prog=evoProgress();
@@ -3348,83 +3546,83 @@ function growth(){
  bar.firstElementChild.style.width=clamp(100*(prog-start)/(goal-start),0,100)+'%';
  bar.style.setProperty('--unit','20%');
  const receding=!zoneActive&&field>ground()&&idle>=4;
- const countdown=idle>=6?'每手回缩':'余 '+(6-idle)+' 手回缩';
+ const countdown=idle>=6?L('每手回缩',"Shrinking"):english?'Shrinks in '+(6-idle):'余 '+(6-idle)+L(' 手回缩',"");
  const fc=field.toFixed(2).replace(/0$/,'');
- $('fieldLabel').textContent=w.field+' '+fc+(rootedWorld()?' 格':' 圈')+(receding?' · '+countdown:'');
+ $('fieldLabel').textContent=w.field+' '+fc+(english?'':rootedWorld()?' 格':' 圈')+(receding?' · '+countdown:'');
  $('fieldLabel').classList.toggle('drain',receding);
  let hint=w.stages[level];
- if(kind==='gravity')hint=gravityBeat54()===2?'下一手牵引':(3-gravityBeat54())+' 手后牵引';
- if(kind==='gold'&&nextInterest(1))hint='复利 +'+nextInterest(1)+'% · 余 '+(4-turns+lastProfit)+' 手';
+ if(kind==='gravity')hint=gravityBeat54()===2?L('下一手牵引',"Pull next turn"):english?'Pull in '+(3-gravityBeat54())+' turns':(3-gravityBeat54())+' 手后牵引';
+ if(kind==='gold'&&nextInterest(1))hint=L('复利 +',"Interest +")+nextInterest(1)+L('% · 余 ','% · ')+(english?enCount(4-turns+lastProfit,'turn'):(4-turns+lastProfit)+' 手');
  if(rootedWorld()&&cells?.size){
   const affected=[...cells.values()].filter(v=>kind==='heat'?v.ice:v.shell||v.dry).length;
-  if(affected)hint=(kind==='heat'?'结冰 ':'枯萎 ')+affected+' 格'
+  if(affected)hint=(kind==='heat'?L('结冰 ',"Frozen "):L('枯萎 ',"Dry "))+affected+L(' 格','')
  }
  $('fieldLabel').dataset.sub54=receding?'':hint;
  $('fieldBar').style.setProperty('--power',((field-ground())/(ceiling()-ground())*100)+'%');
  $('fieldBar').classList.toggle('drain',receding);
  const rg=ringGoal();
- $('evoGoal').textContent=max?(won?'挑战完成 · 无尽':'最终形态 · 还差 '+Math.max(0,rg-prog)+' 进度'):'进度 '+goal+' → '+w.stages[level+1];
+ $('evoGoal').textContent=max?(won?L('挑战完成 · 无尽',"Cleared · Endless"):L('最终形态 · 还差 ',"Final · ")+Math.max(0,rg-prog)+L(' 进度'," left")):L('进度 ',"At ")+goal+' → '+w.stages[level+1];
  const rate=zoneActive?0:nextInterest(1);
- $('tip').textContent=kind==='gold'&&zoneActive?(run.zoneInterest54?'谐振封存 · 复利 +'+run.zoneInterest54+'%':'谐振封存可续上复利。'):kind==='gold'&&rate?'再消复利 +'+rate+'% · 还剩 '+(4-turns+lastProfit)+' 手。封环可褪锈。':
-  kind==='gravity'?w.tip+(zoneActive?'谐振中暂停牵引。':gravityBeat54()===2?'下一手牵引。':'再 '+(3-gravityBeat54())+' 手牵引。'):w.tip
+ $('tip').textContent=kind==='gold'&&zoneActive?(run.zoneInterest54?L('谐振封存 · 复利 +',"Stored · Interest +")+run.zoneInterest54+'%':L('谐振封存可续上复利。',"Store a clear to keep earning interest.")):kind==='gold'&&rate?L('再消复利 +',"Interest +")+rate+L('% · 还剩 ',"% · ")+(english?enCount(4-turns+lastProfit,'turn')+' left. Rings remove rust.':(4-turns+lastProfit)+' 手。封环可褪锈。'):
+  kind==='gravity'?w.tip+(zoneActive?L('谐振中暂停牵引。'," Pull paused."):gravityBeat54()===2?L('下一手牵引。'," Pull next turn."):L('再 ',' Pull in ')+(3-gravityBeat54())+L(' 手牵引。'," turns.")):w.tip
 }
 function boardGuide(){
- const falls=['trial','rush','zen','gold'].includes(kind)?'<span class="section">消环后，四面直落，角块斜落。悬空的砖块滑到支点或中线。</span>':'';
- return '<em>从四边落向核心</em>金色三角标出当前来向，彩色预告牌显示下一块。'+
- '<span class="legend"><span><i class="ticks"></i>围满一圈即可消除。'+(kind==='puzzle'?'横竖连通两端刻度之间的 '+spanWidth()+' 格也能消除。':'对准青色刻度，横竖填满中间的 '+spanWidth()+' 格也能消除。')+'</span>'+
- '<span><i class="middle"></i>没有遮挡时，积木停在中线。</span>'+
- '<span><i class="danger"></i>消除后红色边带仍有积木，游戏结束。</span>'+
- '<span><i class="prize"></i>清空棋盘，只剩核心，额外加 '+PERFECT_BONUS+' 分。</span></span>'+
+ const falls=['trial','rush','zen','gold'].includes(kind)?L('<span class="section">消环后，四面直落，角块斜落。悬空的砖块滑到支点或中线。</span>',"<span class=\"section\">After a ring clears, all four sides slide inward and corners move diagonally. Unsupported blocks slide until they reach another block or the center line.</span>"):'';
+ return L('<em>从四边落向核心</em>金色三角标出当前来向，彩色预告牌显示下一块。',"<em>Pieces fall toward the core from all four sides</em>The gold triangle marks the side in play. The colored preview shows what comes next.")+
+ L('<span class="legend"><span><i class="ticks"></i>围满一圈即可消除。',"<span class=\"legend\"><span><i class=\"ticks\"></i>Complete a ring to clear it. ")+(kind==='puzzle'?L('横竖连通两端刻度之间的 ',"You can also clear a row or column by filling all ")+spanWidth()+L(' 格也能消除。'," cells between the marks."):L('对准青色刻度，横竖填满中间的 ',"To clear a row or column, find the cyan marks and fill all ")+spanWidth()+L(' 格也能消除。'," cells between the marks."))+'</span>'+
+ L('<span><i class="middle"></i>没有遮挡时，积木停在中线。</span>',"<span><i class=\"middle\"></i>Pieces stop at the center line unless a block gets in the way.</span>")+
+ L('<span><i class="danger"></i>消除后红色边带仍有积木，游戏结束。</span>',"<span><i class=\"danger\"></i>The game ends if any blocks remain in the red border after clears.</span>")+
+ L('<span><i class="prize"></i>清空棋盘，只剩核心，额外加 ',"<span><i class=\"prize\"></i>Leave only the core on the board to earn ")+PERFECT_BONUS+L(' 分。</span></span>'," bonus points.</span></span>")+
  falls
 }
 function guideText(mobile){
- const controls=mobile?'轻点顺时针旋转，侧拖平移，顺着落向滑动可落定。'+(study?'':'反向滑动可逆时针旋转。')+'两侧按键转动核心。点暂存可交换，滑出按键可取消。':
-  '方向键顺着下落方向加速，反向顺旋，侧向平移。也可用 A / D 平移、S 加速、W 顺旋。Q / E 转动核心，C 暂存，空格落定。';
+ const controls=mobile?L('轻点顺时针旋转，侧拖平移，顺着落向滑动可落定。',"Tap to rotate clockwise. Drag sideways to move. Swipe in the direction of travel to hard drop. ")+(study?'':L('反向滑动可逆时针旋转。',"Swipe the other way to rotate counterclockwise. "))+L('两侧按键转动核心。点暂存可交换，滑出按键可取消。',"Use the side buttons to rotate the core. Tap Hold to swap pieces. Slide off a button to cancel."):
+  L('方向键顺着下落方向加速，反向顺旋，侧向平移。也可用 A / D 平移、S 加速、W 顺旋。Q / E 转动核心，C 暂存，空格落定。',"Use the arrow keys to move sideways. Press in the direction of travel to speed up or against it to rotate clockwise. A/D also move, S speeds up and W rotates clockwise. Q/E rotate the core. C holds a piece. Space triggers a hard drop.");
  const item=(key,value)=>'<span class="section"><strong>'+key+'</strong>　'+value+'</span>';
- if(study)return '<em>'+studyLabel(study.q)+' '+studyNo(study.q)+' · '+study.q.title+'</em>'+study.q.goal+'。不限时，每次落定算一步。转核、移动和暂存不耗步数。'+(study.q.theme?item(worlds[kind].name,worlds[kind].rules+'本题作用范围固定。'):study.q.minChain?'一次落定后连续消除 '+study.q.minChain+' 次并清盘。':'清空棋盘即可过关。')+item('操作',controls+(mobile?'点顶部撤销键可退一步。':'Z 撤销，R 重试，B 选关。'));
+ if(study)return '<em>'+studyLabel(study.q)+' '+studyNo(study.q)+' · '+study.q.title+'</em>'+study.q.goal+L('。不限时，每次落定算一步。转核、移动和暂存不耗步数。',". Take your time. Only locking a piece counts as a move. You can move, rotate the core and use Hold for free. ")+(study.q.theme?item(worlds[kind].name,worlds[kind].rules+L('本题作用范围固定。'," The field size stays fixed in this puzzle.")):study.q.minChain?L('一次落定后连续消除 ',"Clear the board with a chain of ")+study.q.minChain+L(' 次并清盘。'," clears from one drop."):L('清空棋盘即可过关。',"Clear the board to solve the puzzle."))+item(L('操作',"Controls"),controls+(mobile?L('点顶部撤销键可退一步。'," Tap Undo at the top to go back one move."):L('Z 撤销，R 重试，B 选关。'," Press Z to undo, R to retry or B to choose a puzzle.")));
  const w=worlds[kind];
- const goal=kind==='rush'?'3 分钟内尽量多得分，落速随时间加快。暂停、查看说明和练习不计时。时间到，已落定的连消和谐振结晶都会计分。':kind==='trial'?'消满 100 环停表，长线只计分。通关可继续无尽。':kind==='zen'?'围满一圈就能消除。恒速，不限时。':'1 环或 2 线加 1 进度。8、20、35 时进化，满 50 可继续无尽。连续未消除的第 6 手起，范围每手回缩 0.25，等级保留。';
- const push=rootedWorld()?item('补缺',(mobile?'顺着下落方向滑动':'按空格')+'可把旧砖向缺口推一格，优先直接消除。多环齐消时，相连的外层积木沿原列补位。'):'';
- const detail=w.rules.replace('再按落下',mobile?'再顺向滑动一次':'再按空格');
- const rules=plainWorld()?'转核时，只有落定的积木跟着转。'+(kind==='trial'?'圈数越多，落速越快。':''):detail+(rootedWorld()?' 同手多消或谐振释放时，紧邻消除处且接通的积木额外恢复一手。':'')+(kind==='gold'?' 封环时，聚财圈内和圈外一圈的财宝各褪一层锈。谐振期间复利计时暂停，封存环线在释放时合算一次复利。':'');
- return '<em>'+w.name+'</em>'+(plainWorld()?goal+rules:rules+item('成长',goal))+push+
-  item('落点','对准缺口稍停，将消除的旧砖会变淡。'+(rootedWorld()?(kind==='root'?'压入后仍有外壳的旧砖会保留。':'按滑移终点预判，仍有冰层的旧砖会保留。'):kind==='gravity'?'重击和第三手牵引也会预判。':'')+'谐振时看封存描边。')+
-  item('操作',controls+(mobile?'':'Z 逆旋，X 贴到表面，P 暂停，M 静音。'))+(openPlay54()?item('预转', '落定、消除或补位时，'+(mobile?'点一次左转核或右转核':'提前按 Q 或 E')+'，下一块出现时自动转核。反向可取消。'):'')+item('暂存','每手一次。换回的积木沿当前方向下落。')+item('声音','暂停后可调节音效和环境声。')
+ const goal=kind==='rush'?L('3 分钟内尽量多得分，落速随时间加快。暂停、查看说明和练习不计时。时间到，已落定的连消和谐振结晶都会计分。',"Score as much as you can in 3 minutes. Pieces speed up over time. Pausing, reading Help and practicing stop the clock. When time runs out, chains in progress and Core Zone crystals still count. "):kind==='trial'?L('消满 100 环停表，长线只计分。通关可继续无尽。',"Clear 100 rings to stop the clock. Lines earn points only. You can keep playing after you finish. "):kind==='zen'?L('围满一圈就能消除。恒速，不限时。',"Complete rings to clear them. Enjoy a steady pace with no time limit. "):L('1 环或 2 线加 1 进度。8、20、35 时进化，满 50 可继续无尽。连续未消除的第 6 手起，范围每手回缩 0.25，等级保留。',"Earn 1 point of progress per ring or 2 lines. Evolve at 8, 20 and 35. Reach 50 to unlock endless play. Starting on your sixth turn without a clear, the field shrinks by 0.25 cells per turn. You keep your level.");
+ const push=rootedWorld()?item(L('补缺',"Fill gaps"),(mobile?L('顺着下落方向滑动',"Swipe in the direction of travel"):L('按空格',"Press Space"))+L('可把旧砖向缺口推一格，优先直接消除。多环齐消时，相连的外层积木沿原列补位。'," to push a block one cell into a gap. Immediate clears take priority. Clear several rings at once and connected outer blocks slide straight inward.")):'';
+ const detail=w.rules.replace(L('再按落下',"drop again"),mobile?L('再顺向滑动一次',"swipe again in the same direction"):L('再按空格',"press Space again"));
+ const rules=plainWorld()?L('转核时，只有落定的积木跟着转。',"Only locked blocks turn with the core.")+(kind==='trial'?L('圈数越多，落速越快。'," Pieces speed up as you clear more rings."):''):detail+(rootedWorld()?L(' 同手多消或谐振释放时，紧邻消除处且接通的积木额外恢复一手。'," When you clear several rings or lines at once or Core Zone ends, connected blocks next to the clear get an extra turn of recovery."):'')+(kind==='gold'?L(' 封环时，聚财圈内和圈外一圈的财宝各褪一层锈。谐振期间复利计时暂停，封存环线在释放时合算一次复利。'," Each ring clear removes one layer of rust inside the field and one cell beyond it. Core Zone pauses the interest timer. All stored rings and lines count as one clear for interest."):'');
+ return '<em>'+w.name+'</em>'+(plainWorld()?goal+rules:rules+item(L('成长',"Growth"),goal))+push+
+  item(L('落点',"Preview"),L('对准缺口稍停，将消除的旧砖会变淡。',"Line up a gap and wait a beat. Blocks that would clear will fade. ")+(rootedWorld()?(kind==='root'?L('压入后仍有外壳的旧砖会保留。',"Blocks that still have a shell after the push stay in place. "):L('按滑移终点预判，仍有冰层的旧砖会保留。',"The preview includes the slide. Blocks still covered in ice stay on the board. ")):kind==='gravity'?L('重击和第三手牵引也会预判。',"The preview includes hard drops and gravity pulls every third turn. "):'')+L('谐振时看封存描边。',"During Core Zone, look for outlines around stored clears."))+
+  item(L('操作',"Controls"),controls+(mobile?'':L('Z 逆旋，X 贴到表面，P 暂停，M 静音。'," Z rotates counterclockwise. X drops without locking. P pauses and M mutes.")))+(openPlay54()?item(L('预转',"Queue a turn"), L('落定、消除或补位时，',"While pieces lock, clear or settle, ")+(mobile?L('点一次左转核或右转核',"tap either core button once"):L('提前按 Q 或 E',"press Q or E"))+L('，下一块出现时自动转核。反向可取消。'," to rotate the core as the next piece appears. Choose the opposite direction to cancel.")):'')+item(L('暂存',"Hold"),L('每手一次。换回的积木沿当前方向下落。',"Swap once per turn. The piece you bring back falls in the current direction."))+item(L('声音',"Sound"),L('暂停后可调节音效和环境声。',"Pause to adjust effects and ambient sound."))
 }
 // These two short, silent replays use the coordinates of two playable 20-cell openings.
 // The demonstration never calls game actions and cannot advance the paused board.
 function showSkillDemo(mobile){
  const panel=$('copy');
  panel.innerHTML='<span id="helpSkills">'+
-  '<span class="skillTabs"><button type="button">一手双环</button><button type="button">T 旋入</button><button type="button">双环谐振</button><button type="button">连击技巧</button></span>'+
+  L('<span class="skillTabs"><button type="button">一手双环</button><button type="button">T 旋入</button><button type="button">双环谐振</button><button type="button">连击技巧</button></span>',"<span class=\"skillTabs\"><button type=\"button\">Double</button><button type=\"button\">T-Spin</button><button type=\"button\">Core Zone</button><button type=\"button\">Scoring</button></span>")+
   '<canvas width="640" height="640" role="img"></canvas>'+
   '<span class="skillStep"><span><b></b><strong></strong></span><span class="skillText"></span>'+
-  '<span class="skillControls"><button type="button"></button><button type="button">下一步</button></span></span>'+
+  L('<span class="skillControls"><button type="button"></button><button type="button">下一步</button></span></span>',"<span class=\"skillControls\"><button type=\"button\"></button><button type=\"button\">Next</button></span></span>")+
   '<span class="skillInfo" hidden>'+
-   '<strong>齐消</strong>　同一手补齐多环或多线，得分更高。'+
-   '<span class="section"><strong>巧旋</strong>　旋进无法侧移或后退的缺口，原地落定。</span>'+
-   '<span class="section"><strong>连击</strong>　齐消、旋入消除或谐振爆发可延续连击。</span>'+
-   '<span class="section"><strong>谐振</strong>　封存的环和线越多，爆发得分越高。</span></span></span>';
+   L('<strong>齐消</strong>　同一手补齐多环或多线，得分更高。',"<strong>Multi-clear</strong> Finish several rings or lines in one move for extra points.")+
+   L('<span class="section"><strong>巧旋</strong>　旋进无法侧移或后退的缺口，原地落定。</span>',"<span class=\"section\"><strong>Spin</strong> Rotate into a gap that blocks sideways and backward movement, then lock in place.</span>")+
+   L('<span class="section"><strong>连击</strong>　齐消、旋入消除或谐振爆发可延续连击。</span>',"<span class=\"section\"><strong>Back-to-back</strong> Keep the streak going with a multi-clear, spin clear or Core Zone burst.</span>")+
+   L('<span class="section"><strong>谐振</strong>　封存的环和线越多，爆发得分越高。</span></span></span>',"<span class=\"section\"><strong>Core Zone</strong> Store more rings and lines for a bigger burst bonus.</span></span></span>");
  panel.scrollTop=0;
  const root=$('helpSkills'),canvas=root.querySelector('canvas'),c=canvas.getContext('2d');
  const [pairBtn,spinBtn,zoneBtn,scoreBtn,play,nextStep]=root.querySelectorAll('button');
  const title=root.querySelector('.skillStep strong'),counter=root.querySelector('.skillStep b'),caption=root.querySelector('.skillText');
  const steps=[
   [
-   ['留出缺口','在内圈左上角留一格。让 T 块的左端对着缺口。'],
-   ['贴住表面',mobile?'等 T 块碰到内圈。接触后有 0.85 秒可以调整。':'按 X 贴住内圈，或等它落下。接触后有 0.85 秒可以调整。'],
-   ['转进缺口',(mobile?'轻点棋盘':'按 W')+'，顺时针转进缺口。白点标出三个被占住的角。'],
-   ['原地落定',(mobile?'向下滑':'按空格')+'锁定。旋转后别再平移，T 旋入消除得分 ×2。']
+   [L('留出缺口',"Leave a gap"),L('在内圈左上角留一格。让 T 块的左端对着缺口。',"Leave a gap at the top left of the inner ring. Aim the left tip of the T at it.")],
+   [L('贴住表面',"Touch down"),mobile?L('等 T 块碰到内圈。接触后有 0.85 秒可以调整。',"Let the T land on the inner ring. You have 0.85 seconds to adjust."):L('按 X 贴住内圈，或等它落下。接触后有 0.85 秒可以调整。',"Press X or wait for the T to touch the inner ring. You have 0.85 seconds to adjust.")],
+   [L('转进缺口',"Spin into place"),(mobile?L('轻点棋盘',"Tap the board"):L('按 W',"Press W"))+L('，顺时针转进缺口。白点标出三个被占住的角。'," to spin clockwise into the gap. White dots mark the three occupied corners.")],
+   [L('原地落定',"Lock in place"),(mobile?L('向下滑',"Swipe down"):L('按空格',"Press Space"))+L('锁定。旋转后别再平移，T 旋入消除得分 ×2。'," to lock without moving sideways. A T-Spin clear scores double.")]
   ],[
-   ['开启谐振','蓄能到 50% 后'+(mobile?'点「开启谐振」':'按一次 F')+'。自动下落和锁定暂停，倒计时开始。'],
-   ['封存内环',(mobile?'向下滑':'按空格')+'落下第一根长条。内环变金，留在原地。'],
-   ['叠出外环','再落下一根长条。它停在金色内环上，刚好补齐外环。'],
-   ['自动爆发','倒计时归零，两环一起消除。下一块放不下时也会自动结算。']
+   [L('开启谐振',"Start Core Zone"),L('蓄能到 50% 后',"At 50% charge, ")+(mobile?L('点「开启谐振」',"tap Start Zone"):L('按一次 F',"press F once"))+L('。自动下落和锁定暂停，倒计时开始。',". Gravity and auto-lock pause as the countdown starts.")],
+   [L('封存内环',"Store the inner ring"),(mobile?L('向下滑',"Swipe down"):L('按空格',"Press Space"))+L('落下第一根长条。内环变金，留在原地。'," to drop the first bar. The inner ring turns gold and stays put.")],
+   [L('叠出外环',"Build the outer ring"),L('再落下一根长条。它停在金色内环上，刚好补齐外环。',"Drop another bar. It lands on the gold ring and completes the outer ring.")],
+   [L('自动爆发',"Automatic burst"),L('倒计时归零，两环一起消除。下一块放不下时也会自动结算。',"Both rings clear when time runs out. The burst also triggers if the next piece cannot fit.")]
   ],[
-   ['留两排缺口','在相邻两圈的同一面，各留两个对齐的空格。'],
-   ['对准方块','把 O 形方块对准这块 2 × 2 的空位。全程无需谐振。'],
-   ['同时封环',(mobile?'向下滑动':'按空格')+'让方块落定。两圈在同一手补齐。'],
-   ['一起消除','两环一起消除。清空棋盘还能拿到清盘奖励。']
+   [L('留两排缺口',"Line up two gaps"),L('在相邻两圈的同一面，各留两个对齐的空格。',"Leave two adjacent cells open on each of two rings, one gap above the other.")],
+   [L('对准方块',"Aim the square"),L('把 O 形方块对准这块 2 × 2 的空位。全程无需谐振。',"Line up the O with the 2 × 2 gap. You can do this without Core Zone.")],
+   [L('同时封环',"Finish both rings"),(mobile?L('向下滑动',"Swipe down"):L('按空格',"Press Space"))+L('让方块落定。两圈在同一手补齐。'," to lock the square. Both rings close in one move.")],
+   [L('一起消除',"Double clear"),L('两环一起消除。清空棋盘还能拿到清盘奖励。',"Both rings clear together. Empty the board for an extra bonus.")]
   ]
  ];
  let mode=0,elapsed=0,paused=softMotion,previous=-1,origin=0,frame=0;
@@ -3435,7 +3633,7 @@ function showSkillDemo(mobile){
    previous=index;
    const [heading,text]=steps[mode===3?2:mode][index];
    title.textContent=heading;caption.textContent=text;counter.textContent=(index+1)+' / 4';
-   canvas.setAttribute('aria-label',heading+'。'+text)
+   canvas.setAttribute('aria-label',heading+L('。',". ")+text)
   }
   if(mode===3)drawDoubleDemo(c,index,f);else drawSkillPose(c,mode,index,f)
  }
@@ -3447,7 +3645,7 @@ function showSkillDemo(mobile){
  }
  function playback(stop){
   if(frame)cancelAnimationFrame(frame);
-  frame=origin=0;paused=stop;play.textContent=paused?'播放':'暂停';
+  frame=origin=0;paused=stop;play.textContent=paused?L('播放',"Play"):L('暂停',"Pause");
   if(!paused)frame=requestAnimationFrame(tick)
  }
  function choose(i){
@@ -3562,7 +3760,7 @@ function drawSkillPose(c,zone,index,f){
 function showHelpPage(index){
  const mobile=getComputedStyle(document.querySelector('.mobile')).display!=='none';
  const nav=$('helpNav');
- const labels=study?['本关提示','棋盘指南','解谜规则']:['玩法规则','棋盘指南','方块图鉴','技巧'];
+ const labels=study?[L('本关提示',"Hint"),L('棋盘指南',"Board"),L('解谜规则',"Rules")]:[L('玩法规则',"Rules"),L('棋盘指南',"Board"),L('方块图鉴',"Pieces"),L('技巧',"Tips")];
  nav.classList.toggle('withSkills',!study);
  nav.replaceChildren();
  for(const [i,label] of labels.entries()){
@@ -3594,17 +3792,20 @@ function home(){
  $('overlay').hidden=true;$('arena').hidden=true;$('lobby').hidden=false;
  all('.portal').forEach(b=>b.classList.remove('select'));document.activeElement?.blur();
  choice=namesOfWorlds.indexOf(kind);
+ lobbyLabels();backdrop()
+}
+function lobbyLabels(){
  for(const btn of all('.portal')){
+  btn.querySelector('h2').textContent=worlds[btn.dataset.world].name;
   const k=btn.dataset.world;
   const badge=btn.querySelector('.badge');
   const bestTime=k!=='zen'&&k!=='puzzle'?readSprint(k)?.fast:null;
   const progress=k==='puzzle'?studyDone():0;
   let high=0;
   if(k==='rush')try{high=Number(localStorage.getItem(bestKey(k)))||0}catch{}
-  badge.textContent=high?'最高 '+high.toLocaleString('en-US'):bestTime?'最快 '+timeText(bestTime.ms):progress?'已解 '+progress+' / '+koans.length:'';
+  badge.textContent=high?L('最高 ',"Best ")+high.toLocaleString('en-US'):bestTime?L('最快 ',"Best ")+timeText(bestTime.ms):progress?L('已解 ',"Solved ")+progress+' / '+koans.length:'';
   badge.hidden=!badge.textContent
  }
- backdrop()
 }
 // The four shapes tile a complete ring when their inner faces meet.
 const titlePieces=[
@@ -3700,7 +3901,7 @@ function menuKey(e){
  all('.portal').forEach((b,i)=>b.classList.toggle('select',i===choice))
 }
 let N=20,mid=9.5;const cell=32,pad=36,center=292;
-const dirs=[[0,1],[-1,0],[0,-1],[1,0]], names=['上','右','下','左'];
+const dirs=[[0,1],[-1,0],[0,-1],[1,0]], names=['上','右','下','左'],sideEN=['top','right','bottom','left'];
 const offset=([x,y],dx,dy)=>[x+dx,y+dy],key=([x,y])=>y*N+x;
 const radius=([x,y])=>Math.max(Math.abs(x-mid),Math.abs(y-mid))-.5;
 const inBounds=([x,y])=>x>=0&&y>=0&&x<N&&y<N;
@@ -3724,7 +3925,7 @@ const shapes=[
  [[0,0],[1,0],[0,-1],[1,-1]], [[-1,0],[0,0],[0,-1],[1,-1]], [[0,0],[-1,0],[1,0],[0,1],[0,-1]],
  [[-1,0],[0,0],[1,0],[-1,-1]], [[0,0],[1,0],[0,-1],[-1,-1]]
 ];
-const shapeNames=['T','L','I','O','S','十字','J','Z'];
+const shapeNames=['T','L','I','O','S',L('十字','Cross'),'J','Z'];
 const pieceColors=[1,6,0,5,3,7,4,2];
 function makeBag(used=null){
  const ids=shapes.map((_,id)=>id).filter(id=>!used?.has(id));
@@ -3744,15 +3945,15 @@ function bestKey(id=kind){return (base52(id)?'coredrop.5.2.best.':'coredrop.4.4.
 function loadBest(){try{best=Number(localStorage.getItem(bestKey()))||0}catch{best=0}}
 loadBest();
 function plainResult(r,l,protectedRings,protectedLines,shield,mult){
- const damage=kind==='heat'?'碎冰':'破壳';
+ const damage=kind==='heat'?L('碎冰',"Ice hit"):L('破壳',"Shell hit");
  const shortened=groupText(protectedRings,protectedLines);
  const actual=groupText(r,l);
- if(shortened)return [actual?'消 '+actual+(mult>1?' ×'+mult:''):'',shortened+'仅'+damage].filter(Boolean).join(' · ');
+ if(shortened)return [actual?L('消 ',"Clear ")+actual+(mult>1?' ×'+mult:''):'',shortened+L('仅'," · ")+damage].filter(Boolean).join(' · ');
  if(shield)return (actual?actual+' · ':'')+damage;
  return actual+(mult>1?' ×'+mult:'')
 }
 function groupText(r,l){
- return [r&&r+' 环',l&&l+' 线'].filter(Boolean).join(' · ')
+ return [r&&amount(r,'环','ring'),l&&amount(l,'线','line')].filter(Boolean).join(' · ')
 }
 function syncZoneUI(){
  const btn=$('zoneBtn'),m=$('zoneBtnMobile'),ready=!zoneActive&&zoneMeter>=50;
@@ -3760,22 +3961,22 @@ function syncZoneUI(){
  const ratio=clamp(zoneActive?zoneTime/Math.max(1,zoneMax):zoneMeter/100,0,1);
  const width=(100*ratio).toFixed(2)+'%',pct=Math.floor(zoneMeter)+'%';
  const seconds=(Math.ceil(zoneTime/100)/10).toFixed(1)+'s';
- const z=zoneBurst(),locked=groupText(zoneRings,zoneLines)||(zoneTiles?zoneTiles+' 格':'');
- const trigger=ready?'开启谐振':'核心谐振';
- const note=zoneActive?(locked?locked+'  +'+z.points+' 分':kind==='gold'&&run.zoneInterest54?'复利 +'+run.zoneInterest54+'% · 封存续期':'手动落下 · 到时自动结算'):
-  ready?'暂停下落 '+(zoneDuration()/1000).toFixed(1)+' 秒':'消除蓄能 · 50% 可开启';
+ const z=zoneBurst(),locked=groupText(zoneRings,zoneLines)||(zoneTiles?amount(zoneTiles,'格','cell'):'');
+ const trigger=ready?L('开启谐振',"Start Zone"):L('核心谐振',"Core Zone");
+ const note=zoneActive?(locked?locked+'  +'+z.points+L(' 分'," pts"):kind==='gold'&&run.zoneInterest54?L('复利 +',"Interest +")+run.zoneInterest54+L('% · 封存续期',"% · Store to renew"):L('手动落下 · 到时自动结算',"Drop manually · Auto burst")):
+  ready?L('暂停下落 ',"Freeze for ")+(zoneDuration()/1000).toFixed(1)+L(' 秒',"s"):L('消除蓄能 · 50% 可开启',"Clear to charge · 50% to start");
  const put=(id,value)=>{const el=$(id);if(el&&el.textContent!==value)el.textContent=value};
- put('zoneTitle',zoneActive?(zoneTime<=3000?'即将释放':'谐振中'):trigger);
+ put('zoneTitle',zoneActive?(zoneTime<=3000?L('即将释放',"Burst soon"):L('谐振中',"In Zone")):trigger);
  put('zonePct',zoneActive?seconds:pct+' · F');
  put('zoneNote',note);
- put('zoneTextMobile',zoneActive?seconds:ready?'开启谐振':'谐振 '+pct);
+ put('zoneTextMobile',zoneActive?seconds:ready?L('开启谐振',"Start Zone"):L('谐振 ',"Zone ")+pct);
  let pocket=note;
- if(study)pocket=study.q.theme?studyGoal():turns+1>=study.q.limit?'最后一手':!next&&held?'下手取回暂存':'点回转键可撤销';
+ if(study)pocket=study.q.theme?studyGoal():turns+1>=study.q.limit?L('最后一手',"Last move"):!next&&held?L('下手取回暂存',"Held piece next"):L('点回转键可撤销',"Tap Undo to go back");
  else if(!zoneActive&&!ready){
-  if(kind==='gold'&&nextInterest(1))pocket='复利 +'+nextInterest(1)+'% · 余 '+(4-turns+lastProfit)+' 手';
-  if(kind==='gravity')pocket=gravityBeat54()===2?'下一手引力收拢':'再 '+(3-gravityBeat54())+' 手收拢';
-  if(kind==='root')pocket='沿绿箭头压入细根';
-  if(kind==='heat')pocket='冰面缓滑 · 再落快进';
+  if(kind==='gold'&&nextInterest(1))pocket=L('复利 +',"Interest +")+nextInterest(1)+L('% · 余 ','% · ')+(english?enCount(4-turns+lastProfit,'turn'):(4-turns+lastProfit)+' 手');
+  if(kind==='gravity')pocket=gravityBeat54()===2?L('下一手引力收拢',"Pull next turn"):L('再 ','Pull in ')+(3-gravityBeat54())+L(' 手收拢'," turns");
+  if(kind==='root')pocket=L('沿绿箭头压入细根',"Push along green arrows");
+  if(kind==='heat')pocket=L('冰面缓滑 · 再落快进',"On ice, drop again to slide");
  }
  put('pocketNote',pocket);
  for(const el of [btn,m]){
@@ -3788,18 +3989,18 @@ function syncZoneUI(){
  $('zoneFill').style.width=width;$('zoneFillMobile').style.width=(ratio*97.4)+'%';
 }
 function zenTotals(){
- $('dimension').textContent=run.rings+' 环';
- $('mobileStat').textContent=run.lines+' 线'
+ $('dimension').textContent=amount(run.rings,'环','ring');
+ $('mobileStat').textContent=amount(run.lines,'线','line')
 }
 function hud(){
  if(kind==='zen'&&!coach&&!study)zenTotals();
  const badge=$('perfectBadge');
  badge.hidden=!perfectCount;
- badge.textContent='清盘 ×'+perfectCount;
- badge.title='本局清盘奖励共 '+perfectCount*PERFECT_BONUS+' 分';
+ badge.textContent=L('清盘 ×',"Clear ×")+perfectCount;
+ badge.title=L('本局清盘奖励共 ',"All clear bonus +")+perfectCount*PERFECT_BONUS+L(' 分'," pts");
  const b2bEl=$('b2bBadge');
  b2bEl.hidden=study||b2b<2;
- if(b2b>=2){b2bEl.textContent='连击 '+b2b+' · +'+Math.min(100,(b2b-1)*25)+'%';b2bEl.title='背靠背高难连击：加分 +'+(Math.min(100,(b2b-1)*25))+'%'}
+ if(b2b>=2){b2bEl.textContent=L('连击 ',"B2B ")+b2b+' · +'+Math.min(100,(b2b-1)*25)+'%';b2bEl.title=L('背靠背高难连击：加分 +',"Back-to-back bonus +")+(Math.min(100,(b2b-1)*25))+'%'}
  syncZoneUI();
  if(study){number($('score'),score,6);number($('best'),study.rotations,2);showStudyHands();return}
  number($('score'),score,6);number($('best'),run.deck52?.drill?turns:best,5);number($('rings'),timedWorld()?(won?evoProgress():Math.min(ringGoal(),evoProgress())):total,2);tickHud();
@@ -3817,11 +4018,14 @@ function status(s){
  trackClock(s==='playing');tickHud();
  state=s;pressed=queued=null;
  if(s!=='paused'&&s!=='ready')sfx.scene?.();
+ paintStartLabels(s)
+}
+function paintStartLabels(s){
  all('.start').forEach(b=>{
  const playing=s==='playing';
- b.setAttribute('aria-label',playing?'暂停游戏':s==='paused'?'继续游戏':s==='over'?'再来一局':'开始游戏');
+ b.setAttribute('aria-label',playing?L('暂停游戏',"Pause"):s==='paused'?L('继续游戏',"Resume"):s==='over'?L('再来一局',"Play again"):L('开始游戏',"Play"));
  icon(b.querySelector('canvas'),playing?'pause':'play');
- if(b.querySelector('b'))b.querySelector('b').textContent=playing?'暂停游戏':s==='paused'?'继续游戏':s==='over'?'再来一局':'开始游戏';
+ if(b.querySelector('b'))b.querySelector('b').textContent=playing?L('暂停游戏',"Pause"):s==='paused'?L('继续游戏',"Resume"):s==='over'?L('再来一局',"Play again"):L('开始游戏',"Play");
  })
 }
 function piece(id,dir,color,y=1){
@@ -4028,20 +4232,25 @@ function refresh(){
  if(study&&study.undo.length===turns&&(!study.start||study.start.turns!==turns))markHand();
  previousDir=active.dir;
  gravity=lockTime=0;
- const side=active.dir%2;
+ paintHandLabels()
+}
+function paintHandLabels(){
+ const side=(active?.dir??previousDir)%2;
  for(const el of all('.minus,.plus'))el.style.transform=side?'rotate(90deg)':'';
- $('moveLabel').textContent=side?'上下移动':'左右移动';
- $('game').setAttribute('aria-label','四面八方。当前为'+shapeNames[active.id]+'形，从'+names[active.dir]+'方落入。'+(next?'下一块为'+shapeNames[next.id]+'形，在'+names[next.dir]+'侧。':''));
+ $('moveLabel').textContent=side?L('上下移动',"Move ↕"):L('左右移动',"Move ↔");
+ if(active)$('game').setAttribute('aria-label',english?
+  'Core Drop. '+shapeNames[active.id]+' from the '+sideEN[active.dir]+'. '+(next?'Next is '+shapeNames[next.id]+' from the '+sideEN[next.dir]+'.':''):
+  '四面八方。当前为'+shapeNames[active.id]+'形，从'+names[active.dir]+'方落入。'+(next?'下一块为'+shapeNames[next.id]+'形，在'+names[next.dir]+'侧。':''));
  $('holdBtn').classList.toggle('used',!canHold);
  drawHold();drawQueue();syncZoneUI();growth();
  const mini=$('holdTiny'),b=document.querySelector('.holdbtn');
  b.classList.toggle('used',!canHold);mini.style.display=held?'block':'none';
  b.querySelector('.ico').style.display=held?'none':'block';
  drawMini(mini,heldPose(),held?.color??0,76,44,18);
- b.querySelector('b').textContent=held?'交换':'暂存';
+ b.querySelector('b').textContent=held?L('交换',"Swap"):L('暂存',"Hold");
  b.disabled=$('holdBtn').disabled=!canHold;
- b.setAttribute('aria-label',canHold?(held?'交换暂存的'+shapeNames[held.id]+'形方块':'暂存当前方块'):'本手暂存已用');
- b.title=canHold?'暂存或交换当前方块':'本手暂存已用';
+ b.setAttribute('aria-label',canHold?(held?L('交换暂存的',"Swap with held ")+shapeNames[held.id]+L('形方块'," piece"):L('暂存当前方块',"Hold this piece")):L('本手暂存已用',"Hold already used"));
+ b.title=canHold?L('暂存或交换当前方块',"Hold or swap this piece"):L('本手暂存已用',"Hold already used");
 }
 function init(start=false,deck=null){
  study=null;run=emptyRun();
@@ -4074,11 +4283,14 @@ function init(start=false,deck=null){
  [4,[[5,9],[5,10],[6,10],[7,10]]]
  ])for(let pt of pts){let pos=spin(offset(pt,N/2-8,N/2-8),d);cells.set(key(pos),{pos,color})}
  conduct();updateNear();
- if(run.deck52?.zone53){
-  cells.clear();zoneMeter=50;
+ if(run.deck52?.zone53||run.deck52?.clearDemo){
+  const practiceClear=run.deck52.clearDemo;
+  cells.clear();zoneMeter=practiceClear?0:50;
   for(let r=1;r<=2;r++)for(const k of paths().rings[r]){
    const x=k%N,y=Math.floor(k/N);
    if(x>=8&&x<=11&&y===9-r)continue;
+   // The two-drop demo leaves the outer sides and floor one cell from their targets.
+   if(practiceClear&&r===2&&!(y===12&&x>=8&&x<=11||(x===7||x===12)&&(y===9||y===10)))continue;
    cells.set(k,{pos:[x,y],color:r===1?3:4})
   }
   active=piece(2,0,pieceColors[2],2);
@@ -4167,7 +4379,7 @@ function holdPiece(){
  const cur={id:active.id,color:active.color};if(study)cur.dir=active.dir;
  if(!held){
   if(!next)return;
-  if(!placePiece(next)){relabel('下一块没有空间，暂存保留',1050);sfx.blocked();return}
+  if(!placePiece(next)){relabel(L('下一块没有空间，暂存保留',"No room · Hold kept"),1050);sfx.blocked();return}
   held=cur;canHold=false;sfx.hold();
   spawn(false);
  }else{
@@ -4182,8 +4394,8 @@ function endGame(){
  const escapedEdge=[...cells.values()].some(v=>radius(v.pos)===N/2-1);
  zoneActive=false;zoneTime=0;syncZoneUI();
  active=null;sfx.over();status('over');openDialog('over');
- const reason=escapedEdge?'有积木停在了最外圈的红色边带。':next?('从'+names[next.dir]+'方来的'+shapeNames[next.id]+'形积木已没有出场空间。'):'积木没有可用的落点。';
- $('copy').innerHTML=$('copy').innerHTML.replace('落点受阻或积木触及边界。',reason)
+ const reason=escapedEdge?L('有积木停在了最外圈的红色边带。',"A block reached the red border."):next?english?'No room for the '+shapeNames[next.id]+' from the '+sideEN[next.dir]+'.':('从'+names[next.dir]+'方来的'+shapeNames[next.id]+'形积木已没有出场空间。'):L('积木没有可用的落点。',"No room to land.");
+ $('copy').innerHTML=$('copy').innerHTML.replace(L('落点受阻或积木触及边界。',"No room to land or a block reached the edge."),reason)
 }
 const LOCK_MS=850,LOCK_RESETS=12;
 function inContact(a=active,board=cells){
@@ -4261,13 +4473,13 @@ function chargeZone(amount){
 function zoneDuration(){return 4500+zoneMeter*85}
 function startZone(){
  if(study||zoneActive||turning||phase||state!=='playing'||!active)return;
- if(zoneMeter<50){relabel('谐振还需 '+Math.ceil(50-zoneMeter)+'% 充能',900);return}
+ if(zoneMeter<50){relabel(L('谐振还需 ',"Need ")+Math.ceil(50-zoneMeter)+L('% 充能',"% more for Zone"),900);return}
  zoneActive=true;prediction=null;
  zoneMax=zoneTime=zoneDuration();run.zoneInterest54=nextInterest(1);
  zoneMeter=0;zoneRings=zoneLines=zoneSpins=zoneTiles=0;
  gravity=lockTime=0;run.zones++;
  events.push({type:'opening',t:0,life:710});
- if(!run.deck52?.zone53)relabel('谐振开启　手动落定',900);
+ if(!run.deck52?.zone53)relabel(L('谐振开启　手动落定',"Core Zone · Drop manually"),900);
  sfx.zone();syncZoneUI();growth()
 }
 // Existing crystals can support another ring or line. Only a change in
@@ -4280,8 +4492,8 @@ function newCoverage(board,previous=cells){
 function zoneBurst(rings=zoneRings,lines=zoneLines,tiles=zoneTiles,spins=zoneSpins){
  const groups=rings+lines;
  const tier=groups>=8?3:groups>=6?2:groups>=4?1:0;
- const titles=({root:['春芽萌发','繁花盛放','万物复苏','生生不息'],heat:['热浪迸发','熔火奔流','烈焰升腾','烈日当空'],gold:['金珠入盆','金玉满堂','财源广进','富甲天下']})[kind];
- const title=groups?(titles||['谐振爆发','星环共振','超新星','奇点终焉'])[tier]:'结晶释放';
+ const titles=({root:[L('春芽萌发',"First Shoots"),L('繁花盛放',"Full Bloom"),L('万物复苏',"Spring Again"),L('生生不息',"Evergreen")],heat:[L('热浪迸发',"Heat Wave"),L('熔火奔流',"Lava Flow"),L('烈焰升腾',"Flare"),L('烈日当空',"Solar Burst")],gold:[L('金珠入盆',"Gold Rush"),L('金玉满堂',"Treasure Trove"),L('财源广进',"Windfall"),L('富甲天下',"Tycoon")]})[kind];
+ const title=groups?(titles||[L('谐振爆发',"Zone Burst"),L('星环共振',"Starburst"),L('超新星',"Supernova"),L('奇点终焉',"Singularity")])[tier]:L('结晶释放',"Crystal Burst");
  const mult=1+Math.min(5,groups*.45)+spins*.5;
  const b2bBonus=groups?Math.min(100,b2b*25):0;
  const interest=groups&&kind==='gold'?(run.zoneInterest54||0):0;
@@ -4326,12 +4538,12 @@ function crystallizeInZone(sets,spinKind){
  shake=Math.max(shake,1);
  if(c.newly)sfx.zoneFX?.('seal',c.ringsDone+c.linesDone);
  else sfx.clear(1,false,0);
- const prefix=spinKind==='tspin'?'T-SPIN · ':spinKind==='allspin'?'巧旋 · ':'';
+ const prefix=spinKind==='tspin'?'T-SPIN · ':spinKind==='allspin'?L('巧旋 · ',"Spin · "):'';
  if(run.deck52?.zone53&&zoneRings===2&&zoneTiles===cells.size){
-  relabel('双环已封存　等倒数归零',1950);return
+  relabel(L('双环已封存　等倒数归零',"Two rings stored · Wait for zero"),1950);return
  }
- const detail=[c.ringsDone&&'+'+c.ringsDone+' 环',c.linesDone&&'+'+c.linesDone+' 线'].filter(Boolean).join(' ');
- relabel(prefix+(detail?'封存 '+detail:spinKind&&!c.newly?'+400':kind==='heat'?'碎冰':'破壳'),760)
+ const detail=[c.ringsDone&&'+'+amount(c.ringsDone,'环','ring'),c.linesDone&&'+'+amount(c.linesDone,'线','line')].filter(Boolean).join(' ');
+ relabel(prefix+(detail?L('封存 ',"Stored ")+detail:spinKind&&!c.newly?'+400':kind==='heat'?L('碎冰',"Ice hit"):L('破壳',"Shell hit")),760)
 }
 function detonateZone(){
  if(!zoneActive)return;
@@ -4340,7 +4552,7 @@ function detonateZone(){
  const pts=[],zonedSet=new Set();
  for(const [k,v] of cells)if(v.zoned){pts.push(v.pos);zonedSet.add(k)}
  if(!pts.length){
-  growth();sfx.zoneFX?.('dissolve');relabel('谐振结束',650);
+  growth();sfx.zoneFX?.('dissolve');relabel(L('谐振结束',"Zone ended"),650);
   // A blocked spawn has no active piece. Resume once, now with normal
   // edge and spawn checks, or keep the current piece exactly as positioned.
   if(!active||[...cells.values()].some(v=>radius(v.pos)===N/2-1))resumeBoard();
@@ -4357,13 +4569,13 @@ function detonateZone(){
  total+=groups;award(points);growth();
  sfx.supernova(Math.max(1,groups));
  events=events.filter(e=>e.type!=='opening'&&e.type!=='sealed');
- events.push({type:'release',pts,t:0,life:520});
- relabel(title+'  ·  '+(groupText(zoneRings,zoneLines)||pts.length+' 格')+'   +'+points+(interest?'  复利 +'+interest+'%':''),1300);
+ events.push({type:'release',pts,t:0,life:675});
+ relabel(title+'  ·  '+(groupText(zoneRings,zoneLines)||amount(pts.length,'格','cell'))+'   +'+points+(interest?L('  复利 +',"  Interest +")+interest+'%':''),1300);
 
- phase={type:'clear',pts,gain,rings:zoneRings,sets:{hit:zonedSet,bands,rows},t:0,life:285,combo:groups?1:0,fromZone:true}
+ phase={type:'clear',pts,gain,rings:zoneRings,sets:{hit:zonedSet,bands,rows},t:0,life:405,combo:groups?1:0,fromZone:true}
 }
 function flash(pts){events.push({type:'flash',pts,t:0,life:145})}
-function blocked(){sfx.blocked();events.push({type:'label',text:'空间不足',t:0,life:660})}
+function blocked(){sfx.blocked();events.push({type:'label',text:L('空间不足',"No room"),t:0,life:660})}
 // One board per prediction, so previews and committed moves use identical rules.
 function gravityCopy(board) {
  const out=new Map();
@@ -4715,7 +4927,7 @@ function addPower(amount){
    paintBoard()
   }
   zonePulse=1300;backdrop();
-  relabel(worlds[kind].stages[level]+'  ·  '+(delta?N+' × '+N:'最终形态'),1300)
+  relabel(worlds[kind].stages[level]+'  ·  '+(delta?N+' × '+N:L('最终形态',"Final form")),1300)
  }
  changeField(field+step);
  growth()
@@ -4737,7 +4949,7 @@ function closeLineGaps(pts){
 
 function planTurn52(name){
  if(!openPlay54()||coach||study||waiting||zoneActive||(active&&phase?.type!=='slide')||!next||state!=='playing'||!(name==='cw'||name==='ccw'))return false;
- if(!['fixed','clear','settle','slide','pull'].includes(phase?.type))return false;
+ if(!['fixed','clear','settle','perfect','slide','pull'].includes(phase?.type))return false;
  const d=name==='cw'?1:-1;
  run.plan52=run.plan52===-d?0:d;
  return true
@@ -4794,7 +5006,7 @@ function drop(){
  events=events.filter(e=>e.type!=='trail');
  events.push({type:'trail',from:active.pts,to:stop.pts,color:landing.color,t:0,life:128});
  active=stop;cells=kind==='gravity'&&!pushed?gravityCopy(board):board;
- if(pushed)relabel('重击  ·  推进 '+pushed+' 格',620);
+ if(pushed)relabel(L('重击  ·  推进 ',"Hard drop · Push ")+amount(pushed,'格','cell'),620);
  sfx.drop(pushed||pressure?1:0);
  if(path.length)startSlide(path,true);
  else if(pressure){
@@ -4816,7 +5028,7 @@ function fix(fromDrop=false){
  }
  const spinKind=detectSpin(active,cells),pivot=[...active.p];
  const fed=rootedWorld()?[...cells.values()].filter(v=>v.sprout||v.warmed):[];
- events=events.filter(e=>e.type!=='enter'&&e.type!=='lock'&&e.type!=='perfect');turns++;
+ events=events.filter(e=>e.type!=='enter'&&e.type!=='lock');turns++;
 
  if(!fromDrop&&kind==='gravity')cells=gravityCopy(cells);
  for(let pos of active.pts)cells.set(key(pos),{pos,color:active.color});
@@ -4846,7 +5058,11 @@ function resumeBoard(){
   chargeZone(35);
   sfx.perfect();
   events=events.filter(e=>e.type!=='supply');
-  if(!coach&&!study)events.push({type:'perfect',t:0,life:840})
+  if(!coach&&!study&&!zoneActive&&!(kind==='rush'&&elapsed()>=RUSH_MS)){
+   phase={type:'perfect',t:0,life:720};
+   trackClock(false);
+   return
+  }
  }
  phase=null;
  if(coach&&coach.index===coach.steps.length&&kind==='puzzle')return;
@@ -4886,7 +5102,7 @@ function check(combo){
  if(!hit.size){
   if(spinKind){
    run.spins++;award(400);chargeZone(12);
-   relabel((spinKind==='tspin'?'T-SPIN':'巧旋')+'  +400',920);
+   relabel((spinKind==='tspin'?'T-SPIN':L('巧旋',"Spin"))+'  +400',920);
   }
   if(forcePull){
    forcePull=false;cells=gravityPull(cells,range());updateNear();
@@ -4920,14 +5136,14 @@ function check(combo){
  const impactLv=ringsDone+linesDone+(spinKind?1:0)+(combo>1?1:0);
  if(impactLv>=2)shake=Math.min(4,.9+impactLv*.75);
  sfx.clear(combo+Math.max(0,ringsDone+linesDone-1),mult>1||!!spinKind,b2b>=2?b2b-1:0);
- phase={type:'clear',pts,gain,rings,sets,multi54:mult>1,shielded:new Set(fragile.map(key)),t:0,life:(plainWorld()?(difficult?175:140):(difficult||kind==='gold'?215:190))-(combo>1?25:0),combo};
- if(mult>1)events.push({type:'multi',rings:ringsDone,lines:linesDone,t:0,life:410});
- else if(plainWorld())events.push({type:'wave',t:0,life:300});
- const spinTag=spinKind==='tspin'?'T-SPIN · ':spinKind==='allspin'?'巧旋 · ':'';
- const b2bTag=!study&&b2b>=2?'连击 +'+Math.min(100,(b2b-1)*25)+'% · ':'';
+ phase={type:'clear',pts,gain,rings,sets,multi54:mult>1,shielded:new Set(fragile.map(key)),t:0,life:(plainWorld()?(difficult?345:290):(difficult||kind==='gold'?375:325))-(combo>1?35:0),combo};
+ if(mult>1)events.push({type:'multi',rings:ringsDone,lines:linesDone,t:0,life:560});
+ else if(plainWorld())events.push({type:'wave',t:0,life:440});
+ const spinTag=spinKind==='tspin'?'T-SPIN · ':spinKind==='allspin'?L('巧旋 · ',"Spin · "):'';
+ const b2bTag=!study&&b2b>=2?L('连击 +',"B2B +")+Math.min(100,(b2b-1)*25)+'% · ':'';
  const title=plainResult(ringsDone,linesDone,rings-ringsDone,lines-linesDone,fragile.length,mult);
- const bonus=interest?'  复利 +'+interest+'%':'';
- if(!coach)relabel(b2bTag+spinTag+(combo>1?combo+' 连消 · ':'')+title+'  '+(plainWorld()?'+'+points:worlds[kind].resource+' +'+gain)+bonus,920);
+ const bonus=interest?L('  复利 +',"  Interest +")+interest+'%':'';
+ if(!coach)relabel(b2bTag+spinTag+(combo>1?combo+L(' 连消 · '," chain · "):'')+title+'  '+(plainWorld()?'+'+points:worlds[kind].resource+' +'+gain)+bonus,920);
  for(let pos of pts)burst([pos],cells.get(key(pos)).color,Math.max(1,Math.min(plainWorld()?4:3,Math.floor(75/pts.length))))
 }
 
@@ -5063,7 +5279,7 @@ function settle(pts,combo){
   const first=!energy;
   events.push({type:'graft',keys:new Set(pts.map(key)),t:0,life:2150});
   if(!study&&first&&phase.combo===1&&phase.rings&&phase.gain===12){
-   events.push({type:'supply',text:kind==='root'?'沿枝补位，细根留在原处':'沿槽补位，余热继续传递',t:0,life:2850})
+   events.push({type:'supply',text:kind==='root'?L('沿枝补位，细根留在原处',"Roots keep the path open"):L('沿槽补位，余热继续传递',"Heat still flows through gaps"),t:0,life:2850})
   }
   if(phase.multi54||phase.fromZone&&phase.combo)border=feedWave54(pts,phase.shielded);
   shift=drawIn(pts,phase.sets);
@@ -5081,7 +5297,7 @@ function settle(pts,combo){
   if(polished.length){
    if(study)run.polished=(run.polished||0)+polished.length;
    sfx.feed?.(polished.length);
-   events.push({type:'polish',text:'润泽 '+polished.length+' 枚',t:0,life:1380});
+   events.push({type:'polish',text:L('润泽 ',"Polished ")+polished.length+L(' 枚',""),t:0,life:1380});
    events.push({type:'flash',pts:polished,t:0,life:310})
   }
  }
@@ -5100,7 +5316,7 @@ function settle(pts,combo){
  for(const v of cells.values()){
   if(!v.from)continue;
   const steps=Math.max(Math.abs(v.pos[0]-v.from[0]),Math.abs(v.pos[1]-v.from[1]));
-  if(steps)travel=Math.max(travel,v.bend53?170:Math.min(165,105+20*(steps-1)))
+  if(steps)travel=Math.max(travel,v.bend53?305:Math.min(300,205+26*(steps-1)))
  }
  const life=Math.max(chainResize,travel&&travel-(combo>1?15:0));
  phase={type:'settle',fresh,t:0,life,combo:combo+1};
@@ -5312,7 +5528,10 @@ function update(dt){
  if(phase){
  phase.t+=dt;
  if(phase.t>=phase.life){
- if(phase.type==='slide')slideStep();
+ if(phase.type==='perfect'){
+  phase=null;trackClock(true);resumeBoard()
+ }
+ else if(phase.type==='slide')slideStep();
  else if(phase.type==='clear')settle(phase.pts,phase.combo);
  else if(phase.type==='settle'&&rootedWorld()&&!phase.fresh?.size)resumeBoard();
  else check(phase.combo)
@@ -5350,19 +5569,19 @@ function openDialog(which){
  touch=null;
  $('same52').hidden=!openPlay54()||!run.deck52||!['over','reset'].includes(which);
  $('pauseReset').hidden=which!=='paused';
- $('pauseReset').firstElementChild.textContent=study?'重做本题':'重新开始';
+ $('pauseReset').firstElementChild.textContent=study?L('重做本题',"Retry puzzle"):L('重新开始',"Restart");
  if(!dialog)prior=state;
  dialog=which;
  if(state==='playing'){
   if(queued==='hold'){
-   document.querySelector('.holdbtn b').textContent=held?'交换':'暂存';drawHold()
+   document.querySelector('.holdbtn b').textContent=held?L('交换',"Swap"):L('暂存',"Hold");drawHold()
   }
   status('paused')
  }
  $('overlay').dataset.dialog=which;
  $('books').hidden=true;
  const summary=perfectCount?'<br><strong>完美清盘 ×'+perfectCount+'</strong>':'';
- const [title,copy,accept]={
+ const [title,copy,accept]=english?dialogEnglish(which):{
  book:['拼图解密  ·  '+studyDone()+' / '+koans.length,'','继续本题'],
  solved:['解开了 · '+(study?.q.title||''),'<strong>'+(study?.q.theme?study.q.goal:'清盘奖励 +'+PERFECT_BONUS+' 分　总分 '+score)+'</strong><br>用了 '+turns+' 步，转核 '+study?.rotations+' 次。最少转核 '+records[study?.index]+' 次。',study?.index===koans.length-1?'选择关卡':'下一关'],
  retry:[study?.q.theme?'再试一次':!cells.size?'最高 '+run.bestChain+' 连消':'还差 '+cells.size+' 格','<strong>'+study?.q.goal+'</strong><br>'+study?.q.hint,'撤销一步'],
@@ -5374,7 +5593,7 @@ function openDialog(which){
  reset:['重新开始？',study?'重做当前题目，已解记录会保留。':openPlay54()?'同局重试会保留原来的方块和来向。':'本局进度将清空，最高分会保留。',openPlay54()?'换一局':'重新开始'],
  over:kind==='rush'?[run.expired?'时间到':'落点受阻',which==='over'?rushReport(true):'','换一局']:['游戏结束','得分　'+score+'　　消除　'+total+' 次'+(timedWorld()?'<br>'+run.rings+' 环　'+run.lines+' 线　'+(won?'通关成绩已保存':'用时 '+timeText(elapsed())):'')+summary,openPlay54()?'换一局':'再来一局']
  }[which];
- $('caption').textContent=study&&which==='help'?study.q.title+' · 提示与玩法':title;
+ $('caption').textContent=study&&which==='help'?study.q.title+L(' · 提示与玩法'," · Hint & rules"):title;
  $('helpNav').hidden=which!=='help';$('guideReplay').hidden=which!=='help';
  if(which==='help')showHelpPage(0);
  else{
@@ -5382,8 +5601,8 @@ function openDialog(which){
   if(which==='detail')drawGallery()
  }
  $('accept').firstElementChild.textContent=accept;
- $('cancel').firstElementChild.textContent=which==='win'||which==='over'?'返回选关':'取消';
- if(which==='solved'||which==='retry')$('cancel').firstElementChild.textContent=which==='solved'?'再解一次':'重新开始';
+ $('cancel').firstElementChild.textContent=which==='win'||which==='over'?L('返回选关',"Menu"):L('取消',"Cancel");
+ if(which==='solved'||which==='retry')$('cancel').firstElementChild.textContent=which==='solved'?L('再解一次',"Replay"):L('重新开始',"Restart");
  $('cancel').hidden=!['home','win','over','reset','solved','retry'].includes(which);$('overlay').hidden=false
 }
 function closeDialog(ok=true){
@@ -5433,15 +5652,15 @@ function act(name,source){
  if(name==='play'){state==='ready'?status('playing'):openDialog('paused');return}
  if(name==='zone'&&(study||zoneActive))return;
  if(state==='ready'&&name==='zone'&&zoneMeter<50){
-  $('zoneTextMobile').textContent='需 50%';
-  $('zoneNote').textContent='消除充能，满 50% 可开启';
+  $('zoneTextMobile').textContent=L('需 50%',"Need 50%");
+  $('zoneNote').textContent=L('消除充能，满 50% 可开启',"Clear to charge · 50% to start");
   const stamp=handSerial;
   setTimeout(()=>{if(stamp===handSerial&&state==='ready')syncZoneUI()},1350);
   return
  }
  if(planTurn52(name))return;
- if(name==='hold'&&!study&&!waiting&&!active&&['fixed','settle','clear','pull'].includes(phase?.type)&&(!zoneActive||zoneTime>0)){
-  queued='hold';document.querySelector('.holdbtn b').textContent='已选';$('holdBtn').querySelector('span').textContent='下一手暂存';return
+ if(name==='hold'&&!study&&!waiting&&!active&&['fixed','settle','clear','perfect','pull'].includes(phase?.type)&&(!zoneActive||zoneTime>0)){
+  queued='hold';document.querySelector('.holdbtn b').textContent=L('已选',"Queued");$('holdBtn').querySelector('span').textContent=L('下一手暂存',"Hold queued");return
  }
  if(state==='ready')status('playing');
  if(zoneActive&&(zoneTime<=0||name==='zone'))return;
@@ -5492,7 +5711,7 @@ all('[data-do]').forEach(b=>{
 function release(){if(pressed?.source==='pointer')pressed=null}
 addEventListener('pointerup',release);addEventListener('pointercancel',release);
 addEventListener('keydown',e=>{
- if(e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.ctrlKey||e.altKey||e.metaKey||e.target?.closest?.('.language')&&['Space','Enter'].includes(e.code))return;
  if(inMenu){menuKey(e);return}
  const k=e.code,d=active?active.dir:0;
 
@@ -5669,7 +5888,7 @@ function drawMini(cv,pts,color,W,H,maxS,inset=7){
 
 function drawHold(){
  drawMini($('hold'),heldPose(),held?.color??0,76,44,18);
- if(!study)$('holdBtn').querySelector('span').textContent=!canHold?'本手已用':held?'按 C 交换':'按 C 暂存'
+ if(!study)$('holdBtn').querySelector('span').textContent=!canHold?L('本手已用',"Used"):held?L('按 C 交换',"C · Swap"):L('按 C 暂存',"C · Hold")
 }
 const dirGlyph=['↓','←','↑','→'];
 const smallQueue=Array.from({length:3},(_,i)=>{
@@ -5895,8 +6114,8 @@ function ghost(a,t){
  const phone=getComputedStyle(document.querySelector('.mobile')).display!=='none';
  const c=pred.clear||pred.afterPull;
  const outcome=c&&groupText(c.ringsDone,c.linesDone);
- const suffix=outcome?' · '+(zoneActive?'封存':pred.afterPull?'牵引':'')+outcome:c&&kind==='heat'?' · 碎冰':'';
- const label=unsafe?'触边危险':(pred.pushed?(phone?'顺向滑动 ':'[空格] ')+'推 '+pred.pushed+' 格':'滑移 '+pred.slip+' 格')+suffix;
+ const suffix=outcome?' · '+(zoneActive?L('封存',"Store "):pred.afterPull?L('牵引',"Pull "):'')+outcome:c&&kind==='heat'?L(' · 碎冰'," · Ice hit"):'';
+ const label=unsafe?L('触边危险',"Edge danger"):(pred.pushed?(phone?L('顺向滑动 ',"Swipe "):L('[空格] ',"[Space] "))+L('推 ',"Push ")+amount(pred.pushed,'格','cell'):L('滑移 ',"Slide ")+amount(pred.slip,'格','cell'))+suffix;
  if(unsafe)g.fillStyle='#ffcfbb';
  const margin=Math.max(53*b,g.measureText(label).width/2+6);
  const x=clamp(xy(a.p[0])+16,xy(0)+margin,xy(N)-margin),y=clamp(xy(a.p[1])+16+(dy<0?-64:72)*b,xy(0)+21*b,xy(N)-10*b);
@@ -6220,7 +6439,7 @@ function tileLayer(t,floating=false){
   (turning||phase?.type==='fixed'||phase?.type==='pull')?v.glideFrom:null);
  if(slide&&src&&(!turning||loose)){
  const u=slide.t/slide.life;
- const f=rootedWorld()&&(slide.type==='settle'||slide.pressFrom)?1-u*u*(3-2*u):(1-u)**3;
+ const f=slide.type==='settle'||(rootedWorld()&&slide.pressFrom)?1-u*u*(3-2*u):(1-u)**3;
  if(slide.type==='settle'&&v.bend53){
   const p=clamp((u-.5)*2,0,1),q=clamp(u*2,0,1);
   const [a,b]=v.bend53,m=q*q*(3-2*q),n=p*p*(3-2*p);
@@ -6232,13 +6451,14 @@ function tileLayer(t,floating=false){
  if(phase?.type==='clear'&&phase.sets.hit.has(k)&&!phase.shielded?.has(k)){
   const u=phase.t/phase.life;
   if(plainWorld()&&!phase.fromZone){
-   g.globalAlpha=clamp((1-u)*1.7,0,1);
+   g.globalAlpha=clamp((1-u)*1.85,0,1);
    if(!softMotion){
-    const z=1+.07*Math.sin(Math.PI*2*u)-.68*u*u;
+    const shrink=clamp((u-.24)/.76,0,1);
+    const z=1+.07*Math.sin(Math.PI*Math.min(1,u*2))-.77*shrink*shrink;
     g.translate(16,16);g.scale(z,z);g.translate(-16,-16)
    }
   }else{
-   g.globalAlpha=clamp(1.25-1.95*u,0,1);
+   g.globalAlpha=clamp(1.45-1.95*u,0,1);
    if(!g.globalAlpha){g.restore();continue}
   }
  }
@@ -6269,7 +6489,7 @@ function absorb(){
  for(let j=0;j<phase.pts.length;j++){
  const [x,y]=phase.pts[j],dx=xy(x)+16-center,dy=xy(y)+16-center;
  const v=cells.get(key([x,y])),pal=palette[v.color];
- if(u<.32){g.globalAlpha=.53*(1-u/.32);pill54(g,xy(x)+1,xy(y)+1,30,30,7,'#fff7cf');g.globalAlpha=1}
+ if(u<.44){g.globalAlpha=(softMotion?.24:.53)*(1-(u/.44)**2);pill54(g,xy(x)+1,xy(y)+1,30,30,7,'#fff7cf');g.globalAlpha=1}
  if(kind!=='gravity'){harvest(x,y,j,u);continue}
  for(let i=0;i<5;i++){
  const f=clamp((u-.08-i*.032)*1.3,0,1),r=1-f*f,a=f*1.97;
@@ -6395,21 +6615,21 @@ function forecast(t){
  if(c){
   if(!p.pressure)showRefill(c.moves,t);
   gold=c.rings>0;
-  if(c.evolve)text='即将进化';
-  else if(c.ringsDone)text=c.outer?'外环':'封环';
-  else if(c.linesDone)text=c.linked?'贯通':'长线';
-  else text=kind==='heat'?'破冰':'破壳';
+  if(c.evolve)text=L('即将进化',"Evolving");
+  else if(c.ringsDone)text=c.outer?L('外环',"Outer ring"):L('封环',"Ring");
+  else if(c.linesDone)text=c.linked?L('贯通',"Through line"):L('长线',"Line");
+  else text=kind==='heat'?L('破冰',"Ice hit"):L('破壳',"Shell hit");
   if(c.mult>1||c.rings>c.ringsDone||c.lines>c.linesDone)
-   text=plainResult(c.ringsDone,c.linesDone,c.rings-c.ringsDone,c.lines-c.linesDone,false,c.mult)+(c.evolve?' · 进化':'');
+   text=plainResult(c.ringsDone,c.linesDone,c.rings-c.ringsDone,c.lines-c.linesDone,false,c.mult)+(c.evolve?L(' · 进化'," · Evolve"):'');
   if(!plainWorld()&&c.gain&&!c.evolve&&!c.perfect&&c.rings===c.ringsDone&&c.lines===c.linesDone)text+='  ·  '+worlds[kind].resource+' +'+c.gain;
-  if(p.afterPull)text='牵引 · '+groupText(c.ringsDone,c.linesDone)+(c.evolve?' · 进化':'');
+  if(p.afterPull)text=L('牵引 · ',"Pull · ")+groupText(c.ringsDone,c.linesDone)+(c.evolve?L(' · 进化'," · Evolve"):'');
   if(zoneActive){
    const groups=groupText(c.ringsDone,c.linesDone);
-   text=groups?'封存 '+groups:c.newly?'结晶 '+c.newly+' 格':kind==='heat'?'碎冰':'破壳';
-   if(groups&&c.perfect)text+=' · 可清盘';
+   text=groups?L('封存 ',"Stored ")+groups:c.newly?L('结晶 ',"Store ")+amount(c.newly,'格','cell'):kind==='heat'?L('碎冰',"Ice hit"):L('破壳',"Shell hit");
+   if(groups&&c.perfect)text+=L(' · 可清盘'," · All clear");
    else if(c.gain&&!plainWorld())text+=' · '+worlds[kind].resource+' +'+c.gain;
-   else if(groups)text+=' · 合计 +'+c.zonePoints
-  }else if(c.perfect){text+='  ·  清盘 +'+PERFECT_BONUS;gold=true}
+   else if(groups)text+=L(' · 合计 +'," · Total +")+c.zonePoints
+  }else if(c.perfect){text+=L('  ·  清盘 +',"  ·  All clear +")+PERFECT_BONUS;gold=true}
   if(!cue53){
   g.save();g.strokeStyle=gold?'#fff294':'#68eeff';g.lineWidth=3;
   g.globalAlpha=softMotion?.77:.69+.12*Math.sin(t*.003);
@@ -6423,25 +6643,25 @@ function forecast(t){
   for(const dir of [-1,1]){
    const a=lateral(active,dir),q=target(a);if(!q)continue;
    if(holes.every(h=>!h.ring||q.pts.some(([x,y])=>x===h.x&&y===h.y))){
-    text=(active.dir%2?(dir>0?'↓':'↑'):(dir>0?'→':'←'))+'  移一格封环';break
+    text=(active.dir%2?(dir>0?'↓':'↑'):(dir>0?'→':'←'))+L('  移一格封环',"  Move 1 for a ring");break
    }
   }
  }
  const liveSpin=p.slip||p.pushed||p.pressure||p.afterPull?null:detectSpin(active,cells);
  if(liveSpin){
-  let st=liveSpin==='tspin'?'T-SPIN':'巧旋';
-  st+=zoneActive?(c?.newly?' +0.5 倍':' +400'):c?(liveSpin==='tspin'?' ×2':' ×1.5'):' +400';
+  let st=liveSpin==='tspin'?'T-SPIN':L('巧旋',"Spin");
+  st+=zoneActive?(c?.newly?L(' +0.5 倍'," +0.5×"):' +400'):c?(liveSpin==='tspin'?' ×2':' ×1.5'):' +400';
   text=text?st+' · '+text:st;gold=true
  }
  if(p.pressure){
   drawPressure(p.pressure,t);
-  const tag=getComputedStyle(document.querySelector('.mobile')).display!=='none'?'顺向划动 ':'[空格] ';
-  text=text?tag+'压入 · '+text:tag+(p.pressure.sprout?'沿根压入':'重落推进 1 格')
+  const tag=getComputedStyle(document.querySelector('.mobile')).display!=='none'?L('顺向划动 ',"Swipe "):L('[空格] ',"[Space] ");
+  text=text?tag+L('压入 · ',"Push · ")+text:tag+(p.pressure.sprout?L('沿根压入',"Root push"):L('重落推进 1 格',"Push 1"))
  }
  if(run.deck52?.zone53&&turns<2&&active.id===2&&c?.ringsDone){
   const phone=getComputedStyle(document.querySelector('.mobile')).display!=='none';
-  if(!turns&&!zoneActive&&zoneMeter>=50)text=phone?'先点「开启谐振」':'按 F 开启谐振';
-  else if(zoneActive&&zoneRings===turns)text=(phone?'向下滑动':'按空格')+(turns?' · 叠上外环':' · 封存内环')
+  if(!turns&&!zoneActive&&zoneMeter>=50)text=phone?L('先点「开启谐振」',"Tap Start Zone"):L('按 F 开启谐振',"Press F to start Zone");
+  else if(zoneActive&&zoneRings===turns)text=(phone?L('向下滑动',"Swipe down"):L('按空格',"Press Space"))+(turns?L(' · 叠上外环'," · Add outer ring"):L(' · 封存内环'," · Store inner ring"))
  }
  if(!text||coach)return;
  if(cue53&&cue53.amount<.45)return;
@@ -6463,7 +6683,7 @@ function forecast(t){
  g.restore()
 }
 
-// Draw the reward in board coordinates underneath the next hand.
+// Centre the reward below the core, clear of the score above it.
 function paintPerfect(p){
  const u=clamp(p.t/p.life,0,1),ease=a=>1-(1-clamp(a,0,1))**3;
  const sky={rush:'#ff84a5',trial:'#ff9778',puzzle:'#d6bcff',zen:'#83ecff',root:'#abfa81',heat:'#ff9a5e',gravity:'#cfafff',gold:'#ff9f85'}[kind];
@@ -6493,9 +6713,8 @@ function paintPerfect(p){
  }
  g.globalAlpha=fade;
  const bounce=softMotion?1:ease(u*5);
- const side=active?.dir===1?-1:1;
- g.translate(121*side,(active?.dir===2?-92:137)+12*(1-bounce));
- const scale=softMotion?.8:.59+.21*bounce+.04*Math.sin(Math.PI*clamp(u*4,0,1));
+ g.translate(0,122+12*(1-bounce));
+ const scale=softMotion?1:.78+.22*bounce+.04*Math.sin(Math.PI*clamp(u*4,0,1));
  g.scale(scale,scale);
  g.save();g.translate(0,-48);
  path54(g,'M-25 11L-31 -12 -14 -2 0 -20 14 -2 31 -12 25 11Z',ramp54(g,-17,30,'#fffed2','#ffda5d','#ff973a'),4,'#944038');
@@ -6506,7 +6725,7 @@ function paintPerfect(p){
  pill54(g,-127,-29,254,64,32,'#1b163b75');pill54(g,-125,-30,250,60,30,ramp54(g,-30,64,'#fffbc3','#ffdb76','#ff954e'));
  pill54(g,-122,-27,244,51,25,ramp54(g,-27,51,'#57507a','#302440'));
  g.font='900 24px ui-rounded,"PingFang SC","Microsoft YaHei",sans-serif';
- g.textAlign='center';g.textBaseline='middle';g.fillStyle=light;g.fillText('完美清盘',-49,0);
+ g.textAlign='center';g.textBaseline='middle';g.fillStyle=light;g.fillText(L('完美清盘',"All clear"),-49,0,110);
  g.fillStyle=gold;g.font='900 28px ui-rounded,system-ui,sans-serif';g.fillText('+'+PERFECT_BONUS,56,0);
  if(!softMotion)for(let d of [-1,1])sparkle(55*d,-39,7+Math.sin(u*18)*2,gold);
  g.restore()
@@ -6522,7 +6741,7 @@ function eclipse53(){
  const release=events.find(e=>e.type==='release');
  if(!zoneActive&&!release)return;
  const age=zoneMax-zoneTime,ending=zoneActive&&zoneTime<=3000;
- const mix=softMotion?1:release?Math.max(0,1-release.t/410):clamp(age/290,0,1);
+ const mix=softMotion?1:release?Math.max(0,1-release.t/515):clamp(age/290,0,1);
  if(!mix)return;
  const tension=ending?1-zoneTime/3000:0;
  const pulse=!softMotion&&ending?Math.pow(1-(Math.ceil(zoneTime/1000)-zoneTime/1000),4):0;
@@ -6690,8 +6909,6 @@ function draw(t){
  cue53=readCue53(t);
  g.drawImage(frame,0,0,584,584);eclipse53();if(!zoneActive)arrows(t);previewLabel=null;
  g.save();g.beginPath();g.rect(pad,pad,512,512);g.clip();
- const perfect=events.find(e=>e.type==='perfect');
- if(perfect)paintPerfect(perfect);
  const zoom=1+(N/zoomStart-1)*(chainResize/280)**2;
  if(chainResize>0){
  const s=512*zoom;g.drawImage(frame,72,72,1024,1024,center-s/2,center-s/2,s,s)
@@ -6746,7 +6963,8 @@ function draw(t){
  }
  if(phase?.type==='clear'&&!phase.fromZone){
  if(plainWorld()){
- g.globalAlpha=(softMotion?.24:.63)*(1-phase.t/phase.life)**2;
+ const glow=clamp((phase.t/phase.life-.16)/.51,0,1);
+ g.globalAlpha=(softMotion?.24:.60)*(1-glow*glow*(3-2*glow));
  for(let [x,y]of phase.pts){g.fillStyle='#fffee3';g.beginPath();g.roundRect(xy(x)+.8,xy(y)+.8,30.4,30.4,7.5);g.fill()}
  g.globalAlpha=1
  }else absorb();
@@ -6765,6 +6983,7 @@ function draw(t){
  }
  }
  contactLine();effects();if(coach)practiceFocus(t);g.restore();
+ if(phase?.type==='perfect')paintPerfect(phase);
  if(zoneActive){drawZoneOverlay(t);arrows(t)}
  g.restore();incoming()
 }
@@ -6802,10 +7021,10 @@ function makePractice(k){
    ring(1,(x,y)=>x===8&&(y===9||y===10),[3,4,6,3]);
    ring(2,(x,y)=>x===7&&(y===9||y===10),[5,1,5,2]);
    for(let x=8;x<=11;x++)board.push([x,13,6]);
-   return start(block(3),'限时冲分',[
-    ['cw','把两圈缺口一起转到上方','点右转核，对齐两圈缺口','3 分钟冲分'],
-    ['drop','按空格，一手消两环','向下滑动，一手消两环','多消加分']
-   ],'开始计时 · 3 分钟冲分')
+   return start(block(3),L('限时冲分',"Time Rush"),[
+    ['cw',L('把两圈缺口一起转到上方',"Rotate both gaps to the top"),L('点右转核，对齐两圈缺口',"Tap Core ↻ to bring both gaps up"),L('3 分钟冲分',"3-minute rush")],
+    ['drop',L('按空格，一手消两环',"Press Space to clear both rings"),L('向下滑动，一手消两环',"Swipe down to clear both rings"),L('多消加分',"Double bonus")]
+   ],L('开始计时 · 3 分钟冲分',"Go! Score big in 3 minutes"))
   }
   case 'trial':
   case 'zen':{
@@ -6815,56 +7034,56 @@ function makePractice(k){
    ring(1,x=>x===8,[3,4,6,3]);
    for(let y=8;y<=11;y++)board.push([12,y,5]);
    const steps=[
-    left?['minus','把长条向左移一格','向左拖动一格','平移']:['plus','把长条向右移一格','向右拖动一格','平移'],
-    ['turn','把长条旋成横向','轻点棋盘，把长条转横','旋转积木'],
-    ['fast','顺着来向按一下，向下走一格','点一下，让长条下降一格','加速下落'],
-    ['cw','右转核心，把左侧缺口转到上方','点右转核，把缺口转到上方','旋转核心'],
-    ['drop','按空格补齐缺口，消掉变淡的一圈','向下滑动，消掉变淡的一圈','直接落定'],
-    ['hold','把右侧的方块存起来，换下一块','点暂存，先收起右边的方块','暂存 · 每手一次'],
-    ['minus','积木从左边来，向上移一格','左边来块，向上拖动一格','侧面来块'],
-    ['drop','向右落定，下一块从下方来','向右滑动落定，下一块从下方来','四面来块']
+    left?['minus',L('把长条向左移一格',"Move the bar one cell left"),L('向左拖动一格',"Drag one cell left"),L('平移',"Move")]:['plus',L('把长条向右移一格',"Move the bar one cell right"),L('向右拖动一格',"Drag one cell right"),L('平移',"Move")],
+    ['turn',L('把长条旋成横向',"Turn the bar sideways"),L('轻点棋盘，把长条转横',"Tap to turn the bar sideways"),L('旋转积木',"Rotate")],
+    ['fast',L('顺着来向按一下，向下走一格',"Press ↓ once to move down one cell"),L('点一下，让长条下降一格',"Tap to move down one cell"),L('加速下落',"Soft drop")],
+    ['cw',L('右转核心，把左侧缺口转到上方',"Rotate the core to bring the left gap up"),L('点右转核，把缺口转到上方',"Tap Core ↻ to bring the gap up"),L('旋转核心',"Rotate the core")],
+    ['drop',L('按空格补齐缺口，消掉变淡的一圈',"Press Space to clear the fading ring"),L('向下滑动，消掉变淡的一圈',"Swipe down to clear the fading ring"),L('直接落定',"Hard drop")],
+    ['hold',L('把右侧的方块存起来，换下一块',"Hold the square to get the next piece"),L('点暂存，先收起右边的方块',"Tap Hold to save the square"),L('暂存 · 每手一次',"Hold once a turn")],
+    ['minus',L('积木从左边来，向上移一格',"Left entry! Move up one cell"),L('左边来块，向上拖动一格',"Left entry! Drag up one cell"),L('侧面来块',"Side entry")],
+    ['drop',L('向右落定，下一块从下方来',"Drop right. The next piece rises from below"),L('向右滑动落定，下一块从下方来',"Swipe right. Next piece rises up"),L('四面来块',"All four sides")]
    ];
    // Touch has direct swipe-to-lock. Never teach a keyboard-only gesture.
    if(getComputedStyle(document.querySelector('.mobile')).display!=='none')steps.splice(2,1);
-   return start(a,'围成一圈',steps,'转核时，飞来的积木保持方向。',{
+   return start(a,L('围成一圈',"Make a ring"),steps,L('转核时，飞来的积木保持方向。',"Core turns leave your piece on course."),{
     queue:[[3,1],[0,3],[1,2]].map(([id,d])=>piece(id,d,pieceColors[id],d===2?1:2))
    })
   }
   case 'puzzle':
    ring(1,x=>x===8,[4,3,6,0]);
-   return start(block(2),'一步清盘',[
-    ['cw','向右转动核心，让缺口朝上','点右转核，让缺口朝上'],
-    ['drop','放入长条，清空棋盘','向下滑动，放入长条']
-   ],'只用了一步！转动核心不消耗步数。');
+   return start(block(2),L('一步清盘',"One-move clear"),[
+    ['cw',L('向右转动核心，让缺口朝上',"Turn the core clockwise to move the gap up"),L('点右转核，让缺口朝上',"Tap Core ↻ to move the gap up")],
+    ['drop',L('放入长条，清空棋盘',"Drop the bar to clear the board"),L('向下滑动，放入长条',"Swipe down to drop the bar")]
+   ],L('只用了一步！转动核心不消耗步数。',"One move! Core turns are free."));
   case 'gravity':
    ring(2,(x,y)=>x===11&&y===7,[4,4,4,4]);
    board.push([11,5,6],[8,11,3],[9,11,3],[10,11,3],[11,11,3]);
-   return start(block(2,-1,1),'牵引星尘',[
-    ['plus','右移一格，瞄准悬浮块','向右拖一格，瞄准悬浮块'],
-    ['drop','重击，把悬浮块推入环中','向下滑动，把悬浮块推入环中']
-   ],'圈外的积木会悬浮。落得越远，推得越深。');
+   return start(block(2,-1,1),L('牵引星尘',"Gravity pull"),[
+    ['plus',L('右移一格，瞄准悬浮块',"Move right one cell to aim at the floating block"),L('向右拖一格，瞄准悬浮块',"Drag right one cell to line up")],
+    ['drop',L('重击，把悬浮块推入环中',"Hard drop to push it into the ring"),L('向下滑动，把悬浮块推入环中',"Swipe down to push it into the ring")]
+   ],L('圈外的积木会悬浮。落得越远，推得越深。',"Longer drops push floaters farther."));
   case 'root':
    ring(1,(x,y)=>x===9&&y===8,[3,3,6,3]);
    board.push([9,6,4],[9,7,3]);
-   return start(block(3,1),'接上细根',[
-    ['minus','左移一格，对准旧砖','向左拖一格，对准旧砖'],
-    ['drop','把旧砖压进细根上的缺口','向下滑动，把旧砖压入缺口']
-   ],'细根会留在原处，继续为枝叶输送养分。',{traces:[[9,8]]});
+   return start(block(3,1),L('接上细根',"Feed the roots"),[
+    ['minus',L('左移一格，对准旧砖',"Move one cell left to line up with the block"),L('向左拖一格，对准旧砖',"Drag left one cell to line up")],
+    ['drop',L('把旧砖压进细根上的缺口',"Push the block into the gap in the roots"),L('向下滑动，把旧砖压入缺口',"Swipe down to push it into the gap")]
+   ],L('细根会留在原处，继续为枝叶输送养分。',"Roots stay behind to feed the branches."),{traces:[[9,8]]});
   case 'heat':
    ring(1,(x,y)=>y===8&&(x===9||x===10),[6,6,2,6]);
    board.push([11,6,0,{ice:2}],[11,7,0,{ice:1}],[12,7,4]);
-   return start(block(3,3),'借冰滑行',[
-    ['minus','左移一格，对准冰面','向左拖一格，对准冰面'],
-    ['drop','落到冰上，滑入缺口','向下滑动，落到冰面上']
-   ],'滑进缺口了！滑过的冰面也会吸收热量。');
+   return start(block(3,3),L('借冰滑行',"Slide on ice"),[
+    ['minus',L('左移一格，对准冰面',"Move left one cell to line up with the ice"),L('向左拖一格，对准冰面',"Drag left one cell toward the ice")],
+    ['drop',L('落到冰上，滑入缺口',"Land on the ice and slide into the gap"),L('向下滑动，落到冰面上',"Swipe down to land on the ice")]
+   ],L('滑进缺口了！滑过的冰面也会吸收热量。',"Nice slide! Ice warms as you cross it."));
   case 'gold':
    ring(1,(x,y)=>y===8,[6,3,6,4]);
    for(const x of [6,7,12,13])for(const y of [9,10])
     board.push([x,y,y===9?6:3,{tarnish:1,age:3}]);
-   return start(block(0),'封环褪锈',[
-    ['hold','换出暂存的长条','点交换，换出暂存的长条'],
-    ['drop','补齐一圈，擦亮两侧财宝','向下滑动，擦亮两侧财宝']
-   ],'消除一圈，附近的财宝就能褪去一层锈。',{held:{id:2,color:pieceColors[2]}});
+   return start(block(0),L('封环褪锈',"Remove rust"),[
+    ['hold',L('换出暂存的长条',"Swap in the bar from Hold"),L('点交换，换出暂存的长条',"Tap Swap to get the bar")],
+    ['drop',L('补齐一圈，擦亮两侧财宝',"Complete the ring to polish nearby treasure"),L('向下滑动，擦亮两侧财宝',"Swipe down to polish the treasure")]
+   ],L('消除一圈，附近的财宝就能褪去一层锈。',"A ring clear removes nearby rust."),{held:{id:2,color:pieceColors[2]}});
  }
 }
 // Practice takes a temporary board. The paused game retains its exact references.
@@ -6888,10 +7107,10 @@ function beginPractice(replay=false){
  $('arena').classList.toggle('studying',kind==='puzzle');
  N=20;mid=9.5;level=0;
  if(kind==='puzzle'&&!replay){
-  Object.assign(coach,{livePuzzle:true,title:'第 1 题 · 转境',steps:[
-   ['cw','按 E 把缺口转到右侧，转核不耗步数','点右转核，转动不耗步数','转核不耗步数']
-  ],done:'轮到你了'});
-  beginStudy(0);$('guideBar').hidden=false;$('guideSkip').textContent='跳过引导';
+  Object.assign(coach,{livePuzzle:true,title:L('第 1 题 · 转境',"Puzzle 1 · Pivot"),steps:[
+   ['cw',L('按 E 把缺口转到右侧，转核不耗步数',"Press E to turn the gap right for free"),L('点右转核，转动不耗步数',"Tap Core ↻ for a free turn"),L('转核不耗步数',"Free core turns")]
+  ],done:L('轮到你了',"Your turn")});
+  beginStudy(0);$('guideBar').hidden=false;$('guideSkip').textContent=L('跳过引导',"Skip");
   updatePractice();draw(clock);return
  }
  const lesson=makePractice(kind);
@@ -6913,11 +7132,11 @@ function beginPractice(replay=false){
  $('guideBar').hidden=false;
  $('holdBtn').disabled=document.querySelector('.holdbtn').disabled=document.querySelector('.control [data-do=hold]').disabled=false;
  $('worldName').textContent=worlds[kind].name;
- $('modeText').textContent='入门练习';
- $('modeBtn').querySelector('.tag').textContent='练习';
- $('dimension').textContent='入门练习';$('mobileStat').textContent='不计时';
- $('pocketNote').textContent='跟着箭头试一试';
- $('guideSkip').textContent=replay?'返回棋局':'跳过引导';
+ $('modeText').textContent=L('入门练习',"Tutorial");
+ $('modeBtn').querySelector('.tag').textContent=L('练习',"Practice");
+ $('dimension').textContent=L('入门练习',"Tutorial");$('mobileStat').textContent=L('不计时',"Untimed");
+ $('pocketNote').textContent=L('跟着箭头试一试',"Follow the arrows");
+ $('guideSkip').textContent=replay?L('返回棋局',"Back"):L('跳过引导',"Skip");
  updatePractice();document.activeElement?.blur();draw(clock)
 }
 function leavePractice(back=false){
@@ -6936,7 +7155,7 @@ function leavePractice(back=false){
   document.activeElement?.blur();
   if(!index){syncShapesUI();growth();refresh();hud();openBook(true);return}
   syncShapesUI();growth();refresh();hud();
-  if(index>0)relabel(getComputedStyle(document.querySelector('.mobile')).display!=='none'?'向左滑动落定 · 只用一步':'按空格落定 · 只用一步',2200);
+  if(index>0)relabel(getComputedStyle(document.querySelector('.mobile')).display!=='none'?L('向左滑动落定 · 只用一步',"Swipe left to finish in one move"):L('按空格落定 · 只用一步',"Press Space to finish in one move"),2200);
   draw(clock);return
  }
  if(continueHere){
@@ -6950,7 +7169,7 @@ function leavePractice(back=false){
   lastProfit=-99;lastOp='';lastKick=[0,0];dirty=false;prediction=null;
   $('arena').classList.remove('studying');document.activeElement?.blur();
   if(index===steps.length){
-   const text=kind==='trial'?'从这手开始计时 · 目标 100 环':kind==='zen'?'接着拼吧，禅修不限时':done;
+   const text=kind==='trial'?L('从这手开始计时 · 目标 100 环',"Clock started · 100 rings to go"):kind==='zen'?L('接着拼吧，禅修不限时',"Keep going · No time limit"):done;
    events=events.filter(e=>e.type!=='supply');
    events.push({type:'supply',text,t:200,life:2000})
   }
@@ -6979,7 +7198,7 @@ function clearPracticeKeys(){
 function updatePractice(){
  const a=coach.steps[coach.index],done=!a,mobile=getComputedStyle(document.querySelector('.mobile')).display!=='none';
  const side=active?.dir%2;
- const tag={minus:side?['↑','上移']:['←','左移'],plus:side?['↓','下移']:['→','右移'],turn:['W','旋转'],fast:['↓','下一格'],cw:['E','右转核'],hold:['C',held?'交换':'暂存'],drop:['空格','落下']};
+ const tag={minus:side?['↑',L('上移',"Up")]:['←',L('左移',"Left")],plus:side?['↓',L('下移',"Down")]:['→',L('右移',"Right")],turn:['W',L('旋转',"Rotate")],fast:['↓',L('下一格',"Down")],cw:['E',L('右转核',"Core ↻")],hold:['C',held?L('交换',"Swap"):L('暂存',"Hold")],drop:[L('空格',"Space"),L('落下',"Drop")]};
  const busy=!!(phase||turning);
  coach.busy=busy;coach.mobile=mobile;
  clearPracticeKeys();
@@ -6993,13 +7212,13 @@ function updatePractice(){
  const cue=coach.steps[cursor];
  $('guideCopy').textContent=!cue?coach.done:mobile&&cue[2]?cue[2]:cue[1];
  $('guideGo').disabled=busy;
- $('guideGo').textContent=busy?'演示中':done?(coach.replay?'回到棋局':'继续游戏'):tag[a[0]][+mobile];
- $('guideGo').ariaLabel=done?'结束练习':$('guideGo').textContent+'，'+$('guideCopy').textContent;
+ $('guideGo').textContent=busy?L('演示中',"Watch"):done?(coach.replay?L('回到棋局',"Back"):L('继续游戏',"Play")):tag[a[0]][+mobile];
+ $('guideGo').ariaLabel=done?L('结束练习',"End practice"):$('guideGo').textContent+L('，',", ")+$('guideCopy').textContent;
  $('guideSkip').hidden=done&&!busy;
- $('dimension').textContent='入门练习';
- $('mobileStat').textContent=done&&!busy?'完成':(cursor+1)+' / '+n;
- $('modeText').textContent=done&&!busy?'完成练习':'第 '+(cursor+1)+' / '+n+' 步';
- $('pocketNote').textContent=done&&!busy?'准备好了':busy?'观察棋盘变化':'跟着箭头试一试';
+ $('dimension').textContent=L('入门练习',"Tutorial");
+ $('mobileStat').textContent=done&&!busy?L('完成',"Done"):(cursor+1)+' / '+n;
+ $('modeText').textContent=done&&!busy?L('完成练习',"Tutorial complete"):L('第 ',"Step ")+(cursor+1)+' / '+n+L(' 步',"");
+ $('pocketNote').textContent=done&&!busy?L('准备好了',"Ready"):busy?L('观察棋盘变化',"Watch the board"):L('跟着箭头试一试',"Follow the arrows");
  if(!done&&!busy)for(const b of all('[data-do="'+a[0]+'"]'))b.classList.add('practice-key')
 }
 function practiceAction(name){
@@ -7110,9 +7329,11 @@ $('guideGo').onclick=()=>practiceAction('guide');
 $('guideSkip').onclick=()=>practiceAction('skip');
 $('guideReplay').onclick=()=>beginPractice(true);
 setupLobby();
-if(location.hash==='#zone')enterWorld('zen',{numbers:[],seed:84610,drill:'双环谐振',zone53:true});
-else if(location.hash==='#double')enterWorld('zen',{numbers:[],seed:84610,example:true,drill:'双环试手'});
-else if(location.hash==='#seven')enterWorld('zen',{numbers:[],seed:84610,seven:true,drill:'七手开局'});
+wireLanguage();
+if(location.hash==='#clear')enterWorld('zen',{numbers:[],seed:84610,drill:L('消除试手','All Clear'),clearDemo:true});
+else if(location.hash==='#zone')enterWorld('zen',{numbers:[],seed:84610,drill:L('双环谐振',"Zone Pairs"),zone53:true});
+else if(location.hash==='#double')enterWorld('zen',{numbers:[],seed:84610,example:true,drill:L('双环试手',"Double Ring")});
+else if(location.hash==='#seven')enterWorld('zen',{numbers:[],seed:84610,seven:true,drill:L('七手开局',"Opening Moves")});
 requestAnimationFrame(loop)
 
 </script>
