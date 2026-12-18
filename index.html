@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1b1d35">
-<title>四面八方 · CORE DROP · Beta 2026.12.17.2</title>
+<title>四面八方 · CORE DROP · Beta 2026.12.18.1</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--ink:#152849;--paper:#fff9e7;--u:min(.0865vw,.128vh,1.25px);--u:min(.0865vw,.128svh,1.25px)}
@@ -1515,7 +1515,7 @@ body{background:#1b1d35}
 #arena #overlay[data-dialog=book] #caption{font-size:clamp(18px,2.9svh,26px);margin:0;line-height:1.2;letter-spacing:.07em;display:flex;align-items:center;justify-content:center;gap:.55em}
 #arena #overlay[data-dialog=book] #caption small{display:inline-flex;align-items:center;gap:.46em;padding:.32em .85em;font-size:.6em;font-weight:720;letter-spacing:.025em;color:#e7dbff;font-variant-numeric:tabular-nums;background:#201d435c;border-radius:1em}
 #arena #overlay[data-dialog=book] #caption small:before{content:"";width:.87em;height:.87em;display:inline-block;clip-path:polygon(50% 0,65% 32%,100% 39%,75% 64%,80% 100%,50% 83%,20% 100%,25% 64%,0 39%,35% 32%);background:linear-gradient(#fff7ab,#ffb23b)}
-#arena #overlay[data-dialog=book] #copy{font-size:clamp(13px,1.98svh,18px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45em;padding:0;margin:.72em 0 .82em;overflow:visible}
+#arena #overlay[data-dialog=book] #copy{font-size:clamp(13px,1.98svh,18px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45em;padding:0;margin:.72em 0 .82em;overflow:visible}
 #arena #overlay[data-dialog=book] #copy button{
  border:1px solid #ffffff17;border-radius:1.5em;background:#24263e85;color:#e1e4fa;line-height:1.2;height:clamp(30px,4.45svh,41px);font-weight:750;white-space:nowrap;
  display:flex;align-items:center;justify-content:center;gap:.41em
@@ -1568,7 +1568,7 @@ body{background:#1b1d35}
 @media(min-aspect-ratio:1101/1000) and (max-height:540px){
  #arena #overlay[data-dialog=book] .dialog{width:min(96vw,760px);height:96svh;padding:8px 12px;font-size:.65px;--pin-size:10px;--tag-size:clamp(12px,3.4svh,16px)}
  #arena #overlay[data-dialog=book] #caption{font-size:16px}
- #arena #overlay[data-dialog=book] #copy{grid-template-columns:repeat(8,1fr);font-size:13px;margin:.45em 0 .55em;gap:5px}
+ #arena #overlay[data-dialog=book] #copy{grid-template-columns:repeat(9,1fr);font-size:13px;margin:.45em 0 .55em;gap:5px}
  #arena #overlay[data-dialog=book] #copy button{height:32px}
  #arena #overlay[data-dialog=book] #copy button:before{display:none}
  #arena #overlay[data-dialog=book] #books{gap:5px;margin:0 0 7px}
@@ -1762,7 +1762,7 @@ html:lang(en) #arena #copy .raceRow{font-size:.9em}
 <canvas id="land" aria-hidden="true"></canvas>
 <section id="lobby" aria-label="四面八方，选择世界">
  <canvas id="brand" role="img" width="124" height="52" aria-label="四面八方 CORE DROP，四面来块，围绕核心旋转"></canvas>
- <h1><b>Beta</b><time datetime="2026-12-17">2026.12.17.2</time><button class="language" type="button"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.3" ry="9.6"/><path d="M2 12h20"/></svg><span lang="en">English</span></button></h1>
+ <h1><b>Beta</b><time datetime="2026-12-18">2026.12.18.1</time><button class="language" type="button"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.3" ry="9.6"/><path d="M2 12h20"/></svg><span lang="en">English</span></button></h1>
  <div id="entries"></div>
  <div id="footnote"><span>← →</span> 选择　 <span>ENTER</span> 进入</div>
 </section>
@@ -1884,8 +1884,8 @@ function dialogEnglish(which){
  const stats='Score '+score+'　'+enCount(total,'clear')+(timedWorld()?'<br>'+groupCounts(run.rings,run.lines)+' · '+(won?'Finished':timeText(elapsed())):'')+summary;
  switch(which){
   case 'book':return ['Puzzles · '+studyDone()+' / '+koans.length,'','Resume'];
-  case 'solved':return ['Solved · '+q.title,'<strong>'+(q.theme?q.goal:'All clear +'+PERFECT_BONUS+' · Score '+score)+'</strong><br>'+enCount(turns,'move')+' · '+enCount(rot,'core turn')+'<br>Fewest core turns '+records[study.index],study.index===koans.length-1?'Puzzles':'Next puzzle'];
-  case 'retry':return [q.theme?'Try again':!cells.size?'Best chain ×'+run.bestChain:enCount(cells.size,'cell')+' left','<strong>'+q.goal+'</strong><br>'+q.hint,'Undo'];
+  case 'solved':return ['Solved · '+q.title,'<strong>'+((q.theme||q.technique)?q.goal:'All clear +'+PERFECT_BONUS+' · Score '+score)+'</strong><br>'+enCount(turns,'move')+' · '+enCount(rot,'core turn')+'<br>Fewest core turns '+records[study.index],study.index===koans.length-1?'Puzzles':'Next puzzle'];
+  case 'retry':return [(q.theme||q.technique)?'Try again':!cells.size?'Best chain ×'+run.bestChain:enCount(cells.size,'cell')+' left','<strong>'+q.goal+'</strong><br>'+q.hint,'Undo'];
   case 'detail':return [kind==='rush'?'Time Rush · 3 minutes':kind==='trial'?'20 Rings':timedWorld()?worlds[kind].name+' · Records':'Pieces',kind==='rush'?rushReport(false):timedWorld()?recordsText():shapeGallery(),'Back'];
   case 'help':return ['How to Play','','Got it'];
   case 'home':return ['Back to menu?',run.deck52?.drill?'This ends your practice. Practice scores aren’t saved.':'This ends your game. Your best score is saved.','Menu'];
@@ -2397,180 +2397,84 @@ function jellyPaint54(c){
  };
  return {path,pen,oval,soft,hi,dome,glint}
 }
-function drawCandyFriend54(c,id,x,y,size,t=0,stage=0,joy=false){
- c.save();c.translate(x,y);c.scale(size/100,size/100);
- const l=Math.max(0,Math.min(3,stage|0)),still=!t||softMotion;
- const stretch=still?0:Math.sin(t*.0022)*.017;
- c.scale(1-stretch*.72,1+stretch);c.translate(-50,-50);
- const {path,pen,oval,soft,hi,dome,glint}=jellyPaint54(c);
- const milk='#fff9da',shine='#ffffffc7';
- const blink=!still&&t%5310>5160;
- function smile(y,d=16,ink='#40293e',pink='#ff8584',sleep=false){
-  c.save();c.translate(50,y);
-  for(const side of [-1,1]){
-   c.save();c.scale(side,1);
-   oval(d+5,7,7.1,3.9,pink,.08);
-   c.translate(d,0);
-   if(joy)pen('M-5 0Q0 -8 5 0',ink,3.9);
-   else if(blink||sleep)pen('M-5 0Q0 6 5 0',ink,3.8);
-   else{
-    oval(0,0,4.3,5.55,ink);oval(-side*1.08,-2,1.55,1.55,'#ffffffcf')
-   }
-   c.restore()
-  }
-  if(joy){
-   path('M-7 3Q-7 1 -5 1H5Q7 1 7 3Q6 11 0 11Q-6 11 -7 3Z',ink);
-   oval(0,8,4.5,2.2,'#ff8b95')
-  }else pen('M-5.5 3C-4 9 4 9 5.5 3',ink,3.65);
-  c.restore()
- }
- const pop=(x,y,r,top,mid,edge)=>{
-  oval(x,y,r,r,dome(x-r*.3,y-r*.5,1.6*r,top,mid,edge));
-  glint(x-r*.35,y-r*.44,r*.29)
+// The menu portraits use the same rounded block and face as the board.
+// Only the accessories extend beyond the 2 × 2 silhouette.
+function drawModePortrait(c,id){
+ const {soft,path,pen,oval,glint,hi,dome}=jellyPaint54(c);
+ const white='#fffbed',glaze='#ffffffb8';
+ const tilt={trial:-.105,rush:.105,zen:0,puzzle:.10,gravity:-.08,root:-.065,heat:.07,gold:-.04}[id];
+ const width=id==='gravity'?70:78;
+ const y=id==='trial'||id==='puzzle'?52:56;
+ c.save();c.translate(50,y);c.rotate(tilt);c.translate(-50,-y);
+ const orbit=front=>{
+  const p=front?'M4 70C-1 100 101 71 96 45':'M4 70C-1 45 95 16 96 45';
+  pen(p,'#533886',8);pen(p,hi(38,80,'#fff9bc','#ffbb4b','#ffe782'),5.5);
+  if(front)pen('M9 79Q17 84 35 81',glaze,2)
  };
-
+ if(id==='gravity')orbit(false);
  if(id==='rush'){
-  // Candy crown and winding button rise above the rounded berry casing.
-  soft(43,7,14,14,4,'#bf397c');
-  soft(36,2,28,12,5,hi(2,14,'#fff6a1','#ffd044','#f28032'),'#fff3bd',1.6);
-  soft(40,4,15,3,1.5,shine);
-  c.save();c.translate(80,24);c.rotate(.73);
-  soft(-8,-8,16,15,4,hi(-8,7,'#ff93c8','#e63078','#b62e71'),'#ffdfed',1.4);
-  soft(-5,-6,10,2.5,1.2,shine);c.restore();
-  oval(50,57,42,41,hi(20,98,'#ff97b9','#f34989','#ae2668'));
-  oval(50,54,41.5,41,hi(13,95,'#ffadc8','#ff5f92','#dd266c'),0,'#ffe9f2',1.7);
-  oval(50,55,34,33,dome(41,36,56,'#fffef1','#ffefd4','#ffbaba'),0,'#e13b78',2);
-  pen('M17 37Q24 22 41 19','#fff4faaf',3.8);
-  glint(24,29,6.5,-.78);
-  pen('M69 86Q78 81 82 73','#ffb5d4aa',3.1);
-  // The hands sit above the face so the same eyes work at board scale.
-  for(const angle of [-1.22,-.62,0,.62,1.22]){
-   c.save();c.translate(50,55);c.rotate(angle);
-   soft(-1.7,-30,3.4,6.1,1.7,'#ee6596');c.restore()
+  soft(44,8,12,14,3,'#b53875');
+  soft(36,3,28,11,4,hi(3,14,'#fff4b3','#ffbe4c','#ee772e'),white,1.4);
+  pen('M41 6H52',glaze,2);
+  c.save();c.translate(81,20);c.rotate(.64);
+  soft(-8,-8,16,15,4,hi(-8,6,'#ffb5dc','#f9538b','#b72f71'),white,1.2);c.restore()
+ }
+ if(id==='heat'){
+  path('M17 32Q9 23 19 13Q21 22 33 21C44 18 36 9 48 1Q69 7 66 22Q76 18 76 9Q93 25 80 35Z',hi(2,32,'#fff9a3','#ffbf46','#ed4a3e'),'#fff1a3',1.6)
+ }
+ // Pale contour keeps the block readable against the bright landscapes.
+ soft(50-width/2,y-width/2,width,width,width*.15,'#4f244a40','#fff9f4bd',2.6);
+ coreTile(c,id,50,y,width,0,0,id==='trial'||id==='gold',true);
+ const left=50-width/2,top=y-width/2;
+ c.save();c.translate(left,top);pen('M6 12Q6 6 14 6',glaze,2.7);c.restore();
+ c.save();c.translate(50,y);c.scale(width/78,width/78);
+ pen('M17 31H24Q31 31 31 24','#ffffff70',2.8);c.restore();
+
+ if(id==='trial'){
+  const bolt='M71 5H87Q90 5 88 8L80 19H90Q94 19 91 23L69 43Q66 45 67 40L72 27H62Q58 27 60 23Z';
+  c.save();c.translate(0,2.2);path(bolt,'#c54a53');c.restore();
+  path(bolt,hi(5,40,'#ffb75c','#ff664e','#e22c69'),white,2.5);
+  pen('M67 20L74 10H81','#fff0bc',2.2)
+ }else if(id==='rush'){
+  // A little dial above the eyes, with the case itself as the stopwatch.
+  for(let i=-2;i<=2;i++){
+   c.save();c.translate(50,40);c.rotate(i*.58);
+   soft(-1.65,-19,3.3,5.1,1.6,white);c.restore()
   }
-  pen('M40 40L50 47L60 34','#a92263',4.6);
-  pop(50,47,4.3,'#ffa4bb','#ff4789','#b62067');
-  smile(62,14,'#46203e','#ff8299')
- }else if(id==='gravity'){
-  const [rim,light,body,low,ring]=[
-   ['#ead8ff','#e1d4ff','#b596fc','#6948bb','#ffcf72'],
-   ['#d4ffff','#a2f4ff','#65b9ff','#3655bf','#8fffff'],
-   ['#ffe4fc','#ffcded','#bc92ff','#5745c2','#ffb560'],
-   ['#ffeccd','#8567bf','#382953','#171932','#ffb669']
-  ][l];
-  const r=[34.5,36,38,37][l];
-  const band=front=>{
-   c.save();c.translate(50,50);c.rotate(-.265);
-   const p=front?'M-46 0C-46 27 46 27 46 0':'M-46 0C-46 -27 46 -27 46 0';
-   pen(p,front?'#56338587':'#574b9c',l>1?10:8);
-   pen(p,hi(-2,26,ring,milk,ring),l>1?7.6:5.4);
-   if(front)pen('M-39 11Q-31 17 -17 18.5',shine,2.3);
-   c.restore()
-  };
-  band(false);
-  oval(50,50,r,r,dome(39,32,r*1.63,light,body,low),0,rim,l===3?5:1.6);
-  if(l===3)oval(50,50,r+2,r+2,null,0,'#ffb760',2.6);
-  glint(35,28,9,-.57);
-  if(l!==3)pen('M29 72Q43 85 61 79','#fff4ff70',3.2);
-  band(true);
-  smile(45,14,l===3?milk:'#32274e',l===3?'#ec83cd':'#ff8cae');
-  if(l)pop(82,26,l>1?7:5,milk,ring,'#e68057');
-  if(l>1)pop(14,76,5,milk,'#ffd369','#d46945')
- }else if(id==='root'){
-  const sprout=(s,a,x,y)=>{
-   c.save();c.translate(x,y);c.rotate(a);c.scale(s,s);
-   path('M0 0C-11 -2 -27 -17 -5 -40Q0 -45 5 -40C25 -18 13 -3 0 0Z',hi(-40,0,'#cefa6e','#73db6b','#16ae72'),'#93ed77',1.4);
-   pen('M0 -1Q-4 -13 1 -26','#369e5c',3);
-   pen('M-11 -20Q-10 -26 -4 -31','#efffacbd',3.1);c.restore()
-  };
-  oval(36,88,10,8,'#e8944b',.1);oval(64,88,10,8,'#e8944b',-.1);
-  oval(50,62,39,31,hi(31,93,'#ffefa1','#ffd984','#e88a4a'));
-  oval(50,59,38,29,dome(45,41,54,'#ffffff','#fff8d2','#ffcf87'),0,'#ffefaf',1.5);
-  glint(27,45,8);
-  const sway=still?0:.04*Math.sin(t*.0028);
-  if(l)sprout(.91,sway,50,42);
-  sprout(.87,-1.04+sway,50,39);sprout(.95,.89+sway,50,39);
-  if(l>=2){
-   sprout(.78,-1.37+sway,42,39);sprout(.74,1.37+sway,58,39);
-   const flower=(x,y,r)=>{
-    c.save();c.translate(x,y);c.scale(r,r);
-    for(let i=0;i<5;i++){oval(0,-7,6.5,7,hi(-15,0,'#ffe5df','#ff8da9','#fa6296'));c.rotate(Math.PI*.4)}
-    pop(0,0,6,milk,'#ffdd58','#ff9a52');c.restore()
-   };
-   if(l===2)flower(60,24,.9);
-   else{flower(27,30,.7);flower(73,30,.7);flower(50,19,1.15)}
-  }
-  smile(62)
- }else if(id==='heat'){
-  const [edge,mid,tip,belly]=[
-   ['#ed4c54','#ff854b','#ffba58','#ffa356'],
-   ['#dc3550','#ff664e','#ff9545','#ffbe42'],
-   ['#ff7433','#ffac35','#ffdb64','#ffdd51'],
-   ['#ff9d41','#ffdf6c','#fff5af','#fff7af']
-  ][l];
-  path('M50 95C16 95 3 72 9 49Q13 35 22 29C24 47 38 33 39 7Q40 0 48 5Q68 17 69 35Q78 33 79 22C102 45 99 94 50 95Z',hi(5,92,tip,mid,edge),tip,1.8);
-  path('M50 89C12 89 14 54 28 45Q28 53 35 52Q50 47 52 28Q65 35 64 51Q72 51 74 42C90 62 79 89 50 89Z',hi(26,87,'#fffcc8',belly,'#fff4ab'));
-  oval(50,64,31,21,dome(50,61,34,'#fffbe5','#fff8bf9c','#ffffee00'));
-  pen('M47 13Q55 18 56 24','#fff6bdd4',4);glint(19,51,7,-1.09);
-  if(l)pop(24,16,4.5,milk,tip,mid);
-  if(l>1)pop(75,9,6,milk,tip,mid);
-  if(l===3)pop(94,29,4,milk,tip,mid);
-  smile(62,15)
- }else if(id==='gold'){
-  const [light,mid,edge]=[
-   ['#ffbe83','#ff7966','#c33361'],['#bdffcb','#4fceb3','#228496'],
-   ['#ffa663','#ff6d54','#b72159'],['#fffa96','#ffb830','#dd6438']
-  ][l];
-  const metal=hi(38,52,'#fffaa2','#ffd558','#e06b2c');
-  for(const s of [-1,1])oval(50+s*35,60,10,11,null,0,hi(46,75,'#fffbd0','#ffca48','#df7d32'),7);
-  soft(24,82,52,12,6,hi(82,94,milk,'#ffba33','#df6835'));
-  oval(50,62,38,29,hi(38,90,light,mid,edge));
-  oval(50,60,33,23,dome(45,53,37,light,light+'88',mid+'20'));
-  const coin=(x,y,r)=>{
-   oval(x,y,r,r,hi(y-r,y+r,'#fffba9','#ffcb40','#e9812e'),0,'#d58029',1.55);
-   oval(x,y,r*.72,r*.72,'#ffbc35',0,'#ffea6b',1.8);
-   soft(x-r*.25,y-r*.25,r*.5,r*.5,1.1,'#d77c30');
-   glint(x-r*.4,y-r*.66,r*.25)
-  };
-  coin(29,32,13);coin(71,32,13);coin(50,25,17);
-  if(l){pop(18,35,7,milk,'#5ae7ac','#1a9488');pop(82,35,7,milk,'#fc8396','#ee4863')}
-  if(l>1){
-   path('M30 13Q28 7 34 10L43 17L48 5Q50 1 52 5L58 17L67 10Q72 8 70 14L65 32H35Z',hi(5,32,'#fff6bc','#ffdf54','#fa9b20'),'#e99333',2);
-   pop(50,22,6,milk,'#ff849b','#c73556')
-  }
-  soft(8,37,84,14,7,metal,'#fcac38',1.5);soft(16,39,47,3.2,2,shine);
-  smile(63,14,'#472735',l===1?'#ff9e8e':'#fc5265')
- }else if(id==='puzzle'){
-  const shape='M22 22H37C27 -4 73 -4 63 22H72Q81 22 81 32V44C104 35 104 78 81 68V78Q81 92 66 92H22Q6 92 6 78V36Q6 22 22 22Z';
-  c.save();c.translate(0,4);path(shape,'#673fb5');c.restore();
-  path(shape,hi(3,92,'#e6c9ff','#d39bff','#b78bff','#9364e8'),'#fff3fe',2.5);
-  pen('M10 37Q10 26 23 26H37','#ffdfff8c',5.8);
-  glint(21,34,8);glint(45,11,5);pen('M56 84Q74 86 75 73','#edccff8b',3.7);
-  c.save();c.translate(-6,0);smile(56,16,'#392555','#ff90ba');c.restore()
+  pen('M40 34L50 40L60 29','#90234f',4);
+  oval(50,40,4,4,'#ffca44',0,white,1.6)
  }else if(id==='zen'){
-  oval(50,58,44,36,hi(22,92,'#a5f6ff','#68e1db','#2198b0'));
-  oval(50,54,43,33,dome(42,36,57,'#ebffed','#a0f7df','#4edacb'),0,'#cdffeb',1.6);
-  glint(26,39,9,-.6);
-  pen('M60 81Q71 81 78 73','#d2fff1a1',3);
-  const lotus=hi(5,33,'#fff4ec','#ffacc9','#fc75a4');
-  oval(50,18,9,15,lotus);
-  for(const s of [-1,1])oval(50+s*11,24,14,7.5,lotus,-s*.55);
-  glint(48,10,3);
-  smile(55,16,'#24405a','#ff9d9c',true)
- }else{
-  soft(3,5,94,92,26,hi(5,97,'#fff1a6','#ffad3c','#e77533'));
-  soft(4,3,92,87,25,hi(3,90,'#fffdad','#ffdf51','#ffb436'),'#ffea82',2);
-  soft(6,5,88,80,24,dome(35,18,79,'#fffda9','#ffdf59','#ffce39'));
-  path('M9 34Q6 8 35 7H63Q90 7 91 29C67 21 48 46 9 34Z',hi(7,37,'#fffde0be','#fffffd04'));
-  pen('M17 27Q19 16 31 16','#ffffffec',6);oval(41,16,3.2,2.8,shine);
-  pen('M62 79Q79 80 81 68','#fff8aeaf',4);
-  smile(51,18)
-  if(id==='trial'){
-   c.save();c.translate(0,2);
-   const mark='M73 5H87Q90 5 88 9L81 18H91Q95 18 92 21L71 38Q67 42 69 35L73 25H64Q60 25 62 21Z';
-   path(mark,hi(5,37,'#ff9c7c','#ff596f','#e24470'),'#fffac1',2.7);
-   pen('M70 18L76 10H81','#ffddce',2.3);c.restore()
+  const petal=hi(1,28,'#fff7ea','#ffb9dd','#ef6699');
+  for(const s of [-1,1])oval(50+s*14,23,15,6.5,'#34bda8',-s*.28,'#b5ffcf',1.5);
+  for(const s of [-1,1])oval(50+s*10,17,7,13,petal,s*.78,white,1.35);
+  oval(50,14,7.8,13,petal,0,white,1.5);
+  glint(48,8,3.5,-.85);oval(50,25,5,3.2,'#ffd561')
+ }else if(id==='puzzle'){
+  c.save();c.translate(74,20);c.rotate(-.35);
+  const p='M-10 -11H-4C-10 -24 10 -24 4 -11H10Q12 -11 12 -9V-3C24 -9 24 11 12 5V10Q12 12 10 12H4C10 0 -10 0 -4 12H-10Q-12 12 -12 10V-9Q-12 -11 -10 -11Z';
+  c.save();c.translate(0,2.2);path(p,'#763da5',null);c.restore();
+  path(p,hi(-18,13,'#fffebc','#ffdf57','#ffa736'),white,1.8);glint(-2,-15,2.7);c.restore()
+ }else if(id==='gravity'){
+  orbit(true);
+  oval(82,19,8,8,dome(80,15,13,'#ffffff','#ffc8fd','#ef739c'),0,white,1);
+  gleam54(c,33,35,7,white);gleam54(c,40,29,3.5,'#fff8ac')
+ }else if(id==='root'){
+  for(const s of [-1,1]){
+   c.save();c.translate(50,25);c.scale(s,1);c.rotate(s<0?-.16:0);
+   path('M0 0Q-5 -23 -28 -20Q-28 3 0 0Z',hi(-21,1,'#cbff76','#79dc5d','#119e6c'),'#e4ffae',1.5);
+   pen('M0 0Q-8 -11 -20 -14','#29995e',2.4);c.restore()
   }
+  c.save();c.translate(52,20);
+  for(let i=0;i<5;i++){oval(0,-6,4.5,6,hi(-12,0,'#fff6eb','#ff9ab5'));c.rotate(Math.PI*.4)}
+  oval(0,0,4.6,4.6,'#ffaf26',0,white,1.4);c.restore()
+ }else if(id==='heat'){
+  path('M50 41C31 41 33 26 39 21Q40 27 44 26Q51 20 48 10Q59 14 58 26L63 21C69 35 61 41 50 41Z',hi(10,40,'#ff6644','#f04a2a','#cd3a51'),'#fff4ac',1.7);
+  path('M50 39Q41 38 45 29L48 32L52 23Q62 37 50 39Z','#ffe86b')
+ }else if(id==='gold'){
+  path('M27 9L40 18L50 3L60 18L73 9L68 30H32Z',hi(4,30,'#ffffb6','#ffd443','#f99224'),'#ac5544',2);
+  soft(29,25,42,7,3.5,hi(25,32,'#f5684c','#c72a52'),'#fff3a7',1.6);
+  for(const x of [27,50,73])oval(x,x===50?4:9,3.6,3.6,'#ffdf60',0,white,1.3);
+  path('M50 13L56 20L50 27L44 20Z','#ef4672',white,1.5)
  }
  c.restore()
 }
@@ -2585,7 +2489,7 @@ const coreFinish={
  gold:['#fff7a3','#ffcb51','#dd8127','#864121'],
  gravity:['#cee1ff','#9f9bff','#6852c1','#303271']
 };
-function coreTile(c,id,x,y,size,t=0,stage=0,joy=false){
+function coreTile(c,id,x,y,size,t=0,stage=0,joy=false,portrait=false){
  const [light,body,edge,ink]=coreFinish[id]||coreFinish.trial;
  c.save();c.translate(x,y);c.scale(size/64,size/64);c.translate(-32,-32);
  pill54(c,.8,.8,62.4,62.4,9,edge);
@@ -2611,6 +2515,7 @@ function coreTile(c,id,x,y,size,t=0,stage=0,joy=false){
   }
  }
  c.beginPath();c.moveTo(28,39);c.quadraticCurveTo(32,joy?48:44,36,39);c.strokeStyle=ink;c.lineWidth=2.65;c.stroke();
+ if(portrait){c.restore();return}
  if(id==='trial'||id==='heat')path54(c,'M49 6 41 17H47L44 25 55 13H49L53 6Z','#fa6652',1.1,'#fffadd');
  else if(id==='zen'||id==='root'){
   oval54(c,27,17,5,3,id==='zen'?'#ff94aa':'#52a559',.52);
@@ -2831,14 +2736,13 @@ function paintPostcard(cv,id){
  for(const [x,y,s] of [[107,35,8],[270,115,8],[292,32,6],[90,105,4],[248,57,5],[115,132,6]])gleam54(c,x,y,s,'#ffffee');
  oval54(c,180,154,51,7,'#34155722');oval54(c,180,153,32,4,'#3b2a6324');
  const render=document.createElement('canvas');render.width=render.height=420;render.className='friend54';render.ariaHidden='true';
- const dc=render.getContext('2d');dc.scale(3,3);
- drawCandyFriend54(dc,id,70,70,id==='gravity'?138:id==='trial'?123:130,0);
+ const dc=render.getContext('2d');dc.scale(render.width/100,render.height/100);drawModePortrait(dc,id);
  cv.parentElement.appendChild(render)
 }
 function worldCopy(){return {
- trial:{name:L('快速游玩',"Quick Play"),stages:[L('基础挑战',"Classic")],rules:L('转动核心带动整座积木。封环四面直落，角块斜落。没有支撑的长条会整体补位。棋盘大小固定，速度随圈数提高。',"Rotate the core to turn the whole stack. After a ring clears, each side slides inward and corners move diagonally. Unsupported bars fall in one piece. The board stays the same size, but pieces fall faster as you clear rings.")},
+ trial:{name:L('快速游玩',"Quick Play"),stages:[L('基础挑战',"Classic")],rules:L('转动核心带动整座积木。每格独立向心补位，速度随圈数提高。棋盘固定为 22 × 22。',"Turn the core to rotate the stack. Tiles settle individually. Speed rises with each ring on a fixed 22 × 22 board.")},
  rush:{name:L('限时冲分',"Time Rush"),stages:[L('限时冲分',"Time Rush")],rules:L('三分钟内尽可能多得分。',"Score as much as you can in three minutes.")},
- zen:{name:L('禅修模式',"Zen"),stages:[L('无限拼搭',"Endless")],rules:L('核心带动整座积木旋转。封环后四面直落，角块斜落。没有支撑的长条会整体补位。恒定落速，不限时、不限圈数。',"Rotate the core to turn the whole stack. After a ring clears, each side slides inward and corners move diagonally. Unsupported bars fall in one piece. Play at a steady speed with no time or ring limit.")},
+ zen:{name:L('禅修模式',"Zen"),stages:[L('无限拼搭',"Endless")],rules:L('恒速，不限时。满盘后自动清空，保留分数继续。',"Play at a steady pace. A full board empties automatically and your score carries over.")},
  puzzle:{name:L('拼图解密',"Puzzles"),stages:[L('拼图解密',"Puzzles")],rules:L('在规定步数内清空棋盘。',"Clear the board within the move limit.")},
  gravity:{name:L('万有引力',"Gravity"),resource:L('质量',"Mass"),field:L('锁定',"Grip"),stages:[L('小行星',"Asteroid"),L('蓝色行星',"Blue Planet"),L('星环巨星',"Ringed Giant"),L('黑洞',"Black Hole")],tip:L('重击可推近悬浮块。',"Hard drop to push floaters. "),rules:L('圈内锁定，圈外悬浮。转核会推开悬浮块，重击最多推进 3 格。每 3 手牵引一次，谐振时暂停。封环后内层向心收拢。',"Blocks lock inside the field and float outside it. Rotate the core to nudge floaters aside. Hard drop to push them up to 3 cells inward. Gravity pulls every 3 turns, except during Core Zone. Clearing a ring draws the inner layers toward the core.")},
  root:{name:L('枝繁叶茂',"Bloom"),resource:L('养分',"Nutrients"),field:L('供养',"Reach"),stages:[L('幼苗',"Sprout"),L('新枝',"Sapling"),L('繁荫',"Canopy"),L('世界树',"World Tree")],tip:L('沿绿箭头压入细根。',"Push into roots along the green arrow."),rules:L('养分沿相邻枝条传递。断供 3 手结壳，命中先破壳。恢复供养后 4 手软化外壳，再每 2 手恢复一级叶色。消除处留下可穿过的细根。把旧砖压入细根，落点和四邻已接通的枝叶额外恢复一手。',"Nutrients flow through connected branches. After 3 turns without nutrients, a block grows a shell. The first hit breaks it. Once reconnected, the shell softens in 4 turns. Leaves then regain one shade every 2 turns. Clears leave roots that pieces can pass through. Push a block into a root to give it and its connected neighbors one extra turn of recovery.")},
@@ -2897,7 +2801,7 @@ const koans=(()=>{
 })();
 
 function chapterCopy(){return [
- ['basic',L('入门',"Basics")],['weave',L('交织',"Weave")],['reserve',L('留手',"Hold")],['chain',L('连锁',"Chains")],
+ ['basic',L('入门',"Basics")],['skills',L('进阶','Skills')],['weave',L('交织',"Weave")],['reserve',L('留手',"Hold")],['chain',L('连锁',"Chains")],
  ['gravity',L('引力',"Gravity")],['root',L('枝叶',"Bloom")],['heat',L('熔火',"Fire")],['gold',L('来财',"Fortune")]
 ]}
 const chapters=chapterCopy();
@@ -3097,12 +3001,62 @@ koans.push(...[
  ].map(q=>({...q,pack:'chain'}))
 })());
 for(const [id] of chapters)koans.push(...themedStudies.filter(q=>q.theme===id));
+// Skills use the same lanes, far edge, spins and per-cell fall as open play.
+// Coordinates here are for the 20x20 puzzle board. The core is not a tile.
+const skillStudies=(()=>{
+ const row=(y,...xs)=>xs.map(x=>[x,y,3]);
+ const bar=(y,a=4,b=15)=>Array.from({length:b-a+1},(_,j)=>[a+j,y,(y+2)%6])
+  .filter(([x,y])=>x<9||x>10||y<9||y>10);
+ const turnPs=ps=>ps.map(([x,y,c])=>[19-y,x,c]);
+ const without=(tiles,...gaps)=>tiles.filter(([x,y])=>!gaps.some(([u,v])=>x===u&&y===v));
+ const through=turnPs(row(9,8,11,12,13,14,15));
+ const pair=[...bar(9),...bar(10)];
+ const shelf=without(pair,...row(9,4,5),...row(10,4,5));
+ const slot=turnPs(without(pair,...row(9,8),...row(10,8)));
+ const cavity=[...row(6,8),...without([...bar(7),...bar(8)],...row(7,8,9,10),...row(8,9))];
+ function shell(d){
+  const a=8-d,b=11+d;
+  return [...bar(a,8,11),...bar(b,8,11),...row(9,a,b),...row(10,a,b)]
+ }
+ const two=[...shell(0),...shell(1)];
+ const cascade=without(two,...row(7,9,10),...row(8,9,10),...row(9,11,12),...row(10,11,12));
+ const finale=[...without([...two,...shell(2)],...row(8,8),...row(6,8,9,10,11),
+  ...row(12,9,10),...row(13,9,10),...row(9,6,7),...row(10,6,7)),
+  ...bar(6,8,15),...bar(5,8,11),...row(7,7)];
+ return [
+  {title:'穿针',goal:'转核穿线，一手清盘',board:through,pieces:[[2,3]],needCore:true,
+   hint:'核心能接通两格。左转核心，把上方缺口转向左边，再把长条旋平。',
+   en:['Thread','Turn the core and clear the line','The core bridges two cells. Turn it left to face the gap, then rotate the I horizontally.'],
+   solution:['ccw','turn','drop']},
+  {title:'远岸',goal:'越过中线，一手消双线',board:shelf,pieces:[[3,0]],lines:2,
+   hint:'方块向左移五格，让它从核心旁边落到远沿，正好同时补完两行。',
+   en:['Far bank','Clear both lines in one drop','Move the O five cells left. With no support it reaches the far edge of the core.'],
+   solution:['minus','minus','minus','minus','minus','drop']},
+  {title:'接力',goal:'两手引出二连消并清盘',board:cascade,pieces:[[3,1],[3,1]],minChain:2,
+   hint:'先用方块补右面，再右转核心，把上方缺口转到右边。第二块封环时，四段余砖会向心拼成下一环。',
+   en:['Relay','Chain two clears in two moves','Fill the right gap, then turn the core clockwise to bring the top gap to the right. The second O closes a ring and four strips fall in to form the next.'],
+   solution:['drop','cw','drop']},
+  {title:'借力',goal:'用 I 踢墙消双线',board:slot,pieces:[[2,1]],technique:'kick',
+   hint:'从右侧来砖时，先瞬贴核心，再顺旋。长条会借核心向上弹两格，原地落定。',
+   en:['Kick','Clear two lines with an I kick','Sonic drop from the right, then turn clockwise. The core kicks the I up two cells. Lock it there.'],
+   solution:['sonic','turn','drop']},
+  {title:'锁眼',goal:'完整 T 旋消双线',board:cavity,pieces:[[0,0]],technique:'tspin',
+   hint:'左肩被挡住了。先顺旋让尖端朝右，瞬贴进槽，再顺旋一次嵌入左肩，原地落定。',
+   en:['Keyhole','Clear two lines with a full T-Spin','Point the T right. Sonic drop into the slot and rotate clockwise again to tuck under the ledge. Lock in place.'],
+   solution:['turn','sonic','turn','drop']},
+  {title:'回澜',goal:'三手引出四连消并清盘',board:finale,pieces:[[2,0],[3,2],[3,2]],minChain:4,
+   hint:'暂存长条。方块先补下沿，左转核心再补一面。右转还原，让长条补顶部长线左端，触发三次接力成环。',
+   en:['Tide','Chain four clears in three moves','Hold the I. Fill the bottom gap, turn the core left and fill again. Turn it back and finish the top line at its left end to trigger three rings.'],
+   solution:['hold','drop','ccw','drop','cw','minus','minus','minus','minus','drop']}
+ ].map(q=>({...q,limit:q.pieces.length,modern:true,pack:'skills'}))
+})();
+koans.splice(9,0,...skillStudies);
 const puzzleCopy=koans.map(q=>[q.title,q.goal,q.hint]);
 const translatedPuzzles={"转境":["Pivot","1 move · 1 ring + 1 line","Turn the core so the I piece fills the inner ring and the line at once."],"同心":["Nested","1 move · 2 rings at once","Point the T into the inner ring. Its crossbar should sit on the outer ring."],"留白":["Space","2 moves · 2 rings + 1 line","Hold the square. Turn the I to fill the left end of the row, then swap the square back in to close both rings."],"交汇":["Junction","2 moves · 1 ring + 2 lines","Fit the foot of the L along the bottom of the ring. Turn the core left, then center the T where the lines meet."],"咬合":["Mesh","2 moves · 2 rings","Rest the lower edge of the S on the core. Leave a slot three cells deep for the J coming from the left."],"回声":["Echo","2 moves · 2-chain","Put the L at bottom left, then point the T down at top left. The loose blocks will form a second ring."],"合翼":["Wings","3 moves · 2 rings + 2 lines","Hold the T. Fit the S and Z at opposite ends, then bring back the T with its tip pointing at the core."],"潮汐":["Tides","3 moves · 3-chain","Fit the T at bottom right and the J at bottom left. Finish with the T on its side at top right."],"归一":["Unity","4 moves · 3 rings + 3 lines","Save the J for last. Place the I below, the square on the right and the T on the left. Slide the upright J through all three rings."],"横桥":["Bridge","3 moves · 1 ring + 1 line","Give each I its own section. Start at the bottom, fill the right end of the row, then close the middle."],"折页":["Fold","3 moves · 1 ring + 2 lines","Use the square on the left and the J on the right. Turn the core, then point the T toward it."],"回纹":["Spiral","3 moves · 2 rings + 1 line","Fit the square into both rings from the right. Turn the core left, lay the S along the bottom and close the gap with the T."],"交点":["Crossing","3 moves · 1 ring + 2 lines","Fill the right half of the bottom edge with the I. Turn the core right after each of the first two drops. Aim the T where the lines meet."],"穿针":["Needle","3 moves · 2 rings + 2 lines","Fit the Z on the left. Turn the core left and tuck the T into the side. Turn back and slide the long arm of the L straight down."],"织锦":["Brocade","3 moves · 3 rings + 3 lines","Turn the core right. Fill the edge with the L, then tuck in the T. Turn back and thread the upright J through all three rings."],"三扇窗":["Windows","3 moves · 2 rings","All three windows are the same size. Hold the T on your second move."],"弯钩":["Hook","3 moves · 2 rings","Fill the bottom first. Point the foot of the L down to hook the left corner. Hold the J and use the T on the right."],"错齿":["Gears","3 moves · 2 rings","Hold the Z and stand the S upright on the left. Swap the L for the Z, then turn the core so the T can close the gap."],"星扣":["Clasp","3 moves · 3 rings","Save the J for last. Fit the T at top right, then point the foot of the L left just above the T."],"桥拱":["Arch","3 moves · 2 rings + 2 lines","Hold the T. Stand the J upright on the right, then turn the core and hook the L onto the left end. Bring back the T to cap the arch."],"藏星":["Stowaway","3 moves · 2 rings + 2 lines","Hold the J. Place the T one cell right of center. Fill the shallow gap on the right with the tip of the T, then slide the J through the deep slot on the left."],"四角":["Corners","3 moves · 2-chain","Copy the bottom right corner. Place the squares at bottom left, top right and top left, in that order."],"叠浪":["Waves","3 moves · 2 rings, then 1","Set the I against the right side. Turn the core right, fit the L at bottom right and point the T down."],"过桥":["Span","3 moves · Chain 2 rings + 1 line","Point the hook of the J up. Lay the I flat at the right end, then tuck the foot of the L into the top left corner."],"远帆":["Sail","3 moves · 3-chain","Hold the L. Lay the I along the bottom and place the Z in the far top right corner. Bring back the L to close the inner ring."],"穿云":["Skyward","3 moves · Chain 4 rings + 1 line","Fit the L along the bottom. Point the T down at the right end of the line. Slide the upright J through the line and two rings at once."],"星瀑":["Cascade","3 moves · 5-chain","Hold the J and fit the S at top right. Turn the core right, put the T in the far top right corner, then bring back the J to close the ring."],"坠星":["Starfall","1 move · Hard drop for 1 ring","Move the L two cells right. Hard drop to push both bits of stardust down at once."],"对撞":["Impact","2 moves · 1 ring","The stardust sits at different heights. Hard drop at top left, then aim for bottom right."],"借势":["Assist","3 moves · Turn to close 1 ring","Turn the core right to line up all three gaps with the stardust. Press down from above, then fill the lower right and bottom edges."],"潮引":["Undertow","3 moves · Pull to close 1 ring","The stardust on the left only needs to move one cell. Let gravity pull it in on move three. Fill the other sides first."],"合轨":["Orbit","3 moves · 2 rings","Turn the core right. Press both sides into place, then point the T down through both rings."],"贯星":["Comet","3 moves · 3 rings","Hold the J. Push the stardust on both sides into the second ring. Bring back the J and stand it upright to pierce all three rings."],"萌芽":["Sprout","1 move · Root 1 ring","Move the square one cell right. Hard drop onto the column of branches to push the green block into the roots."],"分枝":["Branch","2 moves · 2 roots + 1 ring","Press the top branch into place. Turn the core right to bring the broken root on the left up to the top."],"并蒂":["Buds","3 moves · 2 rings","Use the T to reconnect the roots at the top. Turn the core right, then fit a square into each gap."],"复苏":["Revive","3 moves · Revive 1 ring","Dry husks need extra nutrients. Press the branch into the roots beside the husk, then fill the other gaps."],"双生":["Twins","3 moves · 2 husks + 2 rings","Close the outer ring first. Turn the two shoots to face the incoming pieces. Hard drop twice to feed the husks on both sides."],"林冠":["Canopy","4 moves · 2 rings","Fill the bottom edge. Bring each of the three branches to the top in turn and hard drop along the roots."],"破冰":["Glide","1 move · Slide into 1 ring","Move the square onto the ice on the right. Let it slide under the overhang."],"双轨":["Tracks","2 moves · Slide into 1 ring","Slide into the top gap first. Turn the core right and repeat to fill the gap on the left."],"融雪":["Thaw","3 moves · Thaw 2 rings","Warm up the bottom edge first. Slide along the ice on the right to fill the top. Once the outer ring clears, turn the core and close the inner ring."],"回廊":["Arcade","3 moves · 3 sides, 1 ring","Connect the two ice tracks first. Save the I to cover the entire bottom edge."],"冰桥":["Ice Arch","3 moves · Slide into 1 ring","Rest the right end of the I on the ice and slide under the overhang. Turn the core to fill the other two sides."],"星火":["Spark","4 moves · Thaw 2 rings","Close the outer ring with the I. Slide into two gaps, then turn the core to bring the right ice track to the top."],"拂尘":["Polish","1 move · 1 ring + polish 4","Turn the core right. The square will fill both gaps and polish all four rusty treasures outside the ring."],"生息":["Yield","2 moves · 1 ring + 10% interest","Complete the line on the right, then close the gap at the bottom."],"藏金":["Cache","3 moves · 2 rings + polish 3","Fill the right side with the square. Close the outer ring with the I to polish the inner treasures, then turn the inner gap to the right."],"连利":["Compound","3 moves · 3 rings + 20% interest","Start with the outermost ring. Turn the core right once, then close one ring with the second I and another with the square."],"周转":["Cashflow","3 moves · 2 rings + 20% interest","Hold the S. Use the I to complete the row and the T to close the left side. Bring back the S to support the inner ring."],"满仓":["Vault","4 moves · 4 rings + 30% interest","Fit the Z on the left and the L along the bottom. Turn the core left, then close one ring each with the S and the square."]};
 function localizePuzzles(){
  koans.forEach((q,i)=>{
   const original=puzzleCopy[i];
-  [q.title,q.goal,q.hint]=english?translatedPuzzles[original[0]]:original
+  [q.title,q.goal,q.hint]=english?(q.en||translatedPuzzles[original[0]]):original
  })
 }
 localizePuzzles();
@@ -3110,9 +3064,11 @@ const chapter=q=>q.theme||q.pack||'basic';
 const studyLabel=q=>chapters.find(([k])=>k===chapter(q))[1];
 const studyNo=q=>koans.filter(v=>chapter(v)===chapter(q)).indexOf(q)+1;
 let shelfId='basic';
-const studySolved=()=>study.q.theme
+const studySolved=()=>study.q.technique
+ ?run.technique===study.q.technique&&run.lines>=2
+ :study.q.theme
  ?run.rings>=study.q.rings&&(!study.q.interest||streak*10>=study.q.interest)&&(!study.q.polish||run.polished>=study.q.polish)
- :cells.size===0&&run.bestChain>=(study.q.minChain||0);
+ :cells.size===0&&(!study.q.needCore||study.rotations>0)&&run.lines>=(study.q.lines||0)&&run.bestChain>=(study.q.minChain||0);
 function studyGoal(){
  const q=study.q;
  if(!q.theme)return q.goal;
@@ -3178,11 +3134,19 @@ function finishRush(){
 }
 // Lock the controls at the deadline. Resolve only already committed clears,
 // including a last release of the crystals stored in Core Zone.
+function captureRushZone(){
+ if(kind!=='rush'||!run.expired||run.rushFrame)return;
+ run.rushFrame=freezePattern();
+ run.rushGroups=zoneBurst().groups
+}
 function rushDeadline(){
  if(kind!=='rush'||coach||state!=='playing'||elapsed()<RUSH_MS)return false;
+ if(!run.expired)run.deadlineAt=Date.now();
  run.expired=true;run.ms=RUSH_MS;run.since=null;
  pressed=queued=touch=null;run.plan52=0;zoneTime=0;
  tickHud();
+ // If the burst is already playing, its tile map is still intact.
+ if(phase?.type==='resonance')captureRushZone();
  if(!phase&&!turning){
   if(zoneActive)detonateZone();
   if(!phase&&!run.finish)finishRush()
@@ -3206,7 +3170,7 @@ function pace(){
  if(kind==='rush')return 1080-Math.round(540*clamp(elapsed()/RUSH_MS,0,1));
  if(!timedWorld())return 1200;
  const p=clamp(evoProgress()/ringGoal(),0,1);
- return Math.round((1250-690*(.42*p+.58*p*p))*20/N)
+ return Math.round((1250-690*(.42*p+.58*p*p))*(kind==='trial'?1:20/N))
 }
 function tickHud(force=false){
  if(kind==='rush'&&!coach){
@@ -3351,6 +3315,7 @@ function noteStudy(){
 }
 // Each chapter has a sky, horizon and a matching sherbet nameplate.
 const bookPaint={
+ skills:['#143357','#467bbb','#89eeef'],
  basic:['#312a61','#8a6acb','#dabaff'], weave:['#203561','#437db8','#98dcff'],
  reserve:['#45285d','#b466a1','#ffbbda'], chain:['#282e65','#6461ba','#bdbdff'],
  gravity:['#17254f','#534d9a','#a2bdff'], root:['#123546','#3d8c78','#a0f0ba'],
@@ -3600,21 +3565,33 @@ function growth(){
   kind==='gravity'?w.tip+(zoneActive?L('谐振中暂停牵引。'," Pull paused."):gravityBeat54()===2?L('下一手牵引。'," Pull next turn."):L('再 ',' Pull in ')+(3-gravityBeat54())+L(' 手牵引。'," turns.")):w.tip
 }
 function boardGuide(){
- const falls=['trial','rush','zen','gold'].includes(kind)?L('<span class="section">消环后，四面直落，角块斜落。悬空的砖块滑到支点或中线。</span>',"<span class=\"section\">After a ring clears, all four sides slide inward and corners move diagonally. Unsupported blocks slide until they reach another block or the center line.</span>"):'';
+ const falls=(base52()||study?.q.modern||kind==='gold'&&!study)?
+  '<span class="section">'+L('消除后每格独立补位，面上直落，角上优先斜落，每一步重新找支撑。谐振爆发后，还能沿空侧绕过支点，滑到更内一圈。','After a clear each tile falls on its own. Faces move straight in, corners prefer diagonals. After a Zone burst, tiles can also slip around a support into a lower ring.')+'</span>':'';
+ const edge=kind==='zen'?L('满盘后自动清空，分数和暂存保留。','A full board resets automatically. Keep your score and Hold.'):L('消除后红色边带仍有积木，游戏结束。','The game ends if a tile remains on the red border after clears.');
+ const space=base52()?L('棋盘固定为 22 × 22。','The board stays at 22 × 22. '):'';
  return L('<em>从四边落向核心</em>金色三角标出当前来向，彩色预告牌显示下一块。',"<em>Pieces fall toward the core from all four sides</em>The gold triangle marks the side in play. The colored preview shows what comes next.")+
  L('<span class="legend"><span><i class="ticks"></i>围满一圈即可消除。',"<span class=\"legend\"><span><i class=\"ticks\"></i>Complete a ring to clear it. ")+(kind==='puzzle'?L('横竖连通两端刻度之间的 ',"You can also clear a row or column by filling all ")+spanWidth()+L(' 格也能消除。'," cells between the marks."):L('对准青色刻度，横竖填满中间的 ',"To clear a row or column, find the cyan marks and fill all ")+spanWidth()+L(' 格也能消除。'," cells between the marks."))+'</span>'+
  L('<span><i class="middle"></i>穿核长线中，核心算两格。空旷处能滑到核心远沿。</span>',"<span><i class=\"middle\"></i>The core counts as two cells in a line. In open space, pieces reach its far edge.</span>")+
- L('<span><i class="danger"></i>消除后红色边带仍有积木，游戏结束。</span>',"<span><i class=\"danger\"></i>The game ends if any blocks remain in the red border after clears.</span>")+
+ '<span><i class="danger"></i>'+space+edge+'</span>'+
  L('<span><i class="prize"></i>清空棋盘，只剩核心，额外加 ',"<span><i class=\"prize\"></i>Leave only the core on the board to earn ")+PERFECT_BONUS+L(' 分。</span></span>'," bonus points.</span></span>")+
  falls
+}
+function sonicHint(mobile){
+ return mobile?L('长按棋盘瞬贴，不锁定。旋转后顺向快滑落定。','Hold the board to drop without locking. Rotate, then flick forward to lock.'):L('按 V 瞬贴，不锁定。旋转后按空格落定。','Press V to drop without locking. Rotate, then press Space to lock.')
 }
 function guideText(mobile){
  const controls=mobile?L('轻点顺时针旋转，侧拖平移，顺向快滑直接落定。',"Tap to rotate clockwise. Drag sideways to move. Flick along the incoming direction to lock. ")+(study?'':L('逆向滑动可逆转。按住棋盘或顺向滑住可软降，松手不硬锁，贴地后仍有 0.85 秒调整。',"Swipe back to turn counterclockwise. Hold the board or slide and hold to speed up. Release to adjust before the normal 0.85 s lock. "))+L('带 T 形的弧箭头旋砖，带方核的弧箭头转核。托盘暂存，闪电开启或释放谐振。',"Arrows around a T rotate the piece. Arrows around a square turn the core. The tray holds a piece. The bolt starts or releases Zone."):
   L('方向键顺着下落方向加速，反向顺旋，侧向平移。A / D 左右转核，W 顺旋砖，S 逆旋砖，C 暂存，空格落定。',"Use the arrow keys to move sideways. Press in the direction of travel to speed up or against it to rotate clockwise. A/D turn the core. W rotates the piece clockwise, S counterclockwise. C holds a piece. Space triggers a hard drop.");
  const item=(key,value)=>'<span class="section"><strong>'+key+'</strong>　'+value+'</span>';
- if(study)return '<em>'+studyLabel(study.q)+' '+studyNo(study.q)+' · '+study.q.title+'</em>'+study.q.goal+L('。不限时，每次落定算一步。转核、移动和暂存不耗步数。',". Take your time. Only locking a piece counts as a move. You can move, rotate the core and use Hold for free. ")+(study.q.theme?item(worlds[kind].name,worlds[kind].rules+L('本题作用范围固定。'," The field size stays fixed in this puzzle.")):study.q.minChain?L('一次落定后连续消除 ',"Clear the board with a chain of ")+study.q.minChain+L(' 次并清盘。'," clears from one drop."):L('清空棋盘即可过关。',"Clear the board to solve the puzzle."))+item(L('操作',"Controls"),controls+(mobile?L('点顶部撤销键可退一步。'," Tap Undo at the top to go back one move."):L('U 撤销，B 选关，暂停后可重做。'," Press U to undo, B to choose a puzzle. Pause to restart.")));
+ if(study?.q.modern){
+  const q=study.q;
+  return '<em>'+studyLabel(q)+' '+studyNo(q)+' · '+q.title+'</em>'+q.goal+
+   item(L('规则','Rules'),q.technique?L('最后一次旋转必须在落点完成。消掉两线即可，允许留下余砖。','Rotate into the final position and lock without moving. Clear two lines. Leftover tiles are fine.'):L('每格独立向心补位，接着成环或成线就会连消。清空盘面并满足目标即可过关。','Tiles settle independently toward the core. A new ring or line starts a chain. Meet the goal and clear the board.'))+
+   item(L('瞬贴','Sonic drop'),sonicHint(mobile))+item(L('操作','Controls'),controls)
+ }
+ if(study)return '<em>'+studyLabel(study.q)+' '+studyNo(study.q)+' · '+study.q.title+'</em>'+study.q.goal+L('。不限时，每次落定算一步。转核、移动和暂存不耗步数。',". Take your time. Only locking a piece counts as a move. You can move, rotate the core and use Hold for free. ")+(study.q.theme?item(worlds[kind].name,worlds[kind].rules+(kind==='gold'?L('本章中，连着核心的金币位置固定。',' In these puzzles, coins connected to the core stay put.'):'')+L('本题作用范围固定。'," The field size stays fixed in this puzzle.")):study.q.minChain?L('一次落定后连续消除 ',"Clear the board with a chain of ")+study.q.minChain+L(' 次并清盘。'," clears from one drop."):L('清空棋盘即可过关。',"Clear the board to solve the puzzle."))+item(L('操作',"Controls"),controls+(mobile?L('点顶部撤销键可退一步。'," Tap Undo at the top to go back one move."):L('U 撤销，B 选关，暂停后可重做。'," Press U to undo, B to choose a puzzle. Pause to restart.")));
  const w=worlds[kind];
- const goal=kind==='rush'?L('3 分钟内尽量多得分，落速随时间加快。暂停、查看说明和练习不计时。时间到，已落定的连消和谐振结晶都会计分。',"Score as much as you can in 3 minutes. Pieces speed up over time. Pausing, reading Help and practicing stop the clock. When time runs out, chains in progress and Core Zone crystals still count. "):kind==='trial'?L('消满 20 环停表，长线只计分。通关可继续无尽。',"Clear 20 rings to stop the clock. Lines earn points only. You can keep playing after you finish. "):kind==='zen'?L('围满一圈就能消除。恒速，不限时。',"Complete rings to clear them. Enjoy a steady pace with no time limit. "):L('1 环或 2 线加 1 进度。8、20、35 时进化，满 50 可继续无尽。连续未消除的第 6 手起，范围每手回缩 0.25，等级保留。',"Earn 1 point of progress per ring or 2 lines. Evolve at 8, 20 and 35. Reach 50 to unlock endless play. Starting on your sixth turn without a clear, the field shrinks by 0.25 cells per turn. You keep your level.");
+ const goal=kind==='rush'?L('3 分钟内尽量多得分，落速随时间加快。暂停、查看说明和练习不计时。时间到，已落定的连消和谐振结晶都会计分。若正在谐振，成绩图保留爆发前的盘面。',"Score as much as you can in 3 minutes. Pieces speed up over time. Pausing, reading Help and practicing stop the clock. When time runs out, chains in progress and Core Zone crystals still count. The picture preserves the board before the burst. "):kind==='trial'?L('消满 20 环停表，长线只计分。通关可继续无尽。',"Clear 20 rings to stop the clock. Lines earn points only. You can keep playing after you finish. "):kind==='zen'?L('围满一圈就能消除。恒速，不限时。满盘自动清空，保留得分继续。',"Complete rings to clear them. A full board clears automatically. Keep playing with the same score. "):L('1 环或 2 线加 1 进度。8、20、35 时进化，满 50 可继续无尽。连续未消除的第 6 手起，范围每手回缩 0.25，等级保留。',"Earn 1 point of progress per ring or 2 lines. Evolve at 8, 20 and 35. Reach 50 to unlock endless play. Starting on your sixth turn without a clear, the field shrinks by 0.25 cells per turn. You keep your level.");
  const push=rootedWorld()?item(L('补缺',"Fill gaps"),(mobile?L('顺着下落方向滑动',"Swipe in the direction of travel"):L('按空格',"Press Space"))+L('可把旧砖向缺口推一格，优先直接消除。多环齐消时，相连的外层积木沿原列补位。'," to push a block one cell into a gap. Immediate clears take priority. Clear several rings at once and connected outer blocks slide straight inward.")):'';
  const detail=w.rules.replace(L('再按落下',"drop again"),mobile?L('再顺向滑动一次',"swipe again in the same direction"):L('再按空格',"press Space again"));
  const rules=plainWorld()?L('转核时，只有落定的积木跟着转。',"Only locked blocks turn with the core.")+(kind==='trial'?L('圈数越多，落速越快。'," Pieces speed up as you clear more rings."):''):detail+(rootedWorld()?L(' 同手多消或谐振爆发时，紧邻消除处且接通的积木额外恢复一手。'," When you clear several rings or lines at once or Core Zone bursts, connected blocks next to the clear get an extra turn of recovery."):'')+(kind==='gold'?L(' 封环时，聚财圈内和圈外一圈的财宝各褪一层锈。谐振期间复利计时暂停，封存环线在释放时合算一次复利。'," Each ring clear removes one layer of rust inside the field and one cell beyond it. Core Zone pauses the interest timer. All stored rings and lines count as one clear for interest."):'');
@@ -3815,7 +3792,7 @@ function showHelpPage(index){
   nav.append(b)
  }
  if(!study&&index===3){showSkillDemo(mobile);return}
- $('copy').innerHTML=index===1?boardGuide():study&&index===0?'<em>'+study.q.goal+'</em>'+study.q.hint:!study&&index===2?shapeGallery():guideText(mobile);
+ $('copy').innerHTML=index===1?boardGuide():study&&index===0?'<em>'+study.q.goal+'</em>'+study.q.hint+(study.q.technique?'<br>'+sonicHint(mobile):''):!study&&index===2?shapeGallery():guideText(mobile);
  $('copy').scrollTop=0;drawGallery()
 }
 function enterWorld(k,deck=null){
@@ -3826,7 +3803,7 @@ function enterWorld(k,deck=null){
  if(!deck)sfx.welcome?.()
  if(!deck&&needPractice(k)&&(kind!=='puzzle'||!studyDone())){beginPractice();return}
  if(kind==='puzzle'){
-  beginStudy(Math.max(0,records.findIndex(v=>v===null)));
+  beginStudy(deck?.skills?koans.indexOf(skillStudies[0]):Math.max(0,records.findIndex(v=>v===null)));
   openBook(true)
  }
 }
@@ -3906,14 +3883,14 @@ function paintMasthead(cv,t=0){
  }
  c.rotate(-.075-.08*impact+.29*swing);
  const dock=smooth((u-.07)/.156)-smooth((u-.785)/.155);
- drawCandyFriend54(c,'logo',0,0,24.6+8.55*(1-dock)+impact,t,0,u>.345&&u<.53);
+ coreTile(c,'trial',0,0,24.6+8.55*(1-dock)+impact,t,0,u>.345&&u<.53,true);
  c.restore()
 }
 
 let mastTime=0;
 function setupLobby(){
  const fav=document.createElement('link'),stamp=document.createElement('canvas');
- stamp.width=stamp.height=64;drawCandyFriend54(stamp.getContext('2d'),'logo',32,32,64);
+ stamp.width=stamp.height=64;coreTile(stamp.getContext('2d'),'trial',32,32,64,0,0,false,true);
  fav.rel='icon';fav.type='image/png';fav.href=stamp.toDataURL();document.head.append(fav);
  paintMasthead($('brand'));addEventListener('resize',redrawShelf);
  for(const [id,info] of Object.entries(worlds)){
@@ -4096,12 +4073,12 @@ function randomPiece(){
  return piece(id,pick(4),pieceColors[id])
 }
 // The same coordinates drive scoring, the lane markers and gap hints.
-const spanWidth=()=>N/2+2;
+const spanWidth=()=>base52()?12:N/2+2;
 const laneStart=()=>(N-spanWidth())/2;
 let pathCache=null,lineHints=new Set(),holes=[];
 function paths(){
- const puzzle=kind==='puzzle'||!!study;
- if(pathCache?.size===N&&pathCache.puzzle===puzzle)return pathCache;
+ const puzzle=(kind==='puzzle'||!!study)&&!study?.q.modern;
+ if(pathCache?.size===N&&pathCache.puzzle===puzzle&&pathCache.width===spanWidth())return pathCache;
  const rings=Array.from({length:N/2},()=>[]),lanes=[],faces=[];
  for(let y=0;y<N;y++)for(let x=0;x<N;x++){
   const r=radius([x,y]);if(r)rings[r].push(y*N+x)
@@ -4125,7 +4102,7 @@ function paths(){
    faces.push({r,dir,stride,lane:lane?.required,required:Array.from({length:hi-lo+1},(_,i)=>first+i*stride)})
   }
  }
- return pathCache={size:N,puzzle,rings,lanes,faces}
+ return pathCache={size:N,puzzle,width:spanWidth(),rings,lanes,faces}
 }
 function fullSets(board=cells,fresh=null){
  const hit=new Set(),bands=new Set(),rows=[];
@@ -4365,7 +4342,7 @@ function init(start=false,deck=null){
  level=energy=turns=zonePulse=chainResize=burstTime=0;waiting=prediction=null;won=forcePull=false;
  traces.clear();netDistance.clear();
 
- N=zoomStart=gridSizes[0];mid=(N-1)/2;
+ N=zoomStart=startingSize();mid=(N-1)/2;
  field=fieldShown=ground();idle=streak=0;decayAt=25000;lastProfit=-99;
  score=total=perfectCount=0;
  paintBoard();backdrop();growth();
@@ -4387,32 +4364,43 @@ function init(start=false,deck=null){
  [4,[[5,9],[5,10],[6,10],[7,10]]]
  ])for(let pt of pts){let pos=spin(offset(pt,N/2-8,N/2-8),d);cells.set(key(pos),{pos,color})}
  conduct();updateNear();
+ const put=(x,y,color)=>{const pos=lessonPoint(x,y);cells.set(key(pos),{pos,color})};
  if(run.deck52?.zone53){
   // Six cells settle under the old pair. The bottom pair and both sides
   // then close the first gold ring and an extra row, in four drops.
   cells.clear();zoneMeter=50;
   for(const y of [7,11,12]){
-   const lo=Math.min(y,N-1-y);
-   for(let x=lo;x<N-lo;x++)if(x!==9&&x!==10)cells.set(y*N+x,{pos:[x,y],color:y===7?4:3})
+   const lo=Math.min(y,19-y);
+   for(let x=lo;x<20-lo;x++)if(x!==9&&x!==10)put(x,y,y===7?4:3)
   }
-  for(const [x,y] of [[9,8],[10,8],[12,8],[12,11]])cells.set(y*N+x,{pos:[x,y],color:1});
+  for(const [x,y] of [[9,8],[10,8],[12,8],[12,11]])put(x,y,1);
   active=piece(3,0,pieceColors[3],2);
   queue=[2,1,3].map(d=>piece(3,d,pieceColors[3],2));
+  next=queue[0];conduct();updateNear()
+ }else if(run.deck52?.rimDemo){
+  // One straight drop reaches radius seven. Keep this separate from ranked runs.
+  cells.clear();
+  const rows=['....33....','....33....','...111....','..55166...','..55666...','..442022..','..44..22..','.665..00..','..655.0...','..644.....','...44.....'];
+  rows.forEach((row,y)=>[...row].forEach((c,x)=>{
+   if(c!=='.')put(5+x,3+y,+c)
+  }));
+  active=piece(2,0,pieceColors[2]);
+  bag=makeBag(new Set([2]));queue=[randomPiece(),randomPiece(),randomPiece()];
   next=queue[0];conduct();updateNear()
  }else if(run.deck52?.bridgeDemo){
   // Six tiles, four incoming squares and the two virtual centre cells.
   cells.clear();zoneMeter=0;
-  for(const x of [8,11,12,13,14,15])cells.set(9*N+x,{pos:[x,9],color:x<12?3:1});
+  for(const x of [8,11,12,13,14,15])put(x,9,x<12?3:1);
   active=piece(2,3,pieceColors[2],2);
   bag=makeBag(new Set([2]));queue=[randomPiece(),randomPiece(),randomPiece()];
   next=queue[0];conduct();updateNear()
  }else if(run.deck52?.clearDemo){
   cells.clear();zoneMeter=0;
   for(let r=1;r<=2;r++)for(const k of paths().rings[r]){
-   const x=k%N,y=Math.floor(k/N);
-   if(x>=8&&x<=11&&y===9-r)continue;
+   const x=k%N,y=Math.floor(k/N),lo=N/2-2,hi=N/2+1;
+   if(x>=lo&&x<=hi&&y===N/2-1-r)continue;
    // The two-drop demo leaves the outer sides and floor one cell from their targets.
-   if(r===2&&!(y===12&&x>=8&&x<=11||(x===7||x===12)&&(y===9||y===10)))continue;
+   if(r===2&&!(y===hi+1&&x>=lo&&x<=hi||(x===lo-1||x===hi+1)&&Math.abs(y-mid)<1))continue;
    cells.set(k,{pos:[x,y],color:r===1?3:4})
   }
   active=piece(2,0,pieceColors[2],2);
@@ -4521,6 +4509,18 @@ function lossReason(){
  return L(names[loss.dir]+'侧堵住了，'+shape+' 无法落入。','No room for the '+shape+' from the '+sideEN[loss.dir]+'.')
 }
 function endGame(blockedPiece=next){
+ if(kind==='zen'&&!study&&!coach){
+  if(phase?.type==='renew')return;
+  if(cells.size)run.lastFrame=freezePattern();
+  run.cycles=(run.cycles||0)+1;
+  pressed=touch=queued=prediction=turning=active=null;stopBoost();
+  run.initialSpin=null;run.plan52=0;
+  if(blockedPiece&&blockedPiece!==next)waiting=blockedPiece;
+  zoneActive=false;zoneTime=0;events=[];syncZoneUI();
+  phase={type:'renew',t:0,life:softMotion?360:760};
+  sfx.zoneFX('dissolve');
+  return
+ }
  const edge=[...cells.values()].filter(v=>radius(v.pos)===N/2-1).map(v=>v.pos);
  run.loss={edge,dir:blockedPiece?.dir,id:blockedPiece?.id};
  if(kind==='rush'){finishRush();return}
@@ -4591,7 +4591,7 @@ function twist(rotDir=1){
 }
 function spinName(type){return type==='mini'?'T-SPIN MINI':type==='tspin'?'T-SPIN':L('巧旋','Spin')}
 function detectSpin(a,board=cells){
- if(study||lastOp!=='spin'||!a)return null;
+ if((study&&!study.q.modern)||lastOp!=='spin'||!a)return null;
  const q=target(a,board);
  if(!q||key(q.p)!==key(a.p))return null;
  if(a.id===0){
@@ -4773,6 +4773,9 @@ function crystallizeInZone(sets,spinKind){
 }
 function detonateZone(){
  if(!zoneActive)return;
+ // A locked hand and any turn in flight crystallize first. Keep the
+ // pre-release scene, and let the normal scoring path run to completion.
+ captureRushZone();
  stopBoost();zoneActive=false;run.initialSpin=null;zoneTime=0;prediction=null;syncZoneUI();
  pressed=queued=touch=null;gravity=lockTime=0;
  const sets=goldGeometry(cells);
@@ -4794,7 +4797,7 @@ function detonateZone(){
  phase={type:'resonance',groups,points,gain,title,interest,t:0,life,
   pts,sets,rings:zoneRings,combo:1,fromZone:true};
  shake=Math.min(5,2.5+groups*.6);
- sfx.supernova(Math.max(1,groups))
+ if(!run.rushFrame)sfx.supernova(Math.max(1,groups))
 }
 function flash(pts){events.push({type:'flash',pts,t:0,life:145})}
 function blocked(){sfx.blocked();events.push({type:'label',text:L('空间不足',"No room"),t:0,life:660})}
@@ -5122,6 +5125,31 @@ function relabel(text,life=850){
 }
 let traces=new Map(),netDistance=new Map();
 const gridSizes=[20,24,28,28];
+const startingSize=()=>base52()?22:gridSizes[0];
+// Drills are authored in 20-cell coordinates. Shift only their fixed tiles.
+// Live pieces already spawn relative to the actual centre.
+function lessonPoint(x,y){const shift=(N-20)/2;return [x+shift,y+shift]}
+function resizeBoard(n){
+ const delta=(n-N)/2;
+ if(!delta)return 0;
+ zoomStart=N;chainResize=280;
+ const items=[...cells.values()];N=n;mid=(n-1)/2;
+ cells.clear();
+ for(const e of events)if(e.type==='graft')e.keys=new Set([...e.keys].map(k=>(Math.floor(k/zoomStart)+delta)*n+k%zoomStart+delta));
+ if(traces.size)traces=new Map([...traces.values()].map(p=>{const q=offset(p,delta,delta);return [key(q),q]}));
+ for(const v of items){
+  v.pos=offset(v.pos,delta,delta);if(v.from)v.from=offset(v.from,delta,delta);
+  if(v.route)for(const m of v.route)m.pos=offset(m.pos,delta,delta);
+  cells.set(key(v.pos),v)
+ }
+ queue=queue.map(p=>piece(p.id,p.dir,p.color));next=queue[0]||null;
+ if(waiting)waiting=shift(waiting,delta,delta);
+ if(active)active=shift(active,delta,delta);
+ prediction=null;
+ events=events.filter(e=>!['lock','flash','trail','sealed','enter','release','fed'].includes(e.type));
+ paintBoard()
+ return delta
+}
 function addPower(amount){
  if(study||plainWorld()||coach)return;
  const ms=milestones(),start=level?ms[level-1]:0,span=ms[level]-start;
@@ -5131,23 +5159,7 @@ function addPower(amount){
  energy+=amount;burstTime=430;
  if(level<3&&evoProgress()>=ms[level]){
   level++;
-  const n=gridSizes[level],delta=(n-N)/2;
-  if(delta){
-   zoomStart=N;chainResize=280;
-   const items=[...cells.values()];N=n;mid=(n-1)/2;
-   cells.clear();
-   for(const e of events)if(e.type==='graft')e.keys=new Set([...e.keys].map(k=>(Math.floor(k/zoomStart)+delta)*n+k%zoomStart+delta));
-   if(traces.size)traces=new Map([...traces.values()].map(p=>{const q=offset(p,delta,delta);return [key(q),q]}));
-   for(const v of items){
-    v.pos=offset(v.pos,delta,delta);if(v.from)v.from=offset(v.from,delta,delta);
-    if(v.bend53)v.bend53=offset(v.bend53,delta,delta);
-    cells.set(key(v.pos),v)
-   }
-   queue=queue.map(p=>piece(p.id,p.dir,p.color));next=queue[0]||null;
-   if(waiting)waiting=shift(waiting,delta,delta);
-   events=events.filter(e=>!['lock','flash','trail'].includes(e.type));
-   paintBoard()
-  }
+  const delta=resizeBoard(gridSizes[level]);
   zonePulse=1300;backdrop();
   relabel(worlds[kind].stages[level]+'  ·  '+(delta?N+' × '+N:L('最终形态',"Final form")),1300)
  }
@@ -5277,6 +5289,10 @@ function fix(fromDrop=false){
  const p=predict(active);if(p?.slip){startSlide(p.path);return}
  }
  const spinKind=detectSpin(active,cells),pivot=[...active.p];
+ if(study?.q.technique){
+  const kicked=active.id===2&&lastOp==='spin'&&lastKick[2]>1;
+  run.technique=kicked?'kick':spinKind
+ }
  const fed=rootedWorld()?[...cells.values()].filter(v=>v.sprout||v.warmed):[];
  events=events.filter(e=>e.type!=='enter'&&e.type!=='lock');turns++;
 
@@ -5466,34 +5482,71 @@ function drawIn(pts,sets,board=cells,network=traces,dir=previousDir,radial=false
  }
  return {longest,moves,filled:[...board].filter(([k])=>!occupiedBefore.has(k)).map(([,v])=>v)}
 }
-// Preserve origin for the settlement animation.
-function settleNormal(pts,sets){
- cells=resolveSupport52(cells,pts,sets)
+// The six legacy Fortune problems treat every coin attached to the core
+// as a fixed puzzle clue. This exception never applies during free play.
+function anchoredCoins(board){
+ const anchored=new Set([key([mid-.5,mid-.5]),key([mid+.5,mid-.5]),key([mid-.5,mid+.5]),key([mid+.5,mid+.5])]);
+ for(const k of anchored)for(const d of [1,-1,N,-N])if((Math.abs(d)!==1||Math.abs(k%N-(k+d)%N)===1)&&board.has(k+d))anchored.add(k+d);
+ return anchored
 }
-function dropLooseBars52(board,{first,period}){
- // A side or overhead attachment is not a supporting foot. Keep ledges
- // intact whenever at least one tile has support under it.
- let moved=false;
- for(let i=0;i<period;i++){
-  const d=(first+i)%4,[dx,dy]=dirs[d];
-  for(let y=N/2-2;y>=0;y--){
-   const tile=x=>board.get(key(spin([x,y],d)));
-   for(let x=0;x<N;){
-    if(!tile(x)){x++;continue}
-    const a=x,run=[];
-    while(x<N&&tile(x))run.push(tile(x++));
-    if(run.length<3||Math.abs((a+x-1)/2-mid)>mid-y)continue;
-    let n=0;
-    while(y+n<N/2-1&&!run.some(v=>occupied(offset(v.pos,dx*(n+1),dy*(n+1)),board)))n++;
-    if(!n)continue;
-    // When four bars meet at all four corners, preserve the middle spans.
-    while(n&&!translateOrbit52(board,run,dx*n,dy*n,period))n--;
-    if(!n)translateOrbit52(board,[run[Math.floor(run.length/2)]],dx,dy,period);
-    moved=true
+// One simultaneous step at a time. Recompute the supporting face after
+// every step. The same input always produces the same output under a turn.
+function resolveInward(source,boost=false){
+ const pinned=study&&kind==='gold'?anchoredCoins(source):null;
+ const out=new Map();
+ for(const [k,old] of source){
+  const v={...old,from:old.pos};delete v.glideFrom;delete v.route;delete v.routeFrames;
+  out.set(k,v)
+ }
+ let frame=0;
+ const free=p=>radius(p)>0&&!out.has(key(p));
+ function stepAll(spread){
+  const claims=new Map();
+  function offer(k,t,p,tier){
+   const [x,y]=t.pos,[dx,dy]=[p[0]-x,p[1]-y],j=key(p);
+   // Straight before diagonal, then side relative to the destination. A
+   // clockwise lane wins a symmetric tie, independent of map traversal.
+   const rank=tier*4*N+((x-mid)*dy-(y-mid)*dx);
+   if(!claims.has(j)||rank<claims.get(j).rank)claims.set(j,{k,t,p,rank})
+  }
+  for(const [k,t] of out){
+   if(pinned?.has(k))continue;
+   const [x,y]=t.pos,a=mid-x,b=mid-y,i=Math.sign(a),j=Math.sign(b);
+   const side=Math.abs(a)-Math.abs(b);
+   if(!side){
+    if(spread)continue;
+    const horizontal=[x+i,y],vertical=[x,y+j],diagonal=[x+i,y+j];
+    const h=free(horizontal),v=free(vertical);
+    if(free(diagonal)&&(h||v))offer(k,t,diagonal,1);
+    else if(h&&v)offer(k,t,i===j?horizontal:vertical,2);
+    continue
+   }
+   const dx=side>0?i:0,dy=side<0?j:0;
+   if(!spread){
+    const p=[x+dx,y+dy];if(free(p))offer(k,t,p,0);
+    continue
+   }
+   // A Zone release can slip one lane round a foot into a strictly
+   // lower ring. Never jump a closed corner or shuffle round the same ring.
+   for(const s of [1,-1]){
+    const q=[x-s*dy,y+s*dx],p=[q[0]+dx,q[1]+dy];
+    if(free(q)&&free(p)&&radius(p)<radius(t.pos)){
+     offer(k,t,p,3);break
+    }
    }
   }
+  if(!claims.size)return false;
+  frame++;
+  for(const [j,{k,t,p}] of claims){
+   out.delete(k);
+   (t.route??=[]).push({frame,pos:p});t.pos=p;out.set(j,t)
+  }
+  return true
  }
- return moved
+ // Strictly decreasing (ring, Manhattan distance) guarantees termination.
+ while(stepAll(false)||(boost&&stepAll(true))){}
+ for(const v of out.values())if(v.route)v.routeFrames=frame;
+ return out
 }
 // Standard, non-zone rules only. Copy tile records so line pulls and all
 // subsequent waves may update the preview without touching the live game.
@@ -5506,7 +5559,7 @@ function simulateAfter52(input){
   const pts=[];
   for(const k of sets.hit){pts.push(board.get(k).pos);board.delete(k)}
   steps.push({rings:sets.rings,lines:sets.lines,bands:[...sets.bands],removed:pts.length});
-  board=resolveSupport52(board,pts,sets)
+  board=resolveInward(board)
  }
  return {board,steps}
 }
@@ -5520,7 +5573,7 @@ function feedWave54(pts,shielded){
  }
  return border
 }
-// The burst removes only the gold cells. Use the same inward pull as a normal clear.
+// Remove only gold on a burst. Give the remaining tiles a bonus inward slide.
 function collapse(pts,source){
  let shift=null,border=null;
  for(const pos of pts){
@@ -5535,7 +5588,7 @@ function collapse(pts,source){
   }
   if(source.multi54||source.fromZone&&source.combo)border=feedWave54(pts,source.shielded);
   shift=drawIn(pts,source.sets);
- }else if((!study||kind==='gold')&&kind!=='gravity')settleNormal(pts,source.sets);
+ }else if((!study||study.q.modern||kind==='gold')&&kind!=='gravity')cells=resolveInward(cells,!!source.fromZone);
  else if(!source.rings)closeLineGaps(pts);
  else if(kind==='gravity')settleGravity();
  else compact();
@@ -5572,7 +5625,7 @@ function settle(pts,combo){
  for(const v of cells.values()){
   if(!v.from)continue;
   const steps=Math.max(Math.abs(v.pos[0]-v.from[0]),Math.abs(v.pos[1]-v.from[1]));
-  if(steps)travel=Math.max(travel,v.bend53?305:Math.min(300,205+26*(steps-1)))
+  if(steps)travel=Math.max(travel,v.route?Math.min(440,155+37*v.routeFrames):Math.min(300,205+26*(steps-1)))
  }
  const life=Math.max(chainResize,travel&&travel-(combo>1?15:0));
  phase={type:'settle',fresh,t:0,life,combo:combo+1};
@@ -5615,146 +5668,11 @@ function compact(){
  cells.set(key(pos),{...tile,from:tile.pos,pos})
  }
 }
-function sectorCompact(clearedBands){
- cells=resolveSupport52(cells,[],{bands:clearedBands,rows:[]})
-}
-// Choose a lane only once per wave. The original square face fixes the
-// normal, a removed line pulls perpendicular to itself, corners stay diagonal.
-function resolveSupport52(source,pts,sets){
- const board=new Map(),tiles=[],cuts=new Set(pts.map(key)),horizontal=new Set(),vertical=new Set();
- for(const row of sets.rows||[]){
-  if(row[1]===row[0]+1)horizontal.add(Math.floor(row[0]/N));
-  else vertical.add(row[0]%N)
- }
- for(const old of source.values()){
-  const from=old.pos,[x,y]=from,a=mid-x,b=mid-y,i=Math.sign(a),j=Math.sign(b);
-  const r=radius(from),ax=Math.abs(a),ay=Math.abs(b),axis=ax-ay;
-  let dx=axis>=0?i:0,dy=axis<=0?j:0,pull=0;
-  for(const band of sets.bands)if(r>band)pull++;
-  if(!pull&&(horizontal.size||vertical.size)){
-   let nx=0,ny=0;
-   if(dx)for(const u of vertical)if((u-x)*i>0&&(mid-u)*i>0&&cuts.has(y*N+u))nx++;
-   if(dy)for(const v of horizontal)if((v-y)*j>0&&(mid-v)*j>0&&cuts.has(v*N+x))ny++;
-   if(nx||ny){
-    if(nx>ny){dx=i;dy=0;pull=nx}
-    else if(ny>nx){dy=j;dx=0;pull=ny}
-    else pull=nx
-   }
-  }
-  const v={...old,from};
-  delete v.glideFrom;delete v.bend53;
-  const t={v,dx,dy,pull,delta:dy*N+dx,k:key(from)};
-  tiles.push(t);board.set(t.k,t)
- }
- // Opposing faces cannot cross the centre. At a shared corner, favour
- // the approaching straight lane on the clockwise side. This is invariant
- // under quarter turns, insertion order and the preceding piece's direction.
- const mayMove=t=>{
-  const [x,y]=t.v.pos;
-  return (!t.dx||(mid-x)*t.dx>.5)&&(!t.dy||(mid-y)*t.dy>.5)&&(Math.abs(mid-x-t.dx)>.5||Math.abs(mid-y-t.dy)>.5)
- };
- const shift=groups=>{
-  const claimed=new Map();
-  for(const group of groups)for(const t of group){
-   const k=t.k+t.delta,[x,y]=t.v.pos;
-   const priority=(x-mid)*t.dy-(y-mid)*t.dx;
-   const ahead=claimed.get(k);
-   if(!ahead||priority<ahead.priority)claimed.set(k,{group,priority})
-  }
-  const moving=[];
-  for(const group of groups)if(group.every(t=>claimed.get(t.k+t.delta).group===group)){
-   for(const t of group){board.delete(t.k);moving.push(t)}
-  }
-  for(const t of moving){
-   t.v.pos=offset(t.v.pos,t.dx,t.dy);
-   t.k+=t.delta;board.set(t.k,t)
-  }
-  return moving.length
- };
- // Remove exactly one layer at a time, from the inside outward. Packed
- // columns follow their leading tile. Vacant pockets elsewhere stay vacant.
- tiles.sort((a,b)=>radius(a.v.pos)-radius(b.v.pos)||
-  Math.abs(a.v.pos[0]-mid)+Math.abs(a.v.pos[1]-mid)-Math.abs(b.v.pos[0]-mid)-Math.abs(b.v.pos[1]-mid)||
-  (a.v.pos[0]-mid)*a.dy-(a.v.pos[1]-mid)*a.dx-(b.v.pos[0]-mid)*b.dy+(b.v.pos[1]-mid)*b.dx);
- for(const t of tiles){
-  for(let n=0;n<t.pull&&mayMove(t)&&!board.has(t.k+t.delta);n++){
-   board.delete(t.k);t.v.pos=offset(t.v.pos,t.dx,t.dy);t.k+=t.delta;board.set(t.k,t)
-  }
- }
- // Rigid fragments move one cell together. If a fragment has a foot, its
- // ledges stay in place. A long bar hanging only by its top can break free.
- let pass=0;
- for(;;){
-  const groups=[];pass++;
-  for(const t of tiles){
-   if(t.seen===pass)continue;
-   const group=[t];t.seen=pass;
-   for(let h=0;h<group.length;h++){
-    const q=group[h];
-    for(const s of [1,-1,N,-N]){
-     if(s===1&&q.k%N===N-1||s===-1&&q.k%N===0)continue;
-     const next=board.get(q.k+s);
-     if(next&&next.delta===t.delta&&next.seen!==pass){next.seen=pass;group.push(next)}
-    }
-   }
-   if(group.every(u=>{
-    const front=board.get(u.k+u.delta);
-    return mayMove(u)&&(!front||(!(u.dx&&u.dy)&&front.delta===u.delta))
-   }))groups.push(group)
-  }
-  if(!groups.length||!shift(groups))break
- }
- // A beam can span two lanes or hang from a roof. If its entire foot is
- // empty, settle it as a unit without scattering the tiles into gaps.
- const out=new Map(tiles.map(t=>[t.k,t.v]));
- const frame=settleFrame52(out,pts);
- for(const {v} of tiles)if(v.pos!==v.from)v.bend53=v.pos;
- for(let i=0;i<N;i++)if(!dropLooseBars52(out,frame))break;
- for(const {v} of tiles){
-  const m=v.bend53;if(!m)continue;
-  if(m===v.pos||(v.pos[0]-m[0])*(m[1]-v.from[1])===(v.pos[1]-m[1])*(m[0]-v.from[0]))delete v.bend53
- }
- return out
-}
-// Compare occupancy on the four faces, nearest the core first. Equal faces
-// can be processed together if the entire position has the same symmetry.
-function settleFrame52(board,removed=[]){
- let faces=[0,1,2,3];
- const gaps=removed.length?new Set(removed.map(key)):null;
- for(let r=1;r<N/2&&faces.length>1;r++){
-  const a=N/2-1-r,b=N/2+r;
-  for(let t=0;t<4&&faces.length>1;t++)for(let x=a;x<b&&faces.length>1;x++){
-   let best=-1,keep=[];
-   for(const d of faces){
-    const k=key(spin([x,a],(t+d)%4)),weight=board.has(k)?2:gaps?.has(k)?1:0;
-    if(weight>best){best=weight;keep=[d]}
-    else if(weight===best)keep.push(d)
-   }
-   faces=keep
-  }
- }
- return {first:faces[0],period:4/faces.length}
-}
-// Translate equal components at the same time. On symmetric boards check
-// whether the components are joined or their targets would overlap.
-function translateOrbit52(board,group,dx,dy,period){
- if(period===4){
-  for(const v of group)board.delete(key(v.pos));
-  for(const v of group){v.pos=offset(v.pos,dx,dy);board.set(key(v.pos),v)}
-  return true
- }
- const changes=[],from=new Set(),to=new Set();
- for(const v of group)for(let d=0;d<4;d+=period){
-  const k=key(spin(v.pos,d)),dest=spin(offset(v.pos,dx,dy),d),target=key(dest);
-  if(from.has(k)||to.has(target))return false;
-  from.add(k);to.add(target);changes.push([board.get(k),dest])
- }
- for(const k of to)if(board.has(k)&&!from.has(k))return false;
- for(const k of from)board.delete(k);
- for(const [v,pos] of changes){v.pos=pos;board.set(key(pos),v)}
- return true
-}
 function update(dt){
+ if(study?.q.modern&&touch&&!touch.axis&&!touch.soft&&touch.travel<10&&
+    active&&!phase&&!turning&&!dialog&&state==='playing'&&touch.serial===handSerial&&performance.now()-touch.since>=250){
+  touch.soft=true;sonicDrop()
+ }
  // A held finger can start a ready board without dropping the first piece.
  if(touch&&!touch.soft&&canBoost()&&performance.now()-touch.since>=250&&
     ((!touch.axis&&touch.travel<10)||(touch.axis==='along'&&touch.along>0))){
@@ -5793,9 +5711,15 @@ function update(dt){
  return
  }
  if(phase){
- phase.t+=dt;
+ phase.t=run.rushFrame?phase.life:phase.t+dt;
  if(phase.t>=phase.life){
- if(phase.type==='perfect'){
+ if(phase.type==='renew'){
+  cells.clear();events=[];phase=null;dirty=true;
+  if(!next){queue=[randomPiece(),randomPiece(),randomPiece()];next=queue[0]}
+  conduct();updateNear();resumeBoard();
+  relabel(L('新的一轮','Fresh board')+'  ·  '+(run.cycles+1),1200)
+ }
+ else if(phase.type==='perfect'){
   phase=null;trackClock(true);resumeBoard()
  }
  else if(phase.type==='resonance'||phase.type==='clear')settle(phase.pts,phase.combo);
@@ -5844,20 +5768,20 @@ function freezePattern(){
  return {size:N,tiles:Array.from(cells.values(),({pos:[x,y],color,zoned})=>[x,y,color,!!zoned])}
 }
 function frameData(){
- const win=kind==='trial',rush=kind==='rush',date=new Date();
+ const win=kind==='trial',rush=kind==='rush',date=new Date(run.deadlineAt??Date.now());
  const pad=n=>String(n).padStart(2,'0');
  const stamp=date.getFullYear()+'.'+pad(date.getMonth()+1)+'.'+pad(date.getDate())+'  '+[date.getHours(),date.getMinutes(),date.getSeconds()].map(pad).join(':');
- const pattern=win&&run.winningFrame||(!cells.size&&run.lastFrame)||freezePattern();
+ const pattern=run.rushFrame||win&&run.winningFrame||(!cells.size&&run.lastFrame)||freezePattern();
  const name=win?L('20 环达成','20 RINGS'):rush?L('限时冲分','TIME RUSH'):L('禅修模式','ZEN');
- const detail=win?run.finish.grade+'   /   '+timeText(run.finish.ms,true):rush?timeText(run.expired?RUSH_MS:elapsed()):run.deck52?.drill?L('自由练习','PRACTICE'):L('自由创作','FREE PLAY');
+ const detail=win?run.finish.grade+'   /   '+timeText(run.finish.ms,true):rush?timeText(run.expired?RUSH_MS:elapsed())+(run.rushFrame?L('  ·  谐振','  ·  ZONE')+(run.rushGroups?' '+amount(run.rushGroups,'行','row'):''):''):run.deck52?.drill?L('自由练习','PRACTICE'):L('自由创作','FREE PLAY');
  return {pattern,stamp,name,detail,rings:run.rings,lines:run.lines,points:score,count:turns}
 }
 function renderFrame(data){
  const {pattern,stamp,name,detail,rings,lines,points,count}=data;
  const cv=document.createElement('canvas');cv.width=1200;cv.height=1440;
- const c=cv.getContext('2d'),accent=kind==='zen'?'#8ff4d5':kind==='rush'?'#ffb2c8':'#ffda8b';
+ const c=cv.getContext('2d'),accent=run.rushFrame?'#ffe08b':kind==='zen'?'#8ff4d5':kind==='rush'?'#ffb2c8':'#ffda8b';
  const gradient=c.createRadialGradient(600,580,90,600,580,880);
- gradient.addColorStop(0,kind==='zen'?'#22445b':kind==='rush'?'#482f59':'#363b64');
+ gradient.addColorStop(0,run.rushFrame?'#58428c':kind==='zen'?'#22445b':kind==='rush'?'#482f59':'#363b64');
  gradient.addColorStop(1,'#101627');c.fillStyle=gradient;c.fillRect(0,0,1200,1440);
  function border(x,y,w,h,r,col,width){
   c.strokeStyle=col;c.lineWidth=width;c.beginPath();c.roundRect(x,y,w,h,r);c.stroke()
@@ -5889,7 +5813,16 @@ function renderFrame(data){
  for(const [x,y,col,gold] of tiles){
   const u=32*(x-size/2),v=32*(y-size/2);
   block(c,u,v,gold?7:col);
-  if(gold)border(u+1,v+1,30,30,7,'#fff2aa',2)
+  if(gold){
+   c.save();c.translate(u,v);
+   pill54(c,1,1,30,30,6,'#f7a615');
+   pill54(c,2,1.5,28,26,5.5,'#ffcf39');
+   pill54(c,3,2,26,10,5,'#ffe884');
+   border(1.8,1.8,28.4,28.4,5.8,'#fff5b3',1.7);
+   c.translate(16,15);c.rotate(Math.PI/4);
+   c.fillStyle='#ed960c';c.fillRect(-5,-5,10,10);
+   c.fillStyle='#fff7c3';c.fillRect(-3.6,-3.6,7.2,7.2);c.restore()
+  }
  }
  coreTile(c,kind,0,0,64,0,level,true);
  c.restore();
@@ -5919,7 +5852,7 @@ function presentFrame(){
  img.alt=data.name+' · '+score+L(' 分',' points')+' · '+groupText(run.rings,run.lines)+' · '+data.stamp;
  link.download='CoreDrop-'+kind+'-'+data.stamp.replace(/\D/g,'')+'.png';
  link.textContent=L('保存图片','Save PNG');
- $('frameCaption').textContent=zen?L('保存这幅图案，或继续游玩。','Save the pattern or keep playing.'):win?run.news:kind==='zen'?L('禅修结束','Zen complete'):L('时间到 · 本局得分 ','Time up · ')+score.toLocaleString('en-US');
+ $('frameCaption').textContent=zen?L('保存这幅图案，或继续游玩。','Save the pattern or keep playing.'):win?run.news:kind==='zen'?L('禅修结束','Zen complete'):(run.rushFrame?L('谐振定格 · 本局得分 ','Zone finish · '):L('时间到 · 本局得分 ','Time up · '))+score.toLocaleString('en-US');
  $('frameBack').textContent=zen?L('继续游玩','Resume'):L('返回选关','Menu');
  $('frameGo').textContent=zen?L('结束本局','Finish'):win?L('继续无尽','Endless'):L('再来一局','Play again');
  modal.classList.toggle('still',softMotion);
@@ -5960,8 +5893,8 @@ function openDialog(which){
  const summary=perfectCount?'<br><strong>完美清盘 ×'+perfectCount+'</strong>':'';
  const [title,copy,accept]=english?dialogEnglish(which):{
  book:['拼图解密  ·  '+studyDone()+' / '+koans.length,'','继续本题'],
- solved:['解开了 · '+(study?.q.title||''),'<strong>'+(study?.q.theme?study.q.goal:'清盘奖励 +'+PERFECT_BONUS+' 分　总分 '+score)+'</strong><br>用了 '+turns+' 步，转核 '+study?.rotations+' 次。最少转核 '+records[study?.index]+' 次。',study?.index===koans.length-1?'选择关卡':'下一关'],
- retry:[study?.q.theme?'再试一次':!cells.size?'最高 '+run.bestChain+' 连消':'还差 '+cells.size+' 格','<strong>'+study?.q.goal+'</strong><br>'+study?.q.hint,'撤销一步'],
+ solved:['解开了 · '+(study?.q.title||''),'<strong>'+((study?.q.theme||study?.q.technique)?study.q.goal:'清盘奖励 +'+PERFECT_BONUS+' 分　总分 '+score)+'</strong><br>用了 '+turns+' 步，转核 '+study?.rotations+' 次。最少转核 '+records[study?.index]+' 次。',study?.index===koans.length-1?'选择关卡':'下一关'],
+ retry:[(study?.q.theme||study?.q.technique)?'再试一次':!cells.size?'最高 '+run.bestChain+' 连消':'还差 '+cells.size+' 格','<strong>'+study?.q.goal+'</strong><br>'+study?.q.hint,'撤销一步'],
  detail:[kind==='rush'?'限时冲分 · 3 分钟':kind==='trial'?'20 环记录':timedWorld()?'通关记录 · '+worlds[kind].name:'方块图鉴',which==='detail'?(kind==='rush'?rushReport(false):timedWorld()?recordsText():shapeGallery()):'','返回棋盘'],
  help:['玩法说明','','知道了'],
  home:['返回选关？',run.deck52?.drill?'离开将结束练习，本局不记最高分。':'离开将结束本局，最高分会保留。','返回选关'],
@@ -6230,6 +6163,8 @@ function gesturePoint(e,release=false){
   touch=null;
   if(along>0)act('drop','gesture');
   else if(!phase)act('turnCCW','gesture')
+ }else if(release&&study?.q.modern&&!t.axis&&t.travel<10&&!phase&&performance.now()-t.since>=250){
+  touch=null;act('sonic','gesture')
  }else if(release&&!t.axis&&t.travel<10&&!phase&&performance.now()-t.since<250){
   touch=null;act('turn','gesture')
  }
@@ -6393,7 +6328,7 @@ function paintBoard(){
   c.save();c.translate(292,292);c.rotate(k*Math.PI/2);
   for(const sign of [-1,1]){
    const mark=sign*(spanWidth()/2-.5)*sq,run=(spanWidth()/2-3)*sq;
-   if(openPlay54())pill54(c,sign===1?0:-sq-run,-258,run+sq,3.6,1.8,'#70e6eac2');
+   if(openPlay54()||study?.q.modern)pill54(c,sign===1?0:-sq-run,-258,run+sq,3.6,1.8,'#70e6eac2');
    pill54(c,mark-5,-259,10,4,2,'#8ce6eb');oval54(c,mark,-255,2.3,2.8,'#c5faff')
   }
   c.restore()
@@ -6889,10 +6824,15 @@ function tileLayer(t,floating=false){
  if(slide&&src&&(!turning||loose)){
  const u=slide.t/slide.life;
  const f=slide.type==='settle'||(rootedWorld()&&slide.pressFrom)?1-u*u*(3-2*u):(1-u)**3;
- if(slide.type==='settle'&&v.bend53){
-  const p=clamp((u-.5)*2,0,1),q=clamp(u*2,0,1);
-  const [a,b]=v.bend53,m=q*q*(3-2*q),n=p*p*(3-2*p);
-  x=src[0]+(a-src[0])*m+(x-a)*n;y=src[1]+(b-src[1])*m+(y-b)*n
+ if(slide.type==='settle'&&v.route){
+  const at=(1-f)*v.routeFrames;
+  let last=src;
+  for(const m of v.route){
+   if(at>=m.frame){last=m.pos;continue}
+   const q=Math.max(0,at-m.frame+1);
+   last=[last[0]+(m.pos[0]-last[0])*q,last[1]+(m.pos[1]-last[1])*q];break
+  }
+  [x,y]=last
  }else{x+=(src[0]-x)*f;y+=(src[1]-y)*f}
  }
  if(seal&&seal.origins.has(k)){
@@ -6901,6 +6841,11 @@ function tileLayer(t,floating=false){
  }
  const yy=xy(y)+(loose&&!slide&&!softMotion?.88*Math.sin(t*.002+x+y):0);
  g.save();g.translate(xy(x),yy);softenImpact(lock,k);
+ if(phase?.type==='renew'){
+  const u=clamp(phase.t/phase.life*1.55-(softMotion?0:.55*(1-radius(v.pos)/(N/2-1))),0,1);
+  g.globalAlpha=1-u;
+  if(!softMotion){g.translate(16,16);g.scale(1-u*u,1-u*u);g.translate(-16,-16)}
+ }
  if(phase?.type==='clear'&&phase.sets.hit.has(k)&&!phase.shielded?.has(k)){
   const u=phase.t/phase.life;
   if(plainWorld()){
@@ -7449,6 +7394,7 @@ function landingDetail(){
  c.drawImage(g.canvas,20+s*left,20+s*top,s*cols,s*rows,0,0,cv.width,cv.height)
 }
 function draw(t){
+ if(run.rushFrame)return; // Keep Zone on screen during the final scoring ticks.
  const pending=turning?.inputs?.find(k=>k==='cw'||k==='ccw')||
   (openPlay54()&&run.plan52&&phase?(run.plan52===1?'cw':'ccw'):'');
  if(($('arena').dataset.buffer||'')!==pending)$('arena').dataset.buffer=pending;
@@ -7668,7 +7614,7 @@ function beginPractice(replay=false){
  $('overlay').hidden=true;dialog=null;touch=null;pressed=queued=null;
  $('arena').classList.add('practising');
  $('arena').classList.toggle('studying',kind==='puzzle');
- N=20;mid=9.5;level=0;
+ N=startingSize();mid=(N-1)/2;level=0;
  if(kind==='puzzle'&&!replay){
   Object.assign(coach,{livePuzzle:true,title:L('第 1 题 · 转境',"Puzzle 1 · Pivot"),steps:[
    ['cw',L('按 D 把缺口转到右侧，转核不耗步数',"Press D to turn the gap right for free"),L('点右下方核箭头，转动不耗步数',"Tap the clockwise square arrow for a free turn"),L('转核不耗步数',"Free core turns")]
@@ -7679,7 +7625,9 @@ function beginPractice(replay=false){
  const lesson=makePractice(kind);
  Object.assign(coach,lesson);
  traces=new Map((lesson.traces||[]).map(p=>[key(p),p]));netDistance=new Map();
- cells=new Map(lesson.board.map(([x,y,color,extra])=>[key([x,y]),{pos:[x,y],color,...extra}]));
+ cells=new Map(lesson.board.map(([x,y,color,extra])=>{
+  const pos=lessonPoint(x,y);return [key(pos),{pos,color,...extra}]
+ }));
  active=lesson.active;next=lesson.queue[0];queue=lesson.queue.slice();
  held=lesson.held||null;canHold=true;
  run=emptyRun();
@@ -7844,8 +7792,9 @@ function practiceFocus(t){
  const l=Math.min(...xs),r=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
  if(coach.livePuzzle)outline(8,8,4,1);
  if(base52()&&active.id===2){
-  if(face===0)outline(8,8,1,4);
-  else outline(8,8,4,1)
+  const start=N/2-2;
+  if(face===0)outline(start,start,1,4);
+  else outline(start,start,4,1)
  }
  if(a==='plus'||a==='minus'){
   const d=a==='plus'?1:-1;
@@ -7893,7 +7842,9 @@ $('guideSkip').onclick=()=>practiceAction('skip');
 $('guideReplay').onclick=()=>beginPractice(true);
 setupLobby();
 wireLanguage();
-if(location.hash==='#clear')enterWorld('zen',{numbers:[],seed:84610,drill:L('消除试手','All Clear'),clearDemo:true});
+if(location.hash==='#skills')enterWorld('puzzle',{skills:true});
+else if(location.hash==='#clear')enterWorld('zen',{numbers:[],seed:84610,drill:L('消除试手','All Clear'),clearDemo:true});
+else if(location.hash==='#rim'||location.hash==='#expand')enterWorld('zen',{numbers:[],seed:84610,drill:L('边界试手','Border practice'),rimDemo:true});
 else if(location.hash==='#bridge')enterWorld('zen',{numbers:[],seed:84610,drill:L('穿核试手','Core Line'),bridgeDemo:true});
 else if(location.hash==='#zone')enterWorld('zen',{numbers:[],seed:84610,drill:L('五行谐振',"Five-row Zone"),zone53:true});
 else if(location.hash==='#double')enterWorld('zen',{numbers:[],seed:84610,example:true,drill:L('双环试手',"Double Ring")});
