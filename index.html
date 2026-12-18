@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1b1d35">
-<title>四面八方 · CORE DROP · Beta 2026.12.18.3</title>
+<title>四面八方 · CORE DROP · Beta 2026.12.18.4</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--ink:#152849;--paper:#fff9e7;--u:min(.0865vw,.128vh,1.25px);--u:min(.0865vw,.128svh,1.25px)}
@@ -1775,7 +1775,7 @@ html:lang(en) #arena #copy .raceRow{font-size:.9em}
 <canvas id="land" aria-hidden="true"></canvas>
 <section id="lobby" aria-label="四面八方，选择世界">
  <canvas id="brand" role="img" width="124" height="52" aria-label="四面八方 CORE DROP，四面来块，围绕核心旋转"></canvas>
- <h1><b>Beta</b><time datetime="2026-12-18">2026.12.18.3</time><button class="language" type="button"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.3" ry="9.6"/><path d="M2 12h20"/></svg><span lang="en">English</span></button></h1>
+ <h1><b>Beta</b><time datetime="2026-12-18">2026.12.18.4</time><button class="language" type="button"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.3" ry="9.6"/><path d="M2 12h20"/></svg><span lang="en">English</span></button></h1>
  <div id="entries"></div>
  <div id="footnote"><span>← →</span> 选择　 <span>ENTER</span> 进入</div>
 </section>
@@ -1896,7 +1896,7 @@ const amount=(n,zh,en)=>english?enCount(n,en):n+' '+zh;
 const leftCount=(n,zh,en)=>english?enCount(n,en)+' left':(zh==='手'?'余 ':'还差 ')+n+' '+zh;
 const groupCounts=(r,l)=>amount(r,'环','ring')+' · '+amount(l,'线','line');
 const resultStats=r=>english?enCount(r.turns,'move')+' · '+groupCounts(r.rings,r.lines):r.turns+' 手　'+r.rings+' 环　'+r.lines+' 线';
-const drillName=d=>d.guardDemo?L('穿核护环','Ring Guard'):d.clearDemo?L('消除试手','All Clear'):d.zone53?L('五行谐振','Five-row Zone'):d.example?L('双环试手','Two Rings'):d.seven?L('七手开局','Opening'):d.drill;
+const drillName=d=>d.layerDemo?L('下沉试手','Row shift'):d.guardDemo?L('穿核护环','Ring Guard'):d.clearDemo?L('消除试手','All Clear'):d.zone53?L('五行谐振','Five-row Zone'):d.example?L('双环试手','Two Rings'):d.seven?L('七手开局','Opening'):d.drill;
 function dialogEnglish(which){
  const q=study?.q,rot=study?.rotations;
  const summary=perfectCount?'<br><strong>All clear ×'+perfectCount+'</strong>':'';
@@ -1936,7 +1936,6 @@ function applyLabels(){
  document.title=L('四面八方 · ','')+'CORE DROP · Beta '+document.querySelector('#lobby time').textContent;
  for(const render of localeLabels)render();
 
- $('tryZone').firstElementChild.textContent=L('谐振试手 ↗','Try Zone ↗');
  for(const b of all('.language')){
   const text=b.querySelector('span');
   text.lang=L('en','zh-CN');
@@ -2759,7 +2758,7 @@ function paintPostcard(cv,id){
  cv.parentElement.appendChild(render)
 }
 function worldCopy(){return {
- trial:{name:L('快速游玩',"Quick Play"),stages:[L('基础挑战',"Classic")],rules:L('转动核心带动整座积木。每格独立向心补位，速度随圈数提高。棋盘固定为 22 × 22。',"Turn the core to rotate the stack. Tiles settle individually. Speed rises with each ring on a fixed 22 × 22 board.")},
+ trial:{name:L('快速游玩',"Quick Play"),stages:[L('基础挑战',"Classic")],rules:L('转动核心带动整座积木。消一环，外排向内移一格。速度随圈数提高。棋盘固定为 22 × 22。',"Turn the core to rotate the stack. Each ring shifts outer rows in by one. Speed rises with each ring on a fixed 22 × 22 board.")},
  rush:{name:L('限时冲分',"Time Rush"),stages:[L('限时冲分',"Time Rush")],rules:L('三分钟内尽可能多得分。',"Score as much as you can in three minutes.")},
  zen:{name:L('禅修模式',"Zen"),stages:[L('无限拼搭',"Endless")],rules:L('恒速，不限时。满盘后自动清空，保留分数继续。',"Play at a steady pace. A full board empties automatically and your score carries over.")},
  puzzle:{name:L('拼图解密',"Puzzles"),stages:[L('拼图解密',"Puzzles")],rules:L('在规定步数内清空棋盘。',"Clear the board within the move limit.")},
@@ -3020,7 +3019,7 @@ koans.push(...[
  ].map(q=>({...q,pack:'chain'}))
 })());
 for(const [id] of chapters)koans.push(...themedStudies.filter(q=>q.theme===id));
-// Skills use the same lanes, far edge, spins and per-cell fall as open play.
+// Skills use the same lanes, far edge, spins and row shifts as open play.
 // Coordinates here are for the 20x20 puzzle board. The core is not a tile.
 const skillStudies=(()=>{
  const row=(y,...xs)=>xs.map(x=>[x,y,3]);
@@ -3039,9 +3038,10 @@ const skillStudies=(()=>{
  }
  const two=[...shell(0),...shell(1)];
  const cascade=without(two,...row(7,9,10),...row(8,9,10),...row(9,11,12),...row(10,11,12));
- const finale=[...without([...two,...shell(2)],...row(8,8),...row(6,8,9,10,11),
-  ...row(12,9,10),...row(13,9,10),...row(9,6,7),...row(10,6,7)),
-  ...bar(6,8,15),...bar(5,8,11),...row(7,7)];
+ // The left end of the I survives the first ring. It becomes the missing
+ // upper-left corner of the second ring, then the last two layers follow.
+ const finale=without([...two,...shell(2),...shell(3)],...row(8,8,9,10),...row(7,8),
+  ...row(13,9,10),...row(14,9,10),...row(9,5,6),...row(10,5,6));
  return [
   {title:'穿针',goal:'转核穿线，一手清盘',board:through,pieces:[[2,3]],needCore:true,
    hint:'核心能接通两格。左转核心，把上方缺口转向左边，再把长条旋平。',
@@ -3063,10 +3063,10 @@ const skillStudies=(()=>{
    hint:'左肩被挡住了。先顺旋让尖端朝右，瞬贴进槽，再顺旋一次嵌入左肩，原地落定。',
    en:['Keyhole','Clear two lines with a full T-Spin','Point the T right. Sonic drop into the slot and rotate clockwise again to tuck under the ledge. Lock in place.'],
    solution:['turn','sonic','turn','drop']},
-  {title:'回澜',goal:'三手引出四连消并清盘',board:finale,pieces:[[2,0],[3,2],[3,2]],minChain:4,
-   hint:'暂存长条。方块先补下沿，左转核心再补一面。右转还原，让长条补顶部长线左端，触发三次接力成环。',
-   en:['Tide','Chain four clears in three moves','Hold the I. Fill the bottom gap, turn the core left and fill again. Turn it back and finish the top line at its left end to trigger three rings.'],
-   solution:['hold','drop','ccw','drop','cw','minus','minus','minus','minus','drop']}
+  {title:'回澜',goal:'三手引出四连消并清盘',board:finale,pieces:[[2,3],[3,2],[3,2]],minChain:4,
+   hint:'暂存长条。方块先补下沿，左转核心再补一面，右转还原。把左来的长条顺旋、上移一格。三格封住内环，留在左边的一格会补上下一环的角。',
+   en:['Tide','Chain four clears in three moves','Hold the I. Drop the O, turn the core left and drop again. Turn the core back. Rotate the I clockwise and move it up once. Three cells finish the ring. The fourth becomes the next corner.'],
+   solution:['hold','drop','ccw','drop','cw','turn','minus','drop']}
  ].map(q=>({...q,limit:q.pieces.length,modern:true,pack:'skills'}))
 })();
 koans.splice(9,0,...skillStudies);
@@ -3593,7 +3593,13 @@ function boardGuide(){
  const guard=base52()&&!study?'<span class="section">'+L(
   '穿核护环　穿核消线时，贴着核心的砖若沿内环两边都还有砖，就会亮起金框并留下。每格额外加 '+GUARD_BONUS+' 分。内环已满时环线齐消，谐振中照常封金。',
   'Ring Guard · On a line through the core, a tile touching the core stays if both neighbours along the inner ring will remain. Each gold outline earns '+GUARD_BONUS+' extra points. A full ring clears with the line. Zone still turns the whole line gold.')+'</span>':'';
- const falls=(base52()||study?.q.modern||kind==='gold'&&!study)?
+ const falls=rowFall()?'<span class="section">'+L(
+  '消一环，四面外排向内移一格，缺口跟着走。消长线，只移消掉的那一段外侧。谐振爆发按金边实际位置下沉。同一层不重复移动。',
+  'Each ring shifts the outer rows in by one, gaps included. Lines pull only their cleared span. Zone uses the final gold edges. A shared layer moves just once.')+'</span><span class="section">'+L(
+  '两面同时收拢时，孤角斜进，只连一边就跟着走，两边都连则拐角留在原处。争同一格时，长段优先，等长取从角顺时针出发的那一边。',
+  'When both sides move, a lone corner moves diagonally. A corner joined on one side follows it, or stays if joined on both. The longer run wins a shared slot. Ties go clockwise from the corner.')+'</span><span class="section">'+L(
+  '缺口能沿上下左右通到外缘就保留。新封死的洞，只让正外侧的砖段向内让位，双箭头提示方向。谐振释放也照顾最内圈的死洞。能连消时先连消。',
+  'Gaps with a path to the rim stay open. For a newly sealed hole, only the strip directly outside it can shift in further. Double arrows show the push. Zone also frees trapped inner gaps. Chains take priority.')+'</span>':kind==='gold'&&!study?
   '<span class="section">'+L('消除后每格独立补位，面上直落，角上优先斜落，每一步重新找支撑。谐振爆发后，还能沿空侧绕过支点，滑到更内一圈。','After a clear each tile falls on its own. Faces move straight in, corners prefer diagonals. After a Zone burst, tiles can also slip around a support into a lower ring.')+'</span>':'';
  const edge=kind==='zen'?L('满盘后自动清空，分数和暂存保留。','A full board resets automatically. Keep your score and Hold.'):L('消除后红色边带仍有积木，游戏结束。','The game ends if a tile remains on the red border after clears.');
  const space=base52()?L('棋盘固定为 22 × 22。','The board stays at 22 × 22. '):'';
@@ -3614,7 +3620,7 @@ function guideText(mobile){
  if(study?.q.modern){
   const q=study.q;
   return '<em>'+studyLabel(q)+' '+studyNo(q)+' · '+q.title+'</em>'+q.goal+
-   item(L('规则','Rules'),q.technique?L('最后一次旋转必须在落点完成。消掉两线即可，允许留下余砖。','Rotate into the final position and lock without moving. Clear two lines. Leftover tiles are fine.'):L('每格独立向心补位，接着成环或成线就会连消。清空盘面并满足目标即可过关。','Tiles settle independently toward the core. A new ring or line starts a chain. Meet the goal and clear the board.'))+
+   item(L('规则','Rules'),q.technique?L('最后一次旋转必须在落点完成。消掉两线即可，允许留下余砖。','Rotate into the final position and lock without moving. Clear two lines. Leftover tiles are fine.'):L('外排按消掉的层数向内平移，缺口也会跟着移动。再次成环或成线就会连消。清空盘面并满足目标即可过关。','Rows shift inward by the number of cleared layers, keeping their gaps. A new ring or line starts a chain. Meet the goal and clear the board.'))+
    item(L('瞬贴','Sonic drop'),sonicHint(mobile))+item(L('操作','Controls'),controls)
  }
  if(study)return '<em>'+studyLabel(study.q)+' '+studyNo(study.q)+' · '+study.q.title+'</em>'+study.q.goal+L('。不限时，每次落定算一步。转核、移动和暂存不耗步数。',". Take your time. Only locking a piece counts as a move. You can move, rotate the core and use Hold for free. ")+(study.q.theme?item(worlds[kind].name,worlds[kind].rules+(kind==='gold'?L('本章中，连着核心的金币位置固定。',' In these puzzles, coins connected to the core stay put.'):'')+L('本题作用范围固定。'," The field size stays fixed in this puzzle.")):study.q.minChain?L('一次落定后连续消除 ',"Clear the board with a chain of ")+study.q.minChain+L(' 次并清盘。'," clears from one drop."):L('清空棋盘即可过关。',"Clear the board to solve the puzzle."))+item(L('操作',"Controls"),controls+(mobile?L('点顶部撤销键可退一步。'," Tap Undo at the top to go back one move."):L('U 撤销，B 选关，暂停后可重做。'," Press U to undo, B to choose a puzzle. Pause to restart.")));
@@ -3808,7 +3814,11 @@ function drawSkillPose(c,zone,index,f){
  c.restore()
 }
 function showHelpPage(index){
- $('tryZone').hidden=true;$('guideReplay').hidden=false;
+ const layers=index===1&&!study&&base52();
+ const trialLink=$('tryZone');
+ trialLink.href=layers?'#layers':'#zone';
+ trialLink.firstElementChild.textContent=layers?L('下沉试手 ↗','Try a shift ↗'):L('谐振试手 ↗','Try Zone ↗');
+ trialLink.hidden=!layers;$('guideReplay').hidden=layers;
  const mobile=getComputedStyle(document.querySelector('.mobile')).display!=='none';
  const nav=$('helpNav');
  const labels=study?[L('本关提示',"Hint"),L('棋盘指南',"Board"),L('解谜规则',"Rules")]:[L('玩法规则',"Rules"),L('棋盘指南',"Board"),L('方块图鉴',"Pieces"),L('技巧',"Tips")];
@@ -4428,6 +4438,21 @@ function init(start=false,deck=null){
   }));
   active=piece(2,0,pieceColors[2]);
   bag=makeBag(new Set([2]));queue=[randomPiece(),randomPiece(),randomPiece()];
+  next=queue[0];conduct();updateNear()
+ }else if(run.deck52?.layerDemo){
+  // A three-cell opening above the ring travels with the row. Turn the
+  // remaining two-cell gap from the right to the top to take the next O.
+  cells.clear();zoneMeter=0;
+  for(let x=8;x<=11;x++)for(let y=8;y<=11;y++){
+   if((x===8||x===11||y===8||y===11)&&!(y===11&&(x===9||x===10)))put(x,y,3)
+  }
+  for(let x=7;x<=11;x++)put(x,7,4);
+  for(let x=7;x<=10;x++)put(x,5,1);
+  put(7,6,1);
+  for(const y of [9,10])put(7,y,4);
+  for(const x of [8,11])put(x,12,5);
+  active=piece(3,2,pieceColors[3],2);
+  bag=makeBag(new Set([3]));queue=[piece(3,0,pieceColors[3],2),randomPiece(),randomPiece()];
   next=queue[0];conduct();updateNear()
  }else if(run.deck52?.bridgeDemo||run.deck52?.guardDemo){
   // Six tiles, four incoming squares and the two virtual centre cells.
@@ -5613,6 +5638,172 @@ function resolveInward(source,boost=false){
  for(const v of out.values())if(v.route)v.routeFrames=frame;
  return out
 }
+// A ring is four face rows at the same depth. A physical line also moves
+// its wings, but only across the columns it actually cleared. Gold sides
+// use the layer they occupied after folding, not their scored source width.
+function cutLayers(sets,burst){
+ const cuts=new Map();
+ function layer(r){
+  if(!cuts.has(r))cuts.set(r,{faces:0,spans:[]});
+  return cuts.get(r)
+ }
+ for(const r of sets.bands)layer(r).faces=15;
+ for(const row of sets.rows){
+  const horizontal=row[1]===row[0]+1;
+  const fixed=horizontal?Math.floor(row[0]/N):row[0]%N;
+  const dir=horizontal?(fixed<mid?0:2):(fixed<mid?3:1);
+  const depth=Math.floor(Math.abs(fixed-mid)),cut=layer(depth);
+  if(burst&&depth){cut.faces|=1<<dir;continue}
+  const span=new Set(row.filter(k=>sets.hit.has(k)));
+  const stride=horizontal?1:N;
+  for(const sign of [-1,1]){
+   let k=sign<0?row[0]:row.at(-1);
+   for(let n=0;n<laneStart()&&sets.hit.has(k+sign*stride);n++)span.add(k+=sign*stride)
+  }
+  cut.spans[dir]={fixed,span}
+ }
+ // Closing the outermost cut first leaves all inner cut coordinates intact.
+ return [...cuts].sort(([a],[b])=>b-a)
+}
+// Only edge-connected air is open. Test four neighbours (no diagonal
+// passages through touching corners). The core is a wall, not a vacancy.
+function trappedAir(board){
+ const air=new Set(),edge=new Set();
+ for(const [r,ring] of paths().rings.entries()){
+  for(const k of ring)if(!board.has(k))(r===N/2-1?edge:air).add(k)
+ }
+ // 'air' excludes the whole rim, so ±1 cannot wrap into a new cell.
+ for(const k of edge)for(const d of [1,-1,N,-N])if(air.delete(k+d))edge.add(k+d);
+ return air
+}
+function ventPockets(board,source,frame,burst){
+ // Do not take a planned clear away from the player. Check again after it.
+ if(!board.size||fullSets(board).hit.size)return frame;
+ const trapped=trappedAir(board);
+ if(!trapped.size)return frame;
+ const old=trappedAir(source);
+ // A pinched opening, or a pocket on the first ring. Old holes elsewhere
+ // are not a reason to change the stack. Only these original air cells
+ // may ever be filled, and a lane stops as soon as the air is reachable.
+ const targets=new Set(),inner=paths().rings[1];
+ for(const k of trapped){
+  // An existing hole can travel with its enclosing row. Trace it
+  // back with the adjacent wall, even when its new slot used to be solid.
+  const carried=old.size&&[1,-1,N,-N].some(d=>{
+   const wall=board.get(k+d);
+   return wall&&old.has(key(wall.from)-d)
+  });
+  if((burst&&inner.includes(k))||(!old.has(k)&&!carried))targets.add(k)
+ }
+ let closed=trapped;
+ while(targets.size){
+  const shifts=[];
+  for(const k of targets){
+   if(!closed.has(k))continue;
+   const x=k%N-mid,y=Math.floor(k/N)-mid,ax=Math.abs(x),ay=Math.abs(y);
+   // Outward rays never cross. A diagonal corner uses the face that
+   // starts there clockwise (NW -> top, NE -> right, etc.).
+   const d=ax>ay||ax===ay&&x*y<0?Math.sign(x):Math.sign(y)*N;
+   const count=N/2-.5-Math.max(ax,ay);
+   let n=0;
+   while(n<count&&board.has(k+(n+1)*d))n++;
+   if(n&&(n===count||!closed.has(k+(n+1)*d)))shifts.push({k,d,n})
+  }
+  if(!shifts.length)break;
+  frame++;
+  for(const {k,d,n} of shifts){
+   targets.delete(k);
+   for(let i=0;i<n;i++){
+    const dest=k+i*d,v=board.get(dest+d);
+    v.pos=[dest%N,Math.floor(dest/N)];
+    (v.route??=[]).push({frame,pos:v.pos,vent:true});
+    board.set(dest,v)
+   }
+   board.delete(k+n*d)
+  }
+  if(!targets.size||fullSets(board).hit.size)break;
+  closed=trappedAir(board)
+ }
+ return frame
+}
+function shiftLayers(source,sets,burst=false){
+ let board=new Map();
+ for(const [k,old] of source){
+  const v={...old,from:old.pos};delete v.glideFrom;delete v.route;delete v.routeFrames;
+  board.set(k,v)
+ }
+ let frame=0;
+ for(const [depth,{faces,spans}] of cutLayers(sets,burst)){
+  const claims=new Map(),moving=new Map();
+  function reach(dir,radial,x,y){
+   if(radial&&(faces&(1<<dir)))return true;
+   const s=spans[dir];
+   return s&&s.span.has(dir%2?y*N+s.fixed:s.fixed*N+x)
+  }
+  // Keep the longer straight run together at a contested corner. On a
+  // tie the arm extending clockwise from the corner wins in all rotations.
+  function runLength(m){
+   const [x,y]=m.v.pos,r=radius(m.v.pos);
+   let n=1;
+   for(const d of [-1,1]){
+    for(let i=1;i<N;i++){
+     const p=[x+d*i*m.dy,y+d*i*m.dx];
+     if(!inBounds(p)||radius(p)!==r||!board.has(key(p)))break;
+     n++
+    }
+   }
+   return n
+  }
+  for(const [k,v] of board){
+   const [x,y]=v.pos,ax=Math.abs(x-mid),ay=Math.abs(y-mid);
+   const i=Math.sign(mid-x),j=Math.sign(mid-y);
+   let dx=ax>depth+.5&&reach(i>0?3:1,ax>=ay,x,y)?i:0;
+   let dy=ay>depth+.5&&reach(j>0?0:2,ay>=ax,x,y)?j:0;
+   if(!dx&&!dy)continue;
+   if(dx&&dy){
+    if(ax>ay)dy=0;
+    else if(ay>ax)dx=0;
+    else{
+     // A shared tip follows its one connected arm. A solid elbow
+     // stays hinged while the arms compete. A lone tip moves diagonally.
+     const row=board.has(k+i),col=board.has(k+j*N);
+     if(row&&col)continue;
+     if(row)dx=0;
+     if(col)dy=0
+    }
+   }
+   const p=[x+dx,y+dy];
+   if(!inBounds(p)||!radius(p))continue;
+   const dest=key(p),prev=claims.get(dest);
+   const m={k,v,p,dx,dy,dest,turn:(x-mid)*dy-(y-mid)*dx};
+   if(prev){
+    const diff=runLength(m)-runLength(prev);
+    if(diff<0||(!diff&&m.turn>prev.turn))continue
+   }
+   claims.set(dest,m)
+  }
+  for(const m of claims.values())moving.set(m.k,m);
+  // Occupied destinations work only if the entire column moves. Every
+  // dependency is strictly closer to the core, so cycles are impossible.
+  function moves(m){
+   if(!m)return false;
+   return m.ok??=(!board.has(m.dest)||moves(moving.get(m.dest)))
+  }
+  const next=new Map();
+  for(const [k,v] of board){
+   const m=moving.get(k);
+   if(!moves(m)){next.set(k,v);continue}
+   v.pos=m.p;(v.route??=[]).push({frame:frame+1,pos:m.p});
+   next.set(m.dest,v)
+  }
+  if([...moving.values()].some(m=>m.ok))frame++;
+  board=next
+ }
+ if(frame||burst)frame=ventPockets(board,source,frame,burst);
+ for(const v of board.values())if(v.route)v.routeFrames=frame;
+ return board
+}
+const rowFall=()=>base52()||!!study?.q.modern;
 // Standard, non-zone rules only. Copy tile records so line pulls and all
 // subsequent waves may update the preview without touching the live game.
 function simulateAfter52(input){
@@ -5624,7 +5815,7 @@ function simulateAfter52(input){
   const pts=[];
   for(const k of sets.hit){pts.push(board.get(k).pos);board.delete(k)}
   steps.push({rings:sets.rings,lines:sets.lines,bands:[...sets.bands],removed:pts.length,guarded:sets.guarded.size});
-  board=resolveInward(board)
+  board=shiftLayers(board,sets)
  }
  return {board,steps}
 }
@@ -5638,7 +5829,7 @@ function feedWave54(pts,shielded){
  }
  return border
 }
-// Remove only gold on a burst. Give the remaining tiles a bonus inward slide.
+// A burst removes only the current gold geometry. Ordinary chains follow.
 function collapse(pts,source){
  let shift=null,border=null;
  for(const pos of pts){
@@ -5653,7 +5844,8 @@ function collapse(pts,source){
   }
   if(source.multi54||source.fromZone&&source.combo)border=feedWave54(pts,source.shielded);
   shift=drawIn(pts,source.sets);
- }else if((!study||study.q.modern||kind==='gold')&&kind!=='gravity')cells=resolveInward(cells,!!source.fromZone);
+ }else if(rowFall())cells=shiftLayers(cells,source.sets,source.fromZone);
+ else if(kind==='gold')cells=resolveInward(cells,!!source.fromZone);
  else if(!source.rings)closeLineGaps(pts);
  else if(kind==='gravity')settleGravity();
  else compact();
@@ -7101,6 +7293,39 @@ function cueMix53(t,start){
  const z=clamp((t-start-110)/110,0,1);
  return z*z*(3-2*z)
 }
+// Preview the exceptional motion only. During Zone the question is
+// "release now", without the unlocked piece. Use the live resolver on a copy.
+let ventCue=null;
+function ventArrows(board,sets,landing,burst){
+ const rest=new Map(board);
+ if(landing)for(const pos of landing.pts)rest.set(key(pos),{pos});
+ for(const k of sets.hit)rest.delete(k);
+ const arrows=[];
+ for(const v of shiftLayers(rest,sets,burst).values()){
+  const j=v.route?.findIndex(m=>m.vent)??-1;
+  if(j<0)continue;
+  const [x,y]=j?v.route[j-1].pos:v.from,[u,w]=v.route[j].pos;
+  arrows.push({pos:v.from,angle:Math.atan2(w-y,u-x)})
+ }
+ return arrows
+}
+function drawVentCue(){
+ if(!base52()||!active||coach||phase||turning)return;
+ if(zoneActive?(!zoneTiles||events.some(e=>e.type==='sealed')):!cue53?.amount)return;
+ const p=zoneActive?null:cue53.prediction;
+ if(ventCue?.board!==cells||ventCue.size!==cells.size||ventCue.prediction!==p){
+  const arrows=ventArrows(cells,zoneActive?goldGeometry(cells):p.clear,p?.landing,zoneActive);
+  ventCue={board:cells,size:cells.size,prediction:p,arrows}
+ }
+ for(const {pos:[x,y],angle} of ventCue.arrows){
+  g.save();g.globalAlpha=zoneActive?1:cue53.amount;
+  g.translate(xy(x)+16,xy(y)+16);g.rotate(angle);
+  g.lineCap=g.lineJoin='round';g.beginPath();
+  for(const i of [-7,2]){g.moveTo(i,-6);g.lineTo(i+5,0);g.lineTo(i,6)}
+  g.strokeStyle='#102744da';g.lineWidth=6;g.stroke();
+  g.strokeStyle='#c1fff3';g.lineWidth=3;g.stroke();g.restore()
+ }
+}
 function markGuard(guarded,opacity){
  if(!guarded?.size||opacity<=0)return;
  g.save();g.globalAlpha=opacity;
@@ -7178,6 +7403,14 @@ function forecast(t){
  }
  if(run.deck52?.guardDemo&&turns===1&&c?.perfect&&c.ringsDone){
   text=getComputedStyle(document.querySelector('.mobile')).display!=='none'?L('向上快滑 · 补环清盘','Flick up · Ring & all clear'):L('按空格 · 补环清盘','Space · Ring & all clear')
+ }
+ if(run.deck52?.layerDemo&&turns<2&&active.id===3){
+  const phone=getComputedStyle(document.querySelector('.mobile')).display!=='none';
+  if(!turns&&c?.ringsDone)text=phone?L('向上快滑 · 看顶部三格凹口','Flick up · Watch the top gap'):L('空格 · 看顶部三格凹口','Space · Watch the top gap');
+  if(turns===1&&run.rings===1){
+   if(!face)text=phone?L('左转核心 · 把右侧缺口转上来','Turn core left · Gap to top'):L('按 A · 把右侧缺口转上来','A · Turn the right gap up');
+   else if(c?.ringsDone)text=phone?L('向下快滑 · 再补一环','Flick down · Close the ring'):L('空格 · 再补一环','Space · Close the ring')
+  }
  }
  if(run.deck52?.zone53&&turns<4){
   const phone=getComputedStyle(document.querySelector('.mobile')).display!=='none';
@@ -7543,6 +7776,7 @@ function draw(t){
  if(!zoneActive&&!chainResize&&!phase)drawZoneOverlay(t);
  if(phase?.pressFrom)drawPressure(phase,t,phase.t/phase.life);
  if(active&&!turning&&!phase&&(!coach||coach.steps[coach.index]?.[0]==='drop'))forecast(t);
+ drawVentCue();
  if(active){
  const enter=events.find(e=>e.type==='enter');
  g.save();
@@ -7952,6 +8186,7 @@ else if(location.hash==='#clear')enterWorld('zen',{numbers:[],seed:84610,drill:L
 else if(location.hash==='#rim'||location.hash==='#expand')enterWorld('zen',{numbers:[],seed:84610,drill:L('边界试手','Border practice'),rimDemo:true});
 else if(location.hash==='#bridge')enterWorld('zen',{numbers:[],seed:84610,drill:L('穿核试手','Core Line'),bridgeDemo:true});
 else if(location.hash==='#guard')enterWorld('zen',{numbers:[],seed:84610,drill:L('穿核护环','Ring Guard'),guardDemo:true});
+else if(location.hash==='#layers')enterWorld('zen',{numbers:[],seed:1268,drill:L('下沉试手','Row shift'),layerDemo:true});
 else if(location.hash==='#zone')enterWorld('zen',{numbers:[],seed:84610,drill:L('五行谐振',"Five-row Zone"),zone53:true});
 else if(location.hash==='#double')enterWorld('zen',{numbers:[],seed:84610,example:true,drill:L('双环试手',"Double Ring")});
 else if(location.hash==='#seven')enterWorld('zen',{numbers:[],seed:84610,seven:true,drill:L('七手开局',"Opening Moves")});
