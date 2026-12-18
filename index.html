@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1b1d35">
-<title>四面八方 · CORE DROP · Beta 2026.12.18.1</title>
+<title>四面八方 · CORE DROP · Beta 2026.12.18.3</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--ink:#152849;--paper:#fff9e7;--u:min(.0865vw,.128vh,1.25px);--u:min(.0865vw,.128svh,1.25px)}
@@ -1489,6 +1489,12 @@ body{background:#1b1d35}
 #arena[data-world=rush] #goalTrack i{background:linear-gradient(90deg,#ff7196,#ffbcaa);transition:width 1s linear}
 #arena[data-world=rush][data-play=ready] #goalTrack i{transition:none}
 #arena[data-world=rush].lastTen #goalTrack i{background:#ff7386}
+#arena[data-world=rush].rushFrozen:not(.practising) :is(#mobileStat,#modeText){color:#ffe497}
+#arena[data-world=rush].rushFrozen:not(.practising) :is(#mobileStat,#modeText)::before{
+ content:'';display:inline-block;width:.16em;height:.65em;border-inline:.15em solid currentColor;
+ box-sizing:content-box;vertical-align:.02em;margin-right:.26em
+}
+#arena[data-world=rush].rushFrozen #goalTrack i{background:#ffe497;transition:none}
 #lobby #brand{width:536em;aspect-ratio:350/95;height:auto}
 #lobby h1{margin:.18em 0 1.15em}
 @media(max-aspect-ratio:11/10){
@@ -1742,6 +1748,13 @@ html:lang(en) #arena #copy .raceRow{font-size:.9em}
 #keepsake #frameGo{color:#40280d;background:#ffd271;border-color:#ffe8b1}
 #keepsake :is(button,a):active{filter:brightness(.84)}
 #keepsake p{font:600 clamp(13px,3.4vw,16px)/1.45 system-ui;margin:0;color:#cad8ee}
+#keepsake.hasViews img{width:min(100%,calc((100dvh - 194px) * .83333),610px)}
+#keepsake #frameInfo{display:grid;justify-items:center;gap:8px;align-self:center;width:min(100%,490px)}
+#keepsake #frameViews:not([hidden]){display:flex;gap:3px;padding:3px;border-radius:14px;background:#1e2844;border:1px solid #435071;width:min(100%,320px)}
+#keepsake #frameViews button{font-size:14px;min-height:36px;background:transparent;border:0;box-shadow:none;border-radius:10px;padding:4px;color:#ccd5ee}
+#keepsake #frameViews #frameZone[aria-pressed=true]{color:#503810;background:#ffe398}
+#keepsake #frameViews #frameFinal[aria-pressed=true]{color:#4a2844;background:#ffcade}
+#keepsake #frameSave[aria-disabled=true]{pointer-events:none;opacity:.55}
 #keepsake[open]:not(.still) img{animation:mountFrame .76s cubic-bezier(.2,.78,.3,1) both}
 #keepsake[open]:not(.still) nav{animation:mountFrame .4s .25s ease-out both}
 @keyframes mountFrame{
@@ -1751,9 +1764,9 @@ html:lang(en) #arena #copy .raceRow{font-size:.9em}
 }
 @media(max-height:510px) and (orientation:landscape){
  #keepsake[open]{display:grid;grid-template-columns:min(54vw,76dvh) min(36vw,310px);grid-template-rows:1fr 2fr;gap:12px 22px}
- #keepsake img{width:100%;grid-area:1/1/3/2;align-self:center}
+ #keepsake img,#keepsake.hasViews img{width:100%;grid-area:1/1/3/2;align-self:center}
  #keepsake nav{align-self:start;flex-direction:column}
- #keepsake p{align-self:end}
+ #keepsake #frameInfo{align-self:end}
  #keepsake :is(button,a){min-height:39px}
 }
 </style>
@@ -1762,7 +1775,7 @@ html:lang(en) #arena #copy .raceRow{font-size:.9em}
 <canvas id="land" aria-hidden="true"></canvas>
 <section id="lobby" aria-label="四面八方，选择世界">
  <canvas id="brand" role="img" width="124" height="52" aria-label="四面八方 CORE DROP，四面来块，围绕核心旋转"></canvas>
- <h1><b>Beta</b><time datetime="2026-12-18">2026.12.18.1</time><button class="language" type="button"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.3" ry="9.6"/><path d="M2 12h20"/></svg><span lang="en">English</span></button></h1>
+ <h1><b>Beta</b><time datetime="2026-12-18">2026.12.18.3</time><button class="language" type="button"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.3" ry="9.6"/><path d="M2 12h20"/></svg><span lang="en">English</span></button></h1>
  <div id="entries"></div>
  <div id="footnote"><span>← →</span> 选择　 <span>ENTER</span> 进入</div>
 </section>
@@ -1859,7 +1872,13 @@ html:lang(en) #arena #copy .raceRow{font-size:.9em}
 </main>
 <dialog id="keepsake" aria-labelledby="frameCaption">
  <img id="frameImage" alt="" width="1200" height="1440">
- <p id="frameCaption"></p>
+ <div id="frameInfo">
+  <div id="frameViews" role="group" hidden>
+   <button id="frameZone" type="button" aria-controls="frameImage"></button>
+   <button id="frameFinal" type="button" aria-controls="frameImage"></button>
+  </div>
+  <p id="frameCaption" aria-live="polite"></p>
+ </div>
  <nav><button id="frameBack"></button><a id="frameSave" download></a><button id="frameGo" autofocus></button></nav>
 </dialog>
 <script>
@@ -1877,7 +1896,7 @@ const amount=(n,zh,en)=>english?enCount(n,en):n+' '+zh;
 const leftCount=(n,zh,en)=>english?enCount(n,en)+' left':(zh==='手'?'余 ':'还差 ')+n+' '+zh;
 const groupCounts=(r,l)=>amount(r,'环','ring')+' · '+amount(l,'线','line');
 const resultStats=r=>english?enCount(r.turns,'move')+' · '+groupCounts(r.rings,r.lines):r.turns+' 手　'+r.rings+' 环　'+r.lines+' 线';
-const drillName=d=>d.clearDemo?L('消除试手','All Clear'):d.zone53?L('五行谐振','Five-row Zone'):d.example?L('双环试手','Two Rings'):d.seven?L('七手开局','Opening'):d.drill;
+const drillName=d=>d.guardDemo?L('穿核护环','Ring Guard'):d.clearDemo?L('消除试手','All Clear'):d.zone53?L('五行谐振','Five-row Zone'):d.example?L('双环试手','Two Rings'):d.seven?L('七手开局','Opening'):d.drill;
 function dialogEnglish(which){
  const q=study?.q,rot=study?.rotations;
  const summary=perfectCount?'<br><strong>All clear ×'+perfectCount+'</strong>':'';
@@ -3077,7 +3096,7 @@ function studyGoal(){
   q.polish?progress+L(' · 褪锈 '," · Polished ")+(run.polished||0)+'/'+q.polish:
   turns?progress:q.goal
 }
-const PERFECT_BONUS=3000;
+const PERFECT_BONUS=3000,GUARD_BONUS=30;
 let perfectCount=0;
 const RING_GOAL=20;
 const ringGoal=()=>kind==='trial'?RING_GOAL:50;
@@ -3125,6 +3144,11 @@ function rushReport(final){
 }
 function finishRush(){
  if(run.finish)return;
+ run.rushFrozen=false;
+ // A later placement may change the final board, never the last gold photo.
+ if(run.expired&&run.lastRushBurst){
+  run.rushFrame=run.lastRushBurst.pattern;run.rushGroups=run.lastRushBurst.groups
+ }
  run.finish={score,rings:run.rings,lines:run.lines,turns};
  try{localStorage.setItem(rushKey,JSON.stringify(run.finish))}catch{}
  active=waiting=pressed=queued=touch=prediction=null;zoneActive=false;zoneTime=0;
@@ -3158,7 +3182,7 @@ function trackClock(playing){
  if(kind==='rush'){
   const now=performance.now();
   run.ms=Math.min(RUSH_MS,elapsed(now));
-  run.since=playing&&!coach&&run.ms<RUSH_MS?now:null;
+  run.since=playing&&!coach&&!run.rushFrozen&&run.ms<RUSH_MS?now:null;
   return
  }
  if(!timedWorld())return;
@@ -3174,10 +3198,11 @@ function pace(){
 }
 function tickHud(force=false){
  if(kind==='rush'&&!coach){
-  const time=rushTime(),stamp=time+'|'+run.rings+'|'+run.lines;
+  const time=rushTime(),stamp=time+'|'+run.rings+'|'+run.lines+'|'+!!run.rushFrozen;
   if(!force&&run.stamp===stamp)return;
   run.stamp=stamp;
-  $('arena').classList.toggle('lastTen',elapsed()>=RUSH_MS-10000);
+  $('arena').classList.toggle('rushFrozen',!!run.rushFrozen);
+  $('arena').classList.toggle('lastTen',!run.rushFrozen&&elapsed()>=RUSH_MS-10000);
   $('modeText').textContent=$('mobileStat').textContent=time;
   $('dimension').textContent=groupCounts(run.rings,run.lines);
   $('goalTrack').firstElementChild.style.width=clamp(100*(1-elapsed()/RUSH_MS),0,100)+'%';
@@ -3565,6 +3590,9 @@ function growth(){
   kind==='gravity'?w.tip+(zoneActive?L('谐振中暂停牵引。'," Pull paused."):gravityBeat54()===2?L('下一手牵引。'," Pull next turn."):L('再 ',' Pull in ')+(3-gravityBeat54())+L(' 手牵引。'," turns.")):w.tip
 }
 function boardGuide(){
+ const guard=base52()&&!study?'<span class="section">'+L(
+  '穿核护环　穿核消线时，贴着核心的砖若沿内环两边都还有砖，就会亮起金框并留下。每格额外加 '+GUARD_BONUS+' 分。内环已满时环线齐消，谐振中照常封金。',
+  'Ring Guard · On a line through the core, a tile touching the core stays if both neighbours along the inner ring will remain. Each gold outline earns '+GUARD_BONUS+' extra points. A full ring clears with the line. Zone still turns the whole line gold.')+'</span>':'';
  const falls=(base52()||study?.q.modern||kind==='gold'&&!study)?
   '<span class="section">'+L('消除后每格独立补位，面上直落，角上优先斜落，每一步重新找支撑。谐振爆发后，还能沿空侧绕过支点，滑到更内一圈。','After a clear each tile falls on its own. Faces move straight in, corners prefer diagonals. After a Zone burst, tiles can also slip around a support into a lower ring.')+'</span>':'';
  const edge=kind==='zen'?L('满盘后自动清空，分数和暂存保留。','A full board resets automatically. Keep your score and Hold.'):L('消除后红色边带仍有积木，游戏结束。','The game ends if a tile remains on the red border after clears.');
@@ -3574,7 +3602,7 @@ function boardGuide(){
  L('<span><i class="middle"></i>穿核长线中，核心算两格。空旷处能滑到核心远沿。</span>',"<span><i class=\"middle\"></i>The core counts as two cells in a line. In open space, pieces reach its far edge.</span>")+
  '<span><i class="danger"></i>'+space+edge+'</span>'+
  L('<span><i class="prize"></i>清空棋盘，只剩核心，额外加 ',"<span><i class=\"prize\"></i>Leave only the core on the board to earn ")+PERFECT_BONUS+L(' 分。</span></span>'," bonus points.</span></span>")+
- falls
+  guard+falls
 }
 function sonicHint(mobile){
  return mobile?L('长按棋盘瞬贴，不锁定。旋转后顺向快滑落定。','Hold the board to drop without locking. Rotate, then flick forward to lock.'):L('按 V 瞬贴，不锁定。旋转后按空格落定。','Press V to drop without locking. Rotate, then press Space to lock.')
@@ -3591,7 +3619,7 @@ function guideText(mobile){
  }
  if(study)return '<em>'+studyLabel(study.q)+' '+studyNo(study.q)+' · '+study.q.title+'</em>'+study.q.goal+L('。不限时，每次落定算一步。转核、移动和暂存不耗步数。',". Take your time. Only locking a piece counts as a move. You can move, rotate the core and use Hold for free. ")+(study.q.theme?item(worlds[kind].name,worlds[kind].rules+(kind==='gold'?L('本章中，连着核心的金币位置固定。',' In these puzzles, coins connected to the core stay put.'):'')+L('本题作用范围固定。'," The field size stays fixed in this puzzle.")):study.q.minChain?L('一次落定后连续消除 ',"Clear the board with a chain of ")+study.q.minChain+L(' 次并清盘。'," clears from one drop."):L('清空棋盘即可过关。',"Clear the board to solve the puzzle."))+item(L('操作',"Controls"),controls+(mobile?L('点顶部撤销键可退一步。'," Tap Undo at the top to go back one move."):L('U 撤销，B 选关，暂停后可重做。'," Press U to undo, B to choose a puzzle. Pause to restart.")));
  const w=worlds[kind];
- const goal=kind==='rush'?L('3 分钟内尽量多得分，落速随时间加快。暂停、查看说明和练习不计时。时间到，已落定的连消和谐振结晶都会计分。若正在谐振，成绩图保留爆发前的盘面。',"Score as much as you can in 3 minutes. Pieces speed up over time. Pausing, reading Help and practicing stop the clock. When time runs out, chains in progress and Core Zone crystals still count. The picture preserves the board before the burst. "):kind==='trial'?L('消满 20 环停表，长线只计分。通关可继续无尽。',"Clear 20 rings to stop the clock. Lines earn points only. You can keep playing after you finish. "):kind==='zen'?L('围满一圈就能消除。恒速，不限时。满盘自动清空，保留得分继续。',"Complete rings to clear them. A full board clears automatically. Keep playing with the same score. "):L('1 环或 2 线加 1 进度。8、20、35 时进化，满 50 可继续无尽。连续未消除的第 6 手起，范围每手回缩 0.25，等级保留。',"Earn 1 point of progress per ring or 2 lines. Evolve at 8, 20 and 35. Reach 50 to unlock endless play. Starting on your sixth turn without a clear, the field shrinks by 0.25 cells per turn. You keep your level.");
+ const goal=kind==='rush'?L('3 分钟内尽量多得分，落速随时间加快。谐振时总表暂停，能量继续消耗。爆发和连消结束后恢复计时。暂停、查看说明和练习不计时。最后一手的连消照常得分。结算时可保存最近一次谐振高光或最终盘面。',"Score as much as you can in 3 minutes. Pieces speed up over time. Core Zone drains charge but stops the clock through the burst and any chains. Pausing, Help and practice stop the clock too. Your final chain still scores. Save the latest Zone highlight or the final board. "):kind==='trial'?L('消满 20 环停表，长线只计分。通关可继续无尽。',"Clear 20 rings to stop the clock. Lines earn points only. You can keep playing after you finish. "):kind==='zen'?L('围满一圈就能消除。恒速，不限时。满盘自动清空，保留得分继续。',"Complete rings to clear them. A full board clears automatically. Keep playing with the same score. "):L('1 环或 2 线加 1 进度。8、20、35 时进化，满 50 可继续无尽。连续未消除的第 6 手起，范围每手回缩 0.25，等级保留。',"Earn 1 point of progress per ring or 2 lines. Evolve at 8, 20 and 35. Reach 50 to unlock endless play. Starting on your sixth turn without a clear, the field shrinks by 0.25 cells per turn. You keep your level.");
  const push=rootedWorld()?item(L('补缺',"Fill gaps"),(mobile?L('顺着下落方向滑动',"Swipe in the direction of travel"):L('按空格',"Press Space"))+L('可把旧砖向缺口推一格，优先直接消除。多环齐消时，相连的外层积木沿原列补位。'," to push a block one cell into a gap. Immediate clears take priority. Clear several rings at once and connected outer blocks slide straight inward.")):'';
  const detail=w.rules.replace(L('再按落下',"drop again"),mobile?L('再顺向滑动一次',"swipe again in the same direction"):L('再按空格',"press Space again"));
  const rules=plainWorld()?L('转核时，只有落定的积木跟着转。',"Only locked blocks turn with the core.")+(kind==='trial'?L('圈数越多，落速越快。'," Pieces speed up as you clear more rings."):''):detail+(rootedWorld()?L(' 同手多消或谐振爆发时，紧邻消除处且接通的积木额外恢复一手。'," When you clear several rings or lines at once or Core Zone bursts, connected blocks next to the clear get an extra turn of recovery."):'')+(kind==='gold'?L(' 封环时，聚财圈内和圈外一圈的财宝各褪一层锈。谐振期间复利计时暂停，封存环线在释放时合算一次复利。'," Each ring clear removes one layer of rust inside the field and one cell beyond it. Core Zone pauses the interest timer. All stored rings and lines count as one clear for interest."):'');
@@ -3796,7 +3824,7 @@ function showHelpPage(index){
  $('copy').scrollTop=0;drawGallery()
 }
 function enterWorld(k,deck=null){
- kind=k;inMenu=false;$('arena').style.removeProperty('--accent');$('arena').classList.remove('lastTen');
+ kind=k;inMenu=false;$('arena').style.removeProperty('--accent');$('arena').classList.remove('lastTen','rushFrozen');
  document.body.dataset.world=k;$('arena').dataset.world=k;
  $('arena').hidden=false;$('lobby').hidden=true;
  document.activeElement?.blur();fitPortrait();init(false,deck);draw(clock);
@@ -4105,7 +4133,7 @@ function paths(){
  return pathCache={size:N,puzzle,width:spanWidth(),rings,lanes,faces}
 }
 function fullSets(board=cells,fresh=null){
- const hit=new Set(),bands=new Set(),rows=[];
+ const hit=new Set(),bands=new Set(),rows=[],guarded=new Set();
  let lines=0;
  const {rings,lanes}=paths();
  for(let i=1;i<rings.length;i++){
@@ -4124,7 +4152,20 @@ function fullSets(board=cells,fresh=null){
   }
   rows.push(required);lines++
  }
- return {hit,rings:bands.size,lines,bands,rows}
+ // A core line may spare a single link between two surviving inner-ring
+ // neighbours. Decide all links against the original union of clears.
+ if(lines&&base52()&&!study&&!bands.has(1)){
+  const stays=k=>board.has(k)&&!hit.has(k);
+  for(const {axis,required,stride} of lanes){
+   if(!axis||!rows.includes(required))continue;
+   const along=stride===1?N:1;
+   for(const k of required){
+    if(rings[1].includes(k)&&stays(k-along)&&stays(k+along))guarded.add(k)
+   }
+  }
+  for(const k of guarded)hit.delete(k)
+ }
+ return {hit,rings:bands.size,lines,bands,rows,guarded}
 }
 // Each side includes both corners. Gold corners support adjacent faces but
 // can never be consumed twice. Long lanes extend a face, not its row count.
@@ -4244,12 +4285,13 @@ function multi52(r,l){
  return 1+.5*(openPlay54()?Math.min(6,extra+Math.max(0,r-1)):Math.min(4,extra))
 }
 function clearValue52(step,combo,spin,streak,interest=0){
- const {rings:r,lines:l,bands,removed}=step;
- let base=500*r+200*l+10*removed;
+ const {rings:r,lines:l,bands,removed,guarded=0}=step;
+ // Pay the original line in full, then a flat bonus outside all multipliers.
+ let base=500*r+200*l+10*(removed+guarded);
  if(openPlay54())for(const layer of bands)base+=(layer-1)*200;
  const twist=spin==='tspin'?2:spin?1.5:1;
  const chain=!study&&streak>=2?1+Math.min(1,(streak-1)*.25):1;
- const points=Math.round(base*combo*multi52(r,l)*twist*chain*(1+interest/100));
+ const points=Math.round(base*combo*multi52(r,l)*twist*chain*(1+interest/100))+guarded*GUARD_BONUS;
  const charge=r*13+l*8+8*(combo-1)+(spin?18:0)+(streak>=2?8:0)+(openPlay54()?12*Math.max(0,r-1):0);
  return {points,charge}
 }
@@ -4265,7 +4307,7 @@ function rewards(sets,board,ahead=0){
   ringGain+=(r>1?2:1)*value
  }
  const outer=[...sealed].some(r=>r>1);
- const ringsDone=sealed.size,linesDone=sets.rows.filter(row=>row.every(k=>removed.has(k))).length;
+ const ringsDone=sealed.size,linesDone=sets.rows.filter(row=>row.every(k=>removed.has(k)||sets.guarded.has(k))).length;
  const mult=multi52(ringsDone,linesDone);
  const interest=nextInterest(ahead);
  const base=ringGain+(rootedWorld()?lineCells:Math.ceil(lineCells/4-1e-6));
@@ -4387,12 +4429,18 @@ function init(start=false,deck=null){
   active=piece(2,0,pieceColors[2]);
   bag=makeBag(new Set([2]));queue=[randomPiece(),randomPiece(),randomPiece()];
   next=queue[0];conduct();updateNear()
- }else if(run.deck52?.bridgeDemo){
+ }else if(run.deck52?.bridgeDemo||run.deck52?.guardDemo){
   // Six tiles, four incoming squares and the two virtual centre cells.
   cells.clear();zoneMeter=0;
   for(const x of [8,11,12,13,14,15])put(x,9,x<12?3:1);
   active=piece(2,3,pieceColors[2],2);
-  bag=makeBag(new Set([2]));queue=[randomPiece(),randomPiece(),randomPiece()];
+  bag=makeBag(new Set([2]));
+  if(run.deck52.guardDemo){
+   // Two fixed I pieces: complete the line, then close the open base.
+   for(const x of [8,9,10,11])put(x,8,4);
+   for(const x of [8,11])put(x,10,3);
+   queue=[piece(2,2,pieceColors[2],2),randomPiece(),randomPiece()]
+  }else queue=[randomPiece(),randomPiece(),randomPiece()];
   next=queue[0];conduct();updateNear()
  }else if(run.deck52?.clearDemo){
   cells.clear();zoneMeter=0;
@@ -4622,9 +4670,21 @@ function releaseZone(){
  zoneTime=0;pressed=queued=null;
  if(!turning&&!phase)detonateZone()
 }
+// Rush buys playable time. The countdown stays stopped until the player
+// gets the board back, including the burst, cascades and All Clear.
+function resumeRushAfterZone(){
+ if(!run.rushFrozen||zoneActive||!active||phase||run.finish||run.expired)return;
+ run.rushFrozen=false;
+ trackClock(state==='playing');tickHud(true)
+}
 function startZone(){
  if(study||zoneActive||turning||phase||state!=='playing'||!active)return;
  if(zoneMeter<50){relabel(L('谐振还需 ',"Need ")+Math.ceil(50-zoneMeter)+L('% 充能',"% more for Zone"),900);return}
+ if(kind==='rush'&&!coach){
+  trackClock(false);
+  if(rushDeadline())return;
+  run.rushFrozen=true;tickHud(true)
+ }
  stopBoost();touch=null;
  zoneActive=true;prediction=null;
  zoneMax=zoneTime=zoneDuration();run.zoneInterest54=nextInterest(1);
@@ -4782,6 +4842,7 @@ function detonateZone(){
  if(!sets.hit.size){
   updateNear();growth();sfx.zoneFX('dissolve');relabel(L('谐振结束',"Zone ended"),650);
   if(!active||[...cells.values()].some(v=>radius(v.pos)===N/2-1))resumeBoard();
+  else resumeRushAfterZone();
   return
  }
  if(active){waiting=active;waitingHold=canHold;active=null}
@@ -4789,6 +4850,7 @@ function detonateZone(){
  if(kind==='gold'&&groups){lastProfit=turns;streak=interest/10}
  if(groups){b2b++;run.bestB2b=Math.max(run.bestB2b,b2b)}
  tally({ringsDone:zoneRings,linesDone:zoneLines},1);
+ if(kind==='rush'&&!coach&&groups>0)run.lastRushBurst={pattern:run.lastFrame,groups,turns};
  total+=zoneRings+zoneLines;award(points);growth();
  events=events.filter(e=>!['opening','sealed','label','trail','lock'].includes(e.type));
  const pts=[...sets.hit].map(k=>cells.get(k).pos);
@@ -5352,6 +5414,7 @@ function resumeBoard(){
  if(!active){if(zoneActive){waiting=a;detonateZone();return}endGame(a);return}
  refresh();lockTime=contact;
  }else spawn();
+ resumeRushAfterZone();
  const action=queued,sign=run.plan52,rot=run.initialSpin;run.plan52=0;run.initialSpin=null;queued=null;
  if(action&&active)execute(action);
  if(rot&&active)execute(rot);
@@ -5396,7 +5459,8 @@ function check(combo){
   else b2b=0
  }
  if(spinKind)run.spins++;
- const {points,charge}=clearValue52({rings:ringsDone,lines:linesDone,bands:completeBands,removed:pts.length},combo,spinKind,b2b,interest);
+ const guarded=sets.guarded.size;
+ const {points,charge}=clearValue52({rings:ringsDone,lines:linesDone,bands:completeBands,removed:pts.length,guarded},combo,spinKind,b2b,interest);
  if(kind==='gold'){lastProfit=turns;streak=interest/10}
  tally({ringsDone,linesDone},combo);total+=ringsDone+linesDone;award(points);
  if(!coach)chargeZone(charge);
@@ -5408,7 +5472,8 @@ function check(combo){
  else if(plainWorld())events.push({type:'wave',t:0,life:440});
  const spinTag=spinKind?spinName(spinKind)+' · ':'';
  const b2bTag=!study&&b2b>=2?L('连击 +',"B2B +")+Math.min(100,(b2b-1)*25)+'% · ':'';
- const title=plainResult(ringsDone,linesDone,rings-ringsDone,lines-linesDone,fragile.length,mult);
+ const title=plainResult(ringsDone,linesDone,rings-ringsDone,lines-linesDone,fragile.length,mult)+
+  (guarded?L(' · 护环 ',' · Kept ')+amount(guarded,'格','tile'):'');
  const bonus=interest?L('  复利 +',"  Interest +")+interest+'%':'';
  if(!coach)relabel(b2bTag+spinTag+(combo>1?combo+L(' 连消 · '," chain · "):'')+title+'  '+(plainWorld()?'+'+points:worlds[kind].resource+' +'+gain)+bonus,920);
  for(let pos of pts)burst([pos],cells.get(key(pos)).color,Math.max(1,Math.min(plainWorld()?4:3,Math.floor(75/pts.length))))
@@ -5558,7 +5623,7 @@ function simulateAfter52(input){
   if(!sets.hit.size)break;
   const pts=[];
   for(const k of sets.hit){pts.push(board.get(k).pos);board.delete(k)}
-  steps.push({rings:sets.rings,lines:sets.lines,bands:[...sets.bands],removed:pts.length});
+  steps.push({rings:sets.rings,lines:sets.lines,bands:[...sets.bands],removed:pts.length,guarded:sets.guarded.size});
   board=resolveInward(board)
  }
  return {board,steps}
@@ -5767,21 +5832,22 @@ function execute(name){
 function freezePattern(){
  return {size:N,tiles:Array.from(cells.values(),({pos:[x,y],color,zoned})=>[x,y,color,!!zoned])}
 }
-function frameData(){
+function frameData(showZone=true){
  const win=kind==='trial',rush=kind==='rush',date=new Date(run.deadlineAt??Date.now());
  const pad=n=>String(n).padStart(2,'0');
  const stamp=date.getFullYear()+'.'+pad(date.getMonth()+1)+'.'+pad(date.getDate())+'  '+[date.getHours(),date.getMinutes(),date.getSeconds()].map(pad).join(':');
- const pattern=run.rushFrame||win&&run.winningFrame||(!cells.size&&run.lastFrame)||freezePattern();
+ const highlight=!!(rush&&showZone&&run.rushFrame);
+ const pattern=highlight?run.rushFrame:win&&run.winningFrame||(!run.rushFrame&&!cells.size&&run.lastFrame)||freezePattern();
  const name=win?L('20 环达成','20 RINGS'):rush?L('限时冲分','TIME RUSH'):L('禅修模式','ZEN');
- const detail=win?run.finish.grade+'   /   '+timeText(run.finish.ms,true):rush?timeText(run.expired?RUSH_MS:elapsed())+(run.rushFrame?L('  ·  谐振','  ·  ZONE')+(run.rushGroups?' '+amount(run.rushGroups,'行','row'):''):''):run.deck52?.drill?L('自由练习','PRACTICE'):L('自由创作','FREE PLAY');
- return {pattern,stamp,name,detail,rings:run.rings,lines:run.lines,points:score,count:turns}
+ const detail=win?run.finish.grade+'   /   '+timeText(run.finish.ms,true):rush?timeText(run.expired?RUSH_MS:elapsed())+(highlight?L('  ·  谐振','  ·  ZONE')+(run.rushGroups?' '+amount(run.rushGroups,'行','row'):''):run.rushFrame?L('  ·  终局','  ·  FINAL'):''):run.deck52?.drill?L('自由练习','PRACTICE'):L('自由创作','FREE PLAY');
+ return {pattern,highlight,stamp,name,detail,rings:run.rings,lines:run.lines,points:score,count:turns}
 }
 function renderFrame(data){
  const {pattern,stamp,name,detail,rings,lines,points,count}=data;
  const cv=document.createElement('canvas');cv.width=1200;cv.height=1440;
- const c=cv.getContext('2d'),accent=run.rushFrame?'#ffe08b':kind==='zen'?'#8ff4d5':kind==='rush'?'#ffb2c8':'#ffda8b';
+ const c=cv.getContext('2d'),accent=data.highlight?'#ffe08b':kind==='zen'?'#8ff4d5':kind==='rush'?'#ffb2c8':'#ffda8b';
  const gradient=c.createRadialGradient(600,580,90,600,580,880);
- gradient.addColorStop(0,run.rushFrame?'#58428c':kind==='zen'?'#22445b':kind==='rush'?'#482f59':'#363b64');
+ gradient.addColorStop(0,data.highlight?'#58428c':kind==='zen'?'#22445b':kind==='rush'?'#482f59':'#363b64');
  gradient.addColorStop(1,'#101627');c.fillStyle=gradient;c.fillRect(0,0,1200,1440);
  function border(x,y,w,h,r,col,width){
   c.strokeStyle=col;c.lineWidth=width;c.beginPath();c.roundRect(x,y,w,h,r);c.stroke()
@@ -5827,7 +5893,7 @@ function renderFrame(data){
  coreTile(c,kind,0,0,64,0,level,true);
  c.restore();
  const fmt=v=>v.toLocaleString('en-US');
- const values=[[L('得分','SCORE'),fmt(points),82],[L('消环','RINGS'),fmt(rings),570],[L('消线','LINES'),fmt(lines),788],[L('落块','DROPS'),fmt(count),982]];
+ const values=[[kind==='rush'?L('本局总分','TOTAL SCORE'):L('得分','SCORE'),fmt(points),82],[L('消环','RINGS'),fmt(rings),570],[L('消线','LINES'),fmt(lines),788],[L('落块','DROPS'),fmt(count),982]];
  for(const [label,value,x] of values){
   type(label,x,1229,27,'#b5c6df');type(value,x,1291,x===82?61:50,x===82?accent:'#f6f8ff')
  }
@@ -5836,23 +5902,36 @@ function renderFrame(data){
  return cv
 }
 let frameTicket=0;
-function presentFrame(){
- const modal=$('keepsake'),img=$('frameImage'),link=$('frameSave'),data=frameData();
+function showFrameView(showZone){
+ const img=$('frameImage'),link=$('frameSave'),data=frameData(showZone);
+ $('frameZone').setAttribute('aria-pressed',String(data.highlight));
+ $('frameFinal').setAttribute('aria-pressed',String(!data.highlight));
  const zen=kind==='zen'&&dialog==='home',win=kind==='trial';
  const canvas=renderFrame(data);
  // Give the download a short URL even on phones with large PNGs.
- const ticket=++frameTicket;
+ const ticket=++frameTicket,previous=link.href;
+ if(previous?.startsWith('blob:'))setTimeout(()=>URL.revokeObjectURL(previous),30000);
  function mount(blob){
   if(ticket!==frameTicket)return;
   const url=blob?URL.createObjectURL(blob):canvas.toDataURL('image/png');
   img.src=link.href=url;link.removeAttribute('aria-disabled')
  }
- link.setAttribute('aria-disabled','true');
+ link.setAttribute('aria-disabled','true');link.removeAttribute('href');
  if(canvas.toBlob&&URL.createObjectURL)canvas.toBlob(mount,'image/png');else mount(null);
- img.alt=data.name+' · '+score+L(' 分',' points')+' · '+groupText(run.rings,run.lines)+' · '+data.stamp;
- link.download='CoreDrop-'+kind+'-'+data.stamp.replace(/\D/g,'')+'.png';
+ img.alt=data.name+' · '+data.detail+' · '+score+L(' 分',' points')+' · '+groupText(run.rings,run.lines)+' · '+data.stamp;
+ link.download='CoreDrop-'+kind+(data.highlight?'-zone':run.rushFrame?'-final':'')+'-'+data.stamp.replace(/\D/g,'')+'.png';
  link.textContent=L('保存图片','Save PNG');
- $('frameCaption').textContent=zen?L('保存这幅图案，或继续游玩。','Save the pattern or keep playing.'):win?run.news:kind==='zen'?L('禅修结束','Zen complete'):(run.rushFrame?L('谐振定格 · 本局得分 ','Zone finish · '):L('时间到 · 本局得分 ','Time up · '))+score.toLocaleString('en-US');
+ $('frameCaption').textContent=zen?L('保存这幅图案，或继续游玩。','Save the pattern or keep playing.'):win?run.news:kind==='zen'?L('禅修结束','Zen complete'):(data.highlight?L('第 '+(run.lastRushBurst?.turns??turns)+' 手谐振 · 本局总分 ','Zone on drop '+(run.lastRushBurst?.turns??turns)+' · Total '):L('时间到 · 本局总分 ','Time up · Total '))+score.toLocaleString('en-US');
+}
+function presentFrame(){
+ const modal=$('keepsake'),zen=kind==='zen'&&dialog==='home',win=kind==='trial';
+ const choices=kind==='rush'&&!!run.rushFrame;
+ modal.classList.toggle('hasViews',choices);
+ $('frameViews').hidden=!choices;
+ $('frameViews').setAttribute('aria-label',L('选择要保存的画面','Choose a picture'));
+ $('frameZone').textContent=L('谐振高光','Zone highlight');
+ $('frameFinal').textContent=L('最终盘面','Final board');
+ showFrameView(choices);
  $('frameBack').textContent=zen?L('继续游玩','Resume'):L('返回选关','Menu');
  $('frameGo').textContent=zen?L('结束本局','Finish'):win?L('继续无尽','Endless'):L('再来一局','Play again');
  modal.classList.toggle('still',softMotion);
@@ -5869,6 +5948,8 @@ function dismissFrame(ok){
  if(el.close)el.close();else el.removeAttribute('open');
  closeDialog(ok)
 }
+$('frameZone').onclick=()=>showFrameView(true);
+$('frameFinal').onclick=()=>showFrameView(false);
 $('frameSave').onclick=()=>{
  if($('frameSave').hasAttribute('href'))$('frameCaption').textContent=L('若未开始下载，可长按或右键保存图片。','You can also long-press or right-click the image to save it.')
 };
@@ -7020,6 +7101,20 @@ function cueMix53(t,start){
  const z=clamp((t-start-110)/110,0,1);
  return z*z*(3-2*z)
 }
+function markGuard(guarded,opacity){
+ if(!guarded?.size||opacity<=0)return;
+ g.save();g.globalAlpha=opacity;
+ for(const k of guarded){
+  const x=xy(k%N),y=xy(Math.floor(k/N));
+  g.lineWidth=4.5;g.strokeStyle='#855316';edge54(g,x+2,y+2,28,28,7);
+  g.lineWidth=3;g.strokeStyle='#fff19a';edge54(g,x+2,y+2,28,28,7);
+  g.save();g.translate(x+16,y+16);
+  if(Math.abs(k%N-mid)<1)g.rotate(Math.PI/2);
+  for(const d of [-1,1])pill54(g,-4,16*d-2.5,8,5,2.5,'#fff9c9');
+  g.restore()
+ }
+ g.restore()
+}
 function forecast(t){
  const p=predict(active);if(!p)return;
  const c=p.clear||p.afterPull;
@@ -7042,6 +7137,11 @@ function forecast(t){
    else if(c.gain&&!plainWorld())text+=' · '+worlds[kind].resource+' +'+c.gain;
    else if(groups)text+=L(' · 合计 +'," · Total +")+c.zonePoints
   }else if(c.perfect){text+=L('  ·  清盘 +',"  ·  All clear +")+PERFECT_BONUS;gold=true}
+  if(c.guarded?.size){
+   markGuard(c.guarded,cue53?.amount??1);
+   text+=L(' · 护环 +',' · Ring Guard +')+c.guarded.size*GUARD_BONUS;
+   gold=true
+  }
   if(!cue53){
   g.save();g.strokeStyle=gold?'#fff294':'#68eeff';g.lineWidth=3;
   g.globalAlpha=softMotion?.77:.69+.12*Math.sin(t*.003);
@@ -7070,10 +7170,14 @@ function forecast(t){
   const tag=getComputedStyle(document.querySelector('.mobile')).display!=='none'?L('顺向划动 ',"Swipe "):L('[空格] ',"[Space] ");
   text=text?tag+L('压入 · ',"Push · ")+text:tag+(p.pressure.sprout?L('沿根压入',"Root push"):L('重落推进 1 格',"Push 1"))
  }
- if(run.deck52?.bridgeDemo&&!turns&&active.id===2&&!face){
+ if((run.deck52?.bridgeDemo||run.deck52?.guardDemo)&&!turns&&active.id===2&&!face){
   const phone=getComputedStyle(document.querySelector('.mobile')).display!=='none';
   if(!active.rot)text=phone?L('轻点转横 · 核心补两格','Tap to rotate · Core adds 2'):L('按 W 转横 · 核心补两格','W to rotate · Core adds 2');
-  if(c?.linesDone)text=phone?L('向右快滑 · 穿核消线','Flick right · Clear through core'):L('空格落定 · 穿核消线','Space · Clear through core')
+  if(c?.linesDone)text=(phone?L('向右快滑','Flick right'):L('空格落定','Space'))+
+   (c.guarded?.size?L(' · 护环 +',' · Ring Guard +')+c.guarded.size*GUARD_BONUS:L(' · 穿核消线',' · Clear through core'))
+ }
+ if(run.deck52?.guardDemo&&turns===1&&c?.perfect&&c.ringsDone){
+  text=getComputedStyle(document.querySelector('.mobile')).display!=='none'?L('向上快滑 · 补环清盘','Flick up · Ring & all clear'):L('按空格 · 补环清盘','Space · Ring & all clear')
  }
  if(run.deck52?.zone53&&turns<4){
   const phone=getComputedStyle(document.querySelector('.mobile')).display!=='none';
@@ -7462,6 +7566,7 @@ function draw(t){
  g.globalAlpha=(softMotion?.24:.60)*(1-glow*glow*(3-2*glow));
  for(let [x,y]of phase.pts){g.fillStyle='#fffee3';g.beginPath();g.roundRect(xy(x)+.8,xy(y)+.8,30.4,30.4,7.5);g.fill()}
  g.globalAlpha=1
+  markGuard(phase.sets.guarded,1-glow);
  }else absorb();
  if(phase.sets.bands.size>1){
   let i=0;
@@ -7846,6 +7951,7 @@ if(location.hash==='#skills')enterWorld('puzzle',{skills:true});
 else if(location.hash==='#clear')enterWorld('zen',{numbers:[],seed:84610,drill:L('消除试手','All Clear'),clearDemo:true});
 else if(location.hash==='#rim'||location.hash==='#expand')enterWorld('zen',{numbers:[],seed:84610,drill:L('边界试手','Border practice'),rimDemo:true});
 else if(location.hash==='#bridge')enterWorld('zen',{numbers:[],seed:84610,drill:L('穿核试手','Core Line'),bridgeDemo:true});
+else if(location.hash==='#guard')enterWorld('zen',{numbers:[],seed:84610,drill:L('穿核护环','Ring Guard'),guardDemo:true});
 else if(location.hash==='#zone')enterWorld('zen',{numbers:[],seed:84610,drill:L('五行谐振',"Five-row Zone"),zone53:true});
 else if(location.hash==='#double')enterWorld('zen',{numbers:[],seed:84610,example:true,drill:L('双环试手',"Double Ring")});
 else if(location.hash==='#seven')enterWorld('zen',{numbers:[],seed:84610,seven:true,drill:L('七手开局',"Opening Moves")});
